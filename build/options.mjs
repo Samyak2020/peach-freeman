@@ -78,7 +78,7 @@ const FILES = [...keys.flatMap((k) => [slug(k) + '.css', slug(k) + '.json']), 'a
 const css = read('options.css').replace(':root{', keys.map((k) => `[data-s=${k}]{${P[k].dark ? 'color-scheme:dark;' : ''}${Object.entries(vars(k)).map(([a, b]) => `--${a}:${b}`).join(';')}}`).join('\n') + '\n:root{');
 const js = read('options.js').replace('/*PAGES*/[]', JSON.stringify(PAGES)).replace('/*NAMES*/{}', JSON.stringify(Object.fromEntries(keys.map((k) => [k, name(k)])))).replace('/*FILES*/[]', JSON.stringify(FILES));
 fs.writeFileSync(OUT + 'index.html', `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peach Freeman color options</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Peach Freeman color options</title>
 <meta name="claude:search" content="Seven color options for the Peach Freeman website, all with the same typography. Four new ones, Palo Verde, Walnut, Blue Hour and Hedge, followed by the earlier three, Courtyard, Red Rock and Lake. Each shows its palette and website pages and opens a copy of the whole site in its colors. One view flips the same page through all seven.">
 <link rel="icon" href="site/assets/logo/icon.svg"><style>${css}</style></head>
 <body>${defs}
