@@ -10,17 +10,16 @@ html.recolor::view-transition-group(*){animation-duration:.6s}html.recolor::view
 @media (max-height:470px){.cs>*{width:30px;height:30px}}
 html[data-colors=bluehour] :is(h1,h2){color:#ead28e}
 /* Blue Hour: the last card is chalk, the one bright thing on a dark page */
-html[data-colors=bluehour] .card{--ink:#0e1002;--soft:#4c4d42;background:#f5f3ea;color:#0e1002}html[data-colors=bluehour] .card h2{color:#0e1002}
-html[data-colors=bluehour] .card .btn,html[data-colors=bluehour] main .shot .card .pair .btn.btn{background:#0e1002;color:#ead28e}@media (hover:hover){html[data-colors=bluehour] .card .pair:hover .btn{background:#2a2d17}}
+html[data-colors=bluehour] .card{--ink:#0b0d02;--soft:#4c4d42;background:#f5f3ea;color:#0b0d02}html[data-colors=bluehour] .card h2{color:#0b0d02}
+html[data-colors=bluehour] .card .btn,html[data-colors=bluehour] main .shot .card .pair .btn.btn{background:#0b0d02;color:#ead28e}@media (hover:hover){html[data-colors=bluehour] .card .pair:hover .btn{background:#262914}}
 html[data-colors=bluehour] .dot:before,html[data-colors=bluehour] .dot:after{background:#ead28e}
-html[data-colors=bluehour] :is(.ab main,.notable,.ease){background:#0e1002!important}html[data-colors=bluehour].live :is(.notable,.ease){background:none!important}html[data-colors=bluehour] footer{background:#080901}
-/* Palo Verde: on yellow, the button turns black */
-html[data-colors=paloverde] .card{background:#f9d24a}html[data-colors=paloverde] .card .lead{color:#33341f}
-html[data-colors=paloverde] .card .btn,html[data-colors=paloverde] .card .pair .btn{background:#17190a;color:#fff}@media (hover:hover){html[data-colors=paloverde] .card .pair:hover .btn{background:#33361f}}
+html[data-colors=bluehour] :is(.ab main,.notable,.ease){background:#0b0d02!important}html[data-colors=bluehour].live :is(.notable,.ease){background:none!important}html[data-colors=bluehour] footer{background:#080901}
+/* Blue Hour: names on a single area's map sit on dark tags, so they read on the gold */
+html[data-colors=bluehour] .vs b{margin-top:-4px;padding:4px 8px 5px;border-radius:4px;background:#080901;color:#f5f3ea;text-shadow:none}html[data-colors=bluehour] .vs:not(.vc):before{box-shadow:0 0 0 1px #0b0d02}
 /* one area on its own page wears the same color as on the overview map */
-html[data-colors=paloverde]{--area:#f9d24a;--area-o:.62}html[data-colors=walnut]{--area:#86b9d8;--area-o:.55}html[data-colors=bluehour]{--area:#ead28e;--area-o:.42}html[data-colors=hedge]{--area:#7d8a4b;--area-o:.5}
-html:is([data-colors=paloverde],[data-colors=walnut],[data-colors=bluehour],[data-colors=hedge]) :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
-html:is([data-colors=paloverde],[data-colors=walnut],[data-colors=bluehour],[data-colors=hedge]) .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
+html[data-colors=bluehour]{--area:#ead28e;--area-o:.74}html[data-colors=hedge]{--area:#7d8a4b;--area-o:.5}
+html:is([data-colors=bluehour],[data-colors=hedge]) :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
+html:is([data-colors=bluehour],[data-colors=hedge]) .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
 /* on a dark photo or a dark page the main button turns white */
-html:is([data-colors=walnut],[data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fff;color:#17190a}
-@media (hover:hover){html:is([data-colors=walnut],[data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#e7e5df;color:#17190a}}
+html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fff;color:#17190a}
+@media (hover:hover){html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#e7e5df;color:#17190a}}

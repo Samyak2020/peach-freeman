@@ -1,38 +1,38 @@
 /* Peach Freeman, color option: Blue Hour. Deep cypress becomes the page. Warm gold takes the titles, links and buttons, and chalk is for reading.
    Typography is in typography.css and is the same for every option. */
 :root {
-  --ground: #0e1002;        /* Page background */
-  --card: #1c1f11;          /* Cards */
+  --ground: #0b0d02;        /* Page background */
+  --card: #181a0e;          /* Cards */
   --ink: #f5f3ea;           /* Headings and text */
   --soft: #cac9ba;          /* Smaller text */
   --brand: #ead28e;         /* Links and figures */
   --fill: #ead28e;          /* Buttons */
-  --on-fill: #0e1002;       /* Text on buttons */
+  --on-fill: #0b0d02;       /* Text on buttons */
   --over: #f3e2b5;          /* Buttons under the pointer */
-  --on-over: #0e1002;       /* Text on buttons under the pointer */
-  --night: #0e1002;         /* Dark sections */
+  --on-over: #0b0d02;       /* Text on buttons under the pointer */
+  --night: #0b0d02;         /* Dark sections */
   --on-night: #f5f3ea;      /* Text on dark sections */
   --night-soft: #cac9ba;    /* Smaller text on dark sections */
   --foot: #080901;          /* Footer */
   --accent: #ead28e;        /* Second color in drawings */
-  --line: #575943;          /* Thin lines and sliders */
-  --chip: #0e1002;          /* Quiet chips */
+  --line: #525440;          /* Thin lines and sliders */
+  --chip: #0b0d02;          /* Quiet chips */
   --sel: #ead28e;           /* Selected chip or date */
-  --on-sel: #0e1002;        /* Text on it */
-  --panel: #1c1f11;         /* Price panel */
+  --on-sel: #0b0d02;        /* Text on it */
+  --panel: #181a0e;         /* Price panel */
   --on-panel: #f5f3ea;      /* Text on the price panel */
   --panel-soft: #cac9ba;    /* Smaller text on it */
   --say: #f5f3ea;           /* Statement panel */
-  --on-say: #0e1002;        /* Text on it */
-  --say-btn: #0e1002;       /* Button on it */
+  --on-say: #0b0d02;        /* Text on it */
+  --say-btn: #0b0d02;       /* Button on it */
   --say-on: #ead28e;        /* Text on that button */
   --show: #ead28e;          /* Large color card */
-  --on-show: #0e1002;       /* Text on it */
+  --on-show: #0b0d02;       /* Text on it */
   --cta: #f5f3ea;           /* Closing card */
-  --on-cta: #0e1002;        /* Text on it */
-  --cta-btn: #0e1002;       /* Button on it */
+  --on-cta: #0b0d02;        /* Text on it */
+  --cta-btn: #0b0d02;       /* Button on it */
   --cta-on: #ead28e;        /* Text on that button */
   --bar1: #ead28e;          /* Chart, first part */
   --bar2: #a08650;          /* Chart, second part */
-  --bar3: #575943;          /* Chart, smallest part */
+  --bar3: #525440;          /* Chart, smallest part */
 }
