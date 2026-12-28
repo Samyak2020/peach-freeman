@@ -1,5 +1,5 @@
 // which palette is on: from the link, else the last one chosen in this tab
-(() => { const D = /*DATA*/{}, root = document.documentElement, here = document.currentScript.src.replace(/colors\.js.*$/, ''); let c = new URLSearchParams(location.search).get('c'); try { c = c || sessionStorage.getItem('pf-colors'); } catch (e) {} if (!D[c]) c = 'courtyard';
+(() => { const D = /*DATA*/{}, root = document.documentElement, here = document.currentScript.src.replace(/colors\.js.*$/, ''); let c = new URLSearchParams(location.search).get('c'); try { c = c || sessionStorage.getItem('pf-colors'); } catch (e) {} if (!D[c]) c = '/*DEFAULT*/';
   window.PF = D; window.groundOf = (h, el) => { const P = D[root.dataset.colors], room = el && Object.keys(P.r).find((k) => el.classList.contains(k)); return room ? P.r[room] : P.g[h] || h; };
   window.setColors = (v) => { root.dataset.colors = v; window.inkNow = D[v].ink; window.mapDir = here + 'assets/map' + (v === 'courtyard' ? '' : '-' + v) + '/'; try { sessionStorage.setItem('pf-colors', v); } catch (e) {} };
   // every map is drawn once for each palette; swap a picture the moment it arrives on the page

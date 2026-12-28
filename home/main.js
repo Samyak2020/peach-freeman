@@ -349,7 +349,7 @@
     // her name travels from the middle, to the corners, to the header
     const n = smooth(sy, vh * .03, vh * .5);
     [n1, n2].forEach((el, i) => { const b = nameBox[i], v = [0, 1, 2].map((k) => mix(mix(b.c[k], b.h[k], qn), b.l[k], n)); el.style.transform = `translate(${v[0]}px,${v[1]}px) scale(${v[2]})`; });
-    const w = clamp(smooth(q, .5, .8) - smooth(n, .7, .95)), col = `rgb(${[23, 25, 10].map((c) => Math.round(mix(c, 255, w))).join()})`;
+    const w = clamp(smooth(q, .5, .8) - smooth(n, .7, .95)), col = `rgb(${[23,25,10].map((c) => Math.round(mix(c, 255, w))).join()})`;
     if (col !== cur) { cur = col; n1.style.color = n2.style.color = col; }
     brand.style.setProperty('--b', smooth(n, .5, .95).toFixed(3));
     root.classList.toggle('past', n > .6);

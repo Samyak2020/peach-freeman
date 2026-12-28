@@ -37,7 +37,7 @@
   back.addEventListener('click', async (e) => {
     if (!from || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); G.put('pf-back', '1');
     if (mv && from.w === innerWidth && from.h === innerHeight && scrollY < innerHeight) {
-      const veil = document.createElement('div'); veil.className = 'grow'; veil.style.cssText = 'inset:0;background:#f8eacc'; veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, fill: 'both' }); document.body.append(veil);
+      const veil = document.createElement('div'); veil.className = 'grow'; veil.style.cssText = 'inset:0;background:#f4f4f1'; veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, fill: 'both' }); document.body.append(veil);
       await Promise.race([G.fly(img.currentSrc, { r: F ? F.r : G.box(pic), p: F ? F.p : P0, rad: 22 }, { r: from.r, p: from.p, rad: from.rad }, { ar: img.naturalWidth / img.naturalHeight, ms: 820 }).end, new Promise((r) => setTimeout(r, 1200))]);
     }
     history.back();

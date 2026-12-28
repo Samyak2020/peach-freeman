@@ -1,7 +1,9 @@
-// node build/colors.mjs   makes color-systems/site: an exact copy of home where every color can be switched.
-// The site keeps its plain colors; this reads them, so a page added to home tomorrow is recolored without any extra work.
+// node build/colors.mjs   reads base/ (the pages, in Courtyard's colors) and makes two things:
+//   home/                 the website, in the default colors below. Change the default here and run it again.
+//   color-systems/site/   the same website with every color option, switchable
+// A page added to base tomorrow is recolored without any extra work.
 import fs from 'fs'; import path from 'path'; import { PALETTES } from './palettes.mjs';
-const IN = 'home', OUT = 'color-systems/site', KEYS = Object.keys(PALETTES);
+const DEFAULT = 'hedge', IN = 'base', HOME = 'home', OUT = process.argv[2] || 'color-systems/site', KEYS = Object.keys(PALETTES);
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 const full = (h) => (h = h.toLowerCase(), h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h), mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
 const lum = (h) => { const [r, g, b] = rgb(h).map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return Math.cbrt(.2126 * r + .7152 * g + .0722 * b); };
@@ -43,7 +45,8 @@ const list = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.
 const once = (s, a, b) => { if (!s.includes(a)) throw new Error('not found: ' + a.slice(0, 80)); return s.replace(a, b); };
 
 fs.rmSync(OUT, { recursive: true, force: true }); let pages = 0;
-for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(OUT, rel); if (rel === 'serve.mjs') continue; fs.mkdirSync(path.dirname(to), { recursive: true });
+fs.cpSync(HOME + '/assets', OUT + '/assets', { recursive: true }); fs.cpSync('color-systems/maps/courtyard', OUT + '/assets/map', { recursive: true });
+for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(OUT, rel); fs.mkdirSync(path.dirname(to), { recursive: true });
   if (/\.(css|html|js)$/.test(rel) && !rel.startsWith('assets/') && rel !== 'house.js') { let s = fs.readFileSync(f, 'utf8');
     if (rel.endsWith('.css')) s = css(onFill(s));
     if (rel.endsWith('.html')) { pages++; const up = rel.includes('/') ? '../' : ''; s = s.replace(/(<style>)([\s\S]*?)(<\/style>)/g, (m, a, b, c) => a + css(onFill(b)) + c).replace(/(\sstyle=")([^"]*#[0-9a-fA-F]{3,6}[^"]*)"/g, (m, a, b) => a + css(b) + '"');
@@ -60,6 +63,17 @@ const pairs = (o) => Object.entries(o).map(([k, [a, b]]) => `--${k}:${a};--on-${
 const block = (k) => `html[data-colors=${k}]{--fill:${fillOf(k)[0]};--on-fill:${fillOf(k)[1]};${own(k)}${[...used].map(([id, [h, r]]) => `${id}:${trip(answer(k, h, r))}`).join(';')}${[...urls].map(([u, id]) => `;${id}:${u.replace(/%23([0-9a-fA-F]{6})/g, (_, h) => '%23' + answer(k, '#' + h.toLowerCase(), 't').slice(1))}`).join('')}}`;
 fs.writeFileSync(path.join(OUT, 'colors.css'), `/* made by build/colors.mjs */\n${KEYS.map(block).join('\n')}\n` + fs.readFileSync('build/colors-extra.css', 'utf8'));
 const G = ['#f7e8c8', '#14170a', '#f4e1b9', '#efd8a9'], DATA = Object.fromEntries(KEYS.map((k) => [k, { name: PALETTES[k].name, g: Object.fromEntries(G.map((h) => [h, h === '#14170a' && PALETTES[k].dark ? PALETTES[k].night : answer(k, h, 'b')])), r: PALETTES[k].rooms || {}, ink: rgb(answer(k, '#17190a', 't')), dot: [fillOf(k)[0], PALETTES[k].ground, k === 'courtyard' ? '#14170a' : PALETTES[k].accent === PALETTES[k].ink ? '#17190a' : PALETTES[k].accent] }]));
-for (const f of ['colors.js', 'colors-switch.js']) fs.writeFileSync(path.join(OUT, f), fs.readFileSync('build/' + f, 'utf8').replace('/*DATA*/{}', JSON.stringify(DATA)));
+for (const f of ['colors.js', 'colors-switch.js']) fs.writeFileSync(path.join(OUT, f), fs.readFileSync('build/' + f, 'utf8').replace('/*DATA*/{}', () => JSON.stringify(DATA)).replace('/*DEFAULT*/', DEFAULT));
 for (const k of KEYS) if (k !== 'courtyard') { const d = `color-systems/maps/${k}`; if (fs.existsSync(d)) fs.cpSync(d, path.join(OUT, 'assets/map-' + k), { recursive: true }); else console.log('no maps yet for', k); }
+
+/* the website itself: the same pages with the default's values written in, and nothing to switch */
+const K = DEFAULT, P = PALETTES[K], plain = (s) => s.replace(/rgb\(var\((--[bt]-[0-9a-f]{6})\)(\/[^)]*(?:\([^()]*\)[^()]*)*)?\)/g, (m, id, a) => { const h = answer(K, ...used.get(id)); return a ? `rgb(${trip(h)}${a})` : h; });
+for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(HOME, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); if (!/\.(css|html|js)$/.test(rel) || rel === 'house.js') { fs.copyFileSync(f, to); continue; }
+  let s = plain(fs.readFileSync(path.join(OUT, rel), 'utf8')).replace(/<script src="(\.\.\/)?colors(-switch)?\.js"><\/script>\n?/g, (m, up, sw) => sw ? '' : '\n').replace(/\n\n(<link rel="stylesheet")/, '\n$1').replace(/data-ground="(#[0-9a-f]{6})"/g, (m, h) => `data-ground="${DATA[K].g[h] || h}"`);
+  if (rel === 'main.js') { s = once(s, 'groundOf(el.dataset.ground, el)', 'el.dataset.ground'); s = once(s, 'inkNow.map(', JSON.stringify(DATA[K].ink) + '.map('); } if (rel === 'areas.js') s = once(s, '`${mapDir}${', '`assets/map/${');
+  if (/groundOf|inkNow|mapDir|var\(--[bt]-[0-9a-f]{6}/.test(s)) throw new Error('something still switches in ' + rel); fs.writeFileSync(to, s); }
+const mine = fs.readFileSync('build/colors-extra.css', 'utf8').split('\n').filter((l) => /^(html|@media \(hover)/.test(l) && l.includes(K) && !l.includes('recolor')).join('\n').replace(new RegExp('html\\[data-colors=' + K + '\\]', 'g'), 'html:root').replace(/html:is\([^)]*\)/g, 'html:root').replace(/html\[data-colors=\w+\]\{[^}]*\}/g, '');
+fs.writeFileSync(HOME + '/colors.css', `/* ${P.name}. Made by build/colors.mjs */\nhtml:root{--fill:${fillOf(K)[0]};--on-fill:${fillOf(K)[1]};${own(K)}${[...urls].map(([u, id]) => `${id}:${u.replace(/%23([0-9a-fA-F]{6})/g, (_, h) => '%23' + answer(K, '#' + h.toLowerCase(), 't').slice(1))}`).join(';')}}\n${mine}\n`);
+const icon = HOME + '/assets/logo/icon.svg'; fs.writeFileSync(icon, fs.readFileSync(icon, 'utf8').replace(/(<rect[^>]*fill=")#\w+/, '$1' + fillOf(K)[0]).replace(/stroke="#\w+/, 'stroke="' + fillOf(K)[1]));
+fs.cpSync('color-systems/maps/' + K, HOME + '/assets/map', { recursive: true });
 console.log(pages, 'pages,', used.size, 'colors named,', urls.size, 'icons;', 'left as they are:', [...odd].join(' ') || 'none');

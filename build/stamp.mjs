@@ -1,6 +1,6 @@
-/* Puts the shared menu, footer and loan links into every page. Run it from the project folder after changing build/site.mjs:  node build/stamp.mjs */
+/* Puts the shared menu, footer and loan links into every page. Run it from the project folder after changing build/site.mjs:  node build/stamp.mjs, then node build/colors.mjs */
 import fs from 'fs'; import path from 'path'; import { BROKERAGE as B, LENDER, PHONE, MENU, FOOTER, LOANS } from './site.mjs';
-const ROOT = 'home', files = [...fs.readdirSync(ROOT), ...fs.readdirSync(ROOT + '/areas').map((f) => 'areas/' + f)].filter((f) => f.endsWith('.html'));
+const ROOT = 'base', files = [...fs.readdirSync(ROOT), ...fs.readdirSync(ROOT + '/areas').map((f) => 'areas/' + f)].filter((f) => f.endsWith('.html'));
 const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const MARK = '<svg class="mk" viewBox="-3.5 -98.5 73 98.5" aria-hidden="true"><path pathLength="1" d="M0 0V-62a33 33 0 0 1 66 0V0"/><path pathLength="1" d="M17 0v-49.5a24.5 24.5 0 0 1 49 0"/><path pathLength="1" d="M34 0v-37a16 16 0 0 1 32 0"/></svg>';
 const EHO = '<svg class="eho" viewBox="0 0 64 58" aria-hidden="true"><path fill="currentColor" d="M32 0 0 16v9h6v33h52V25h6v-9L32 0Zm17 49H15V20.500L32 11.500l17 9V49Z"/><path fill="currentColor" d="M22 24h20v7H22zM22 36h20v7H22z"/></svg>';

@@ -4,7 +4,8 @@ Website for Peach Freeman: homes, home loans and yoga in Las Vegas and Henderson
 
 | Folder | What it is |
 | --- | --- |
-| `home/` | The website |
+| `home/` | The website, in the default color scheme (Hedge). Made by `build/colors.mjs`, so change `base/` instead |
+| `base/` | The pages, styles and scripts to edit |
 | `color-systems/` | The color options page, plus the whole website in each of the seven color schemes (`color-systems/site/`) |
 | `logo-variations/` | The two logo versions, with every SVG |
 | `logos/` | The earlier logo round |
@@ -20,9 +21,10 @@ Then open http://localhost:4190.
 
 ## Change it
 
-- Menu, footer, contact details and brokerage lines: edit `build/site.mjs`, then run `node build/stamp.mjs`. It writes them into every page.
-- Everything else: edit the page itself in `home/`.
-- After a change in `home/`, bring the color options up to date with `node build/colors.mjs`, then `node build/options.mjs`.
+- Menu, footer, contact details and brokerage lines: edit `build/site.mjs`, then run `node build/stamp.mjs`. It writes them into every page in `base/`.
+- Everything else: edit the page itself in `base/`. Photos and fonts are in `home/assets/`.
+- Then run `node build/colors.mjs`. It makes `home/` and the color options site. Run `node build/options.mjs` if the options page should change too.
+- Default color scheme: `DEFAULT` at the top of `build/colors.mjs`.
 - Colors of each scheme: `build/palettes.mjs`.
 
 ## Still stand-ins

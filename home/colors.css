@@ -1,0 +1,7 @@
+/* Hedge. Made by build/colors.mjs */
+html:root{--fill:#3b4a12;--on-fill:#ffffff;--over:#17190a;--on-night:#1f290a;--on-white:#17190a;--on-ink:#ffffff;--sel:#3b4a12;--on-sel:#ffffff;--nb:#ffffff;--on-nb:#1f290a;--lite:#ffffff;--on-lite:#17190a;--inv:#ffffff;--on-inv:#17190a;color-scheme:light;--u-0:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b4a12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");--u-1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b4a12' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+html:root{--area:#7d8a4b;--area-o:.5}
+html:root :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
+html:root .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
+html:root :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fff;color:#17190a}
+@media (hover:hover){html:root :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#e7e5df;color:#17190a}}
