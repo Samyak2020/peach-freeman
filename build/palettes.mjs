@@ -10,10 +10,10 @@ export const PALETTES = {
   walnut: { name: 'Walnut', ground: '#f5f4f1', lift: '#f8f7f5', deep1: '#efede9', deep2: '#e7e5df', card: '#ffffff', track: '#e1ded7', line: '#c0bbb1', edge: '#857d72', mid: '#686158', soft: '#554f47', ink: '#17190a',
     brand: '#17190a', fill: '#17190a', onFill: '#ffffff', over: '#3a3c2b', accent: '#86b9d8', pale: '#d3e7f2', night: '#2e1d0e', foot: '#2e1d0e', panel: '#3c2816', onNight: '#f8f5ef', nightSoft: '#d0c2b0', nightLink: '#f6e3a1', nightBtn: '#ffffff', nightOn: '#17190a', high: '#f6e3a1', curtain: '#2e1d0e',
     map: ['#2e1d0e', '#6d5540', '#6fa3c2', '#e3dfd8'], tones: ['#244253', '#44708a', '#6699b6', '#86b9d8', '#a3cae1', '#b8d7e8', '#d5e8f2', '#e4f1f7'] },
-  // Cypress black is the page itself, sky blue does the talking, chalk for reading
+  // Cypress black is the page itself, warm gold does the talking, chalk for reading
   bluehour: { name: 'Blue Hour', dark: true, ground: '#17190a', lift: '#1b1d0e', deep1: '#1b1d0e', deep2: '#1f2111', card: '#25281a', track: '#3a3d2d', line: '#5f614d', edge: '#94957f', mid: '#b0b09c', soft: '#cac9ba', ink: '#f5f3ea',
-    brand: '#a8d0ec', fill: '#a8d0ec', onFill: '#17190a', over: '#c9e2f4', accent: '#a8d0ec', pale: '#39453f', night: '#17190a', foot: '#0f1105', panel: '#25281a', onNight: '#f5f3ea', nightSoft: '#cac9ba', nightLink: '#a8d0ec', nightBtn: '#a8d0ec', nightOn: '#17190a', high: '#c9e2f4', curtain: '#a8d0ec', lite: ['#a8d0ec', '#17190a'], inv: ['#17190a', '#a8d0ec'],
-    map: ['#f5f3ea', '#cac9ba', '#a8d0ec', '#2b2e20'], tones: ['#e6f2fa', '#c9e2f4', '#b4d7ee', '#a8d0ec', '#7ba3bd', '#5f8299', '#3c525c', '#2f3d3f'] },
+    brand: '#ead28e', fill: '#ead28e', onFill: '#17190a', over: '#f3e2b5', accent: '#ead28e', pale: '#45422b', night: '#17190a', foot: '#0f1105', panel: '#25281a', onNight: '#f5f3ea', nightSoft: '#cac9ba', nightLink: '#ead28e', nightBtn: '#ead28e', nightOn: '#17190a', high: '#f3e2b5', curtain: '#ead28e', lite: ['#ead28e', '#17190a'], inv: ['#17190a', '#ead28e'],
+    map: ['#f5f3ea', '#cac9ba', '#ead28e', '#2b2e20'], tones: ['#faf0d6', '#f3e2b5', '#eedaa1', '#ead28e', '#b9a56d', '#8f8057', '#564f35', '#3a3727'] },
   // the green of a clipped garden hedge, on pale stone, with one bloom
   hedge: { name: 'Hedge', ground: '#f4f4f1', lift: '#f8f8f6', deep1: '#ecede7', deep2: '#dfe2d3', card: '#ffffff', track: '#dcded2', line: '#b5b9a8', edge: '#7b8070', mid: '#616656', soft: '#4d5243', ink: '#17190a',
     brand: '#3b4a12', fill: '#3b4a12', onFill: '#ffffff', over: '#17190a', accent: '#c8386f', pale: '#f3d3df', night: '#1f290a', foot: '#1f290a', panel: '#2b3710', onNight: '#f7f8f0', nightSoft: '#c6ccb1', nightLink: '#f7f8f0', nightBtn: '#ffffff', nightOn: '#1f290a', high: '#f7f8f0', curtain: '#3b4a12',
