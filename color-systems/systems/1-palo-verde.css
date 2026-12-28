@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Palo Verde. White, near-black and one yellow. The yellow stays on the buttons until one section of the homepage, where it fills the screen.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #ffffff;        /* Page background */
+  --card: #f4f4f1;          /* Cards */
+  --ink: #17190a;           /* Headings and text */
+  --soft: #4c4d42;          /* Smaller text */
+  --brand: #17190a;         /* Links and figures */
+  --fill: #f9d24a;          /* Buttons */
+  --on-fill: #17190a;       /* Text on buttons */
+  --over: #edc232;          /* Buttons under the pointer */
+  --on-over: #17190a;       /* Text on buttons under the pointer */
+  --night: #14170a;         /* Dark sections */
+  --on-night: #ffffff;      /* Text on dark sections */
+  --night-soft: #c8c9bd;    /* Smaller text on dark sections */
+  --foot: #14170a;          /* Footer */
+  --accent: #f9d24a;        /* Second color in drawings */
+  --line: #bcbcb3;          /* Thin lines and sliders */
+  --chip: #ffffff;          /* Quiet chips */
+  --sel: #17190a;           /* Selected chip or date */
+  --on-sel: #ffffff;        /* Text on it */
+  --panel: #1f2212;         /* Price panel */
+  --on-panel: #ffffff;      /* Text on the price panel */
+  --panel-soft: #c8c9bd;    /* Smaller text on it */
+  --say: #17190a;           /* Statement panel */
+  --on-say: #ffffff;        /* Text on it */
+  --say-btn: #f9d24a;       /* Button on it */
+  --say-on: #17190a;        /* Text on that button */
+  --show: #f9d24a;          /* Large color card */
+  --on-show: #17190a;       /* Text on it */
+  --cta: #f9d24a;           /* Closing card */
+  --on-cta: #17190a;        /* Text on it */
+  --cta-btn: #17190a;       /* Button on it */
+  --cta-on: #ffffff;        /* Text on that button */
+  --bar1: #f9d24a;          /* Chart, first part */
+  --bar2: #c8c9bd;          /* Chart, second part */
+  --bar3: #63645b;          /* Chart, smallest part */
+}

@@ -1,0 +1,25 @@
+/* Peach Freeman, color option: Courtyard. Warm cream in place of white, near-black green, roof clay and a touch of amber.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #f7e8c8;        /* Page background */
+  --card: #fffaee;          /* Cards */
+  --ink: #17190a;           /* Headings and text */
+  --soft: #5a5138;          /* Smaller text */
+  --brand: #98481f;         /* Links and figures */
+  --fill: #98481f;          /* Buttons */
+  --on-fill: #fffaee;       /* Text on buttons */
+  --over: #17190a;          /* Buttons under the pointer */
+  --on-over: #ffffff;       /* Text on buttons under the pointer */
+  --night: #14170a;         /* Dark sections */
+  --on-night: #fff0ce;      /* Text on dark sections */
+  --night-soft: #cbbf98;    /* Smaller text on dark sections */
+  --foot: #14170a;          /* Footer */
+  --accent: #dd9b33;        /* Second color in drawings */
+  --line: #bfae84;          /* Thin lines and sliders */
+  --chip: #f7e8c8;          /* Quiet chips */
+  --sel: #98481f;           /* Selected chip or date */
+  --on-sel: #fffaee;        /* Text on it */
+  --panel: #1d200f;         /* Price panel */
+  --on-panel: #fff0ce;      /* Text on the price panel */
+  --panel-soft: #cbbf98;    /* Smaller text on it */
+}

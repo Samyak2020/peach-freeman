@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Hedge. Pale stone and the deep green of a clipped garden hedge, with bougainvillea pink kept for the smallest marks.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #f4f4f1;        /* Page background */
+  --card: #ffffff;          /* Cards */
+  --ink: #17190a;           /* Headings and text */
+  --soft: #4d5243;          /* Smaller text */
+  --brand: #3b4a12;         /* Links and figures */
+  --fill: #3b4a12;          /* Buttons */
+  --on-fill: #ffffff;       /* Text on buttons */
+  --over: #17190a;          /* Buttons under the pointer */
+  --on-over: #ffffff;       /* Text on buttons under the pointer */
+  --night: #1f290a;         /* Dark sections */
+  --on-night: #f7f8f0;      /* Text on dark sections */
+  --night-soft: #c6ccb1;    /* Smaller text on dark sections */
+  --foot: #1f290a;          /* Footer */
+  --accent: #c8386f;        /* Second color in drawings */
+  --line: #b5b9a8;          /* Thin lines and sliders */
+  --chip: #f4f4f1;          /* Quiet chips */
+  --sel: #3b4a12;           /* Selected chip or date */
+  --on-sel: #ffffff;        /* Text on it */
+  --panel: #2b3710;         /* Price panel */
+  --on-panel: #f7f8f0;      /* Text on the price panel */
+  --panel-soft: #c6ccb1;    /* Smaller text on it */
+  --say: #1f290a;           /* Statement panel */
+  --on-say: #f7f8f0;        /* Text on it */
+  --say-btn: #ffffff;       /* Button on it */
+  --say-on: #1f290a;        /* Text on that button */
+  --show: #3b4a12;          /* Large color card */
+  --on-show: #ffffff;       /* Text on it */
+  --cta: #ffffff;           /* Closing card */
+  --on-cta: #17190a;        /* Text on it */
+  --cta-btn: #3b4a12;       /* Button on it */
+  --cta-on: #ffffff;        /* Text on that button */
+  --bar1: #a3ac84;          /* Chart, first part */
+  --bar2: #c8386f;          /* Chart, second part */
+  --bar3: #dde0cf;          /* Chart, smallest part */
+}

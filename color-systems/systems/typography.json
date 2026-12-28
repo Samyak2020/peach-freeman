@@ -1,0 +1,61 @@
+{
+  "name": {
+    "family": "Caudex",
+    "weight": 700,
+    "letterSpacing": "-0.035em",
+    "use": "Her name only"
+  },
+  "text": {
+    "family": "Hanken Grotesk",
+    "styles": {
+      "page-title": {
+        "weight": 480,
+        "size": "clamp(36px, 3.7vw, 68px)",
+        "lineHeight": 1.02,
+        "letterSpacing": "-0.035em"
+      },
+      "section-title": {
+        "weight": 480,
+        "size": "clamp(38px, min(5.6vw, 9.4svh), 104px)",
+        "lineHeight": 1.02,
+        "letterSpacing": "-0.035em"
+      },
+      "statement": {
+        "weight": 460,
+        "size": "clamp(30px, min(4.1vw, 6.9svh), 76px)",
+        "lineHeight": 1.12,
+        "letterSpacing": "-0.034em"
+      },
+      "lead": {
+        "weight": 400,
+        "size": "clamp(20px, 1.6vw, 27px)",
+        "lineHeight": 1.32,
+        "letterSpacing": "-0.01em"
+      },
+      "card-title": {
+        "weight": 560,
+        "size": "24px",
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.015em"
+      },
+      "body": {
+        "weight": 400,
+        "size": "18px",
+        "lineHeight": 1.4,
+        "letterSpacing": "0"
+      },
+      "button": {
+        "weight": 540,
+        "size": "17px",
+        "lineHeight": 1,
+        "letterSpacing": "0"
+      }
+    }
+  },
+  "corners": {
+    "photo": "14px",
+    "card": "22px",
+    "button": "99px"
+  },
+  "buttonHeight": "48px"
+}

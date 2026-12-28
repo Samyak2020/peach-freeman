@@ -1,0 +1,15 @@
+/* Peach Freeman typography, the same in every color system.
+   Hanken Grotesk (variable) for everything, Caudex Bold for her name only. Both have an open license. */
+@font-face { font-family: "Caudex"; src: url("caudex.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Text"; src: url("hanken.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+.name { font: 700 1em/.8 "Caudex", serif; letter-spacing: -0.035em; }
+.page-title { font: 480 clamp(36px, 3.7vw, 68px)/1.02 "Text", system-ui, sans-serif; letter-spacing: -0.035em; }
+.section-title { font: 480 clamp(38px, min(5.6vw, 9.4svh), 104px)/1.02 "Text", system-ui, sans-serif; letter-spacing: -0.035em; }
+.statement { font: 460 clamp(30px, min(4.1vw, 6.9svh), 76px)/1.12 "Text", system-ui, sans-serif; letter-spacing: -0.034em; }
+.lead { font: 400 clamp(20px, 1.6vw, 27px)/1.32 "Text", system-ui, sans-serif; letter-spacing: -0.01em; }
+.card-title { font: 560 24px/1.2 "Text", system-ui, sans-serif; letter-spacing: -0.015em; }
+.body { font: 400 18px/1.4 "Text", system-ui, sans-serif; letter-spacing: normal; }
+.button { font: 540 17px/1 "Text", system-ui, sans-serif; letter-spacing: normal; }
+
+/* corners: photos 14px, cards 22px, buttons and chips fully round. Buttons are at least 48px tall. */

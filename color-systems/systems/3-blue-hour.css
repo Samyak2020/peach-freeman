@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Blue Hour. Cypress black becomes the page. Sky blue takes the titles, links and buttons, and chalk is for reading.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #17190a;        /* Page background */
+  --card: #25281a;          /* Cards */
+  --ink: #f5f3ea;           /* Headings and text */
+  --soft: #cac9ba;          /* Smaller text */
+  --brand: #a8d0ec;         /* Links and figures */
+  --fill: #a8d0ec;          /* Buttons */
+  --on-fill: #17190a;       /* Text on buttons */
+  --over: #c9e2f4;          /* Buttons under the pointer */
+  --on-over: #17190a;       /* Text on buttons under the pointer */
+  --night: #17190a;         /* Dark sections */
+  --on-night: #f5f3ea;      /* Text on dark sections */
+  --night-soft: #cac9ba;    /* Smaller text on dark sections */
+  --foot: #0f1105;          /* Footer */
+  --accent: #a8d0ec;        /* Second color in drawings */
+  --line: #5f614d;          /* Thin lines and sliders */
+  --chip: #17190a;          /* Quiet chips */
+  --sel: #a8d0ec;           /* Selected chip or date */
+  --on-sel: #17190a;        /* Text on it */
+  --panel: #25281a;         /* Price panel */
+  --on-panel: #f5f3ea;      /* Text on the price panel */
+  --panel-soft: #cac9ba;    /* Smaller text on it */
+  --say: #f5f3ea;           /* Statement panel */
+  --on-say: #17190a;        /* Text on it */
+  --say-btn: #17190a;       /* Button on it */
+  --say-on: #a8d0ec;        /* Text on that button */
+  --show: #a8d0ec;          /* Large color card */
+  --on-show: #17190a;       /* Text on it */
+  --cta: #f5f3ea;           /* Closing card */
+  --on-cta: #17190a;        /* Text on it */
+  --cta-btn: #17190a;       /* Button on it */
+  --cta-on: #a8d0ec;        /* Text on that button */
+  --bar1: #a8d0ec;          /* Chart, first part */
+  --bar2: #5f8299;          /* Chart, second part */
+  --bar3: #94957f;          /* Chart, smallest part */
+}

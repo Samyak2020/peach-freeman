@@ -1,0 +1,1011 @@
+{
+  "Palo Verde": {
+    "ground": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#f4f4f1",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#4c4d42",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#f9d24a",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#edc232",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#14170a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#c8c9bd",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#14170a",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#f9d24a",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#bcbcb3",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#1f2212",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#c8c9bd",
+      "$description": "Smaller text on it"
+    },
+    "say": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Statement panel"
+    },
+    "on-say": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on it"
+    },
+    "say-btn": {
+      "$type": "color",
+      "$value": "#f9d24a",
+      "$description": "Button on it"
+    },
+    "say-on": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on that button"
+    },
+    "show": {
+      "$type": "color",
+      "$value": "#f9d24a",
+      "$description": "Large color card"
+    },
+    "on-show": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta": {
+      "$type": "color",
+      "$value": "#f9d24a",
+      "$description": "Closing card"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta-btn": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Button on it"
+    },
+    "cta-on": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on that button"
+    },
+    "bar1": {
+      "$type": "color",
+      "$value": "#f9d24a",
+      "$description": "Chart, first part"
+    },
+    "bar2": {
+      "$type": "color",
+      "$value": "#c8c9bd",
+      "$description": "Chart, second part"
+    },
+    "bar3": {
+      "$type": "color",
+      "$value": "#63645b",
+      "$description": "Chart, smallest part"
+    }
+  },
+  "Walnut": {
+    "ground": {
+      "$type": "color",
+      "$value": "#f5f4f1",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#554f47",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#3a3c2b",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#2e1d0e",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#f8f5ef",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#d0c2b0",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#2e1d0e",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#86b9d8",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#c0bbb1",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#f5f4f1",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#3c2816",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#f8f5ef",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#d0c2b0",
+      "$description": "Smaller text on it"
+    },
+    "say": {
+      "$type": "color",
+      "$value": "#2e1d0e",
+      "$description": "Statement panel"
+    },
+    "on-say": {
+      "$type": "color",
+      "$value": "#f8f5ef",
+      "$description": "Text on it"
+    },
+    "say-btn": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Button on it"
+    },
+    "say-on": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on that button"
+    },
+    "show": {
+      "$type": "color",
+      "$value": "#86b9d8",
+      "$description": "Large color card"
+    },
+    "on-show": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Closing card"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta-btn": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Button on it"
+    },
+    "cta-on": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on that button"
+    },
+    "bar1": {
+      "$type": "color",
+      "$value": "#86b9d8",
+      "$description": "Chart, first part"
+    },
+    "bar2": {
+      "$type": "color",
+      "$value": "#f6e3a1",
+      "$description": "Chart, second part"
+    },
+    "bar3": {
+      "$type": "color",
+      "$value": "#d0c2b0",
+      "$description": "Chart, smallest part"
+    }
+  },
+  "Blue Hour": {
+    "ground": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#25281a",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#f5f3ea",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#cac9ba",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#c9e2f4",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#f5f3ea",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#cac9ba",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#0f1105",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#5f614d",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#25281a",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#f5f3ea",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#cac9ba",
+      "$description": "Smaller text on it"
+    },
+    "say": {
+      "$type": "color",
+      "$value": "#f5f3ea",
+      "$description": "Statement panel"
+    },
+    "on-say": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "say-btn": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Button on it"
+    },
+    "say-on": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Text on that button"
+    },
+    "show": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Large color card"
+    },
+    "on-show": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta": {
+      "$type": "color",
+      "$value": "#f5f3ea",
+      "$description": "Closing card"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta-btn": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Button on it"
+    },
+    "cta-on": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Text on that button"
+    },
+    "bar1": {
+      "$type": "color",
+      "$value": "#a8d0ec",
+      "$description": "Chart, first part"
+    },
+    "bar2": {
+      "$type": "color",
+      "$value": "#5f8299",
+      "$description": "Chart, second part"
+    },
+    "bar3": {
+      "$type": "color",
+      "$value": "#94957f",
+      "$description": "Chart, smallest part"
+    }
+  },
+  "Hedge": {
+    "ground": {
+      "$type": "color",
+      "$value": "#f4f4f1",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#4d5243",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#3b4a12",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#3b4a12",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#1f290a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#f7f8f0",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#c6ccb1",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#1f290a",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#c8386f",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#b5b9a8",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#f4f4f1",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#3b4a12",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#2b3710",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#f7f8f0",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#c6ccb1",
+      "$description": "Smaller text on it"
+    },
+    "say": {
+      "$type": "color",
+      "$value": "#1f290a",
+      "$description": "Statement panel"
+    },
+    "on-say": {
+      "$type": "color",
+      "$value": "#f7f8f0",
+      "$description": "Text on it"
+    },
+    "say-btn": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Button on it"
+    },
+    "say-on": {
+      "$type": "color",
+      "$value": "#1f290a",
+      "$description": "Text on that button"
+    },
+    "show": {
+      "$type": "color",
+      "$value": "#3b4a12",
+      "$description": "Large color card"
+    },
+    "on-show": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on it"
+    },
+    "cta": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Closing card"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Text on it"
+    },
+    "cta-btn": {
+      "$type": "color",
+      "$value": "#3b4a12",
+      "$description": "Button on it"
+    },
+    "cta-on": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on that button"
+    },
+    "bar1": {
+      "$type": "color",
+      "$value": "#a3ac84",
+      "$description": "Chart, first part"
+    },
+    "bar2": {
+      "$type": "color",
+      "$value": "#c8386f",
+      "$description": "Chart, second part"
+    },
+    "bar3": {
+      "$type": "color",
+      "$value": "#dde0cf",
+      "$description": "Chart, smallest part"
+    }
+  },
+  "Courtyard": {
+    "ground": {
+      "$type": "color",
+      "$value": "#f7e8c8",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#fffaee",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#5a5138",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#98481f",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#98481f",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#fffaee",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#14170a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#fff0ce",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#cbbf98",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#14170a",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#dd9b33",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#bfae84",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#f7e8c8",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#98481f",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#fffaee",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#1d200f",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#fff0ce",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#cbbf98",
+      "$description": "Smaller text on it"
+    }
+  },
+  "Red Rock": {
+    "ground": {
+      "$type": "color",
+      "$value": "#eae0d1",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#fffcf7",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#2b0c13",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#674640",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#6d1626",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#6d1626",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#fffcf7",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#2b0c13",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#3d0c18",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#fdebd6",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#dcb9a4",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#360a14",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#cb9444",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#bfa994",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#eae0d1",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#6d1626",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#fffcf7",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#3d0c18",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#fdebd6",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#dcb9a4",
+      "$description": "Smaller text on it"
+    }
+  },
+  "Lake": {
+    "ground": {
+      "$type": "color",
+      "$value": "#e3edf0",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#15282f",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#465860",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#1b4452",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#1b4452",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#15282f",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#10222a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#eaf2f4",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#b5c7cd",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#10222a",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#6f97a4",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#a9bcc3",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#e3edf0",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#1b4452",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#1b4452",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#eaf2f4",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#b5c7cd",
+      "$description": "Smaller text on it"
+    }
+  }
+}

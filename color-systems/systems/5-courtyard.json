@@ -1,0 +1,109 @@
+{
+  "Courtyard": {
+    "ground": {
+      "$type": "color",
+      "$value": "#f7e8c8",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#fffaee",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#5a5138",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#98481f",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#98481f",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#fffaee",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#17190a",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#14170a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#fff0ce",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#cbbf98",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#14170a",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#dd9b33",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#bfae84",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#f7e8c8",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#98481f",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#fffaee",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#1d200f",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#fff0ce",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#cbbf98",
+      "$description": "Smaller text on it"
+    }
+  }
+}

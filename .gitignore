@@ -1,0 +1,8 @@
+# kept on the computer, not in the repository
+/archive/
+/inspiration/
+/source-photos/
+/.claude/
+node_modules/
+.DS_Store
+Thumbs.db

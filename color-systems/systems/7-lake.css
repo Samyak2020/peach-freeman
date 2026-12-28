@@ -1,0 +1,25 @@
+/* Peach Freeman, color option: Lake. Cool blue greens on pale mist, with white cards. The quietest of them all.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #e3edf0;        /* Page background */
+  --card: #ffffff;          /* Cards */
+  --ink: #15282f;           /* Headings and text */
+  --soft: #465860;          /* Smaller text */
+  --brand: #1b4452;         /* Links and figures */
+  --fill: #1b4452;          /* Buttons */
+  --on-fill: #ffffff;       /* Text on buttons */
+  --over: #15282f;          /* Buttons under the pointer */
+  --on-over: #ffffff;       /* Text on buttons under the pointer */
+  --night: #10222a;         /* Dark sections */
+  --on-night: #eaf2f4;      /* Text on dark sections */
+  --night-soft: #b5c7cd;    /* Smaller text on dark sections */
+  --foot: #10222a;          /* Footer */
+  --accent: #6f97a4;        /* Second color in drawings */
+  --line: #a9bcc3;          /* Thin lines and sliders */
+  --chip: #e3edf0;          /* Quiet chips */
+  --sel: #1b4452;           /* Selected chip or date */
+  --on-sel: #ffffff;        /* Text on it */
+  --panel: #1b4452;         /* Price panel */
+  --on-panel: #eaf2f4;      /* Text on the price panel */
+  --panel-soft: #b5c7cd;    /* Smaller text on it */
+}
