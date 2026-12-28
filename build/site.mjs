@@ -12,7 +12,7 @@ export const BROKERAGE = {
 export const LENDER = 'Mortgage loan originator with NEXA Lending, NMLS 2870845. NEXA Lending is a trade name of NEXA Mortgage, LLC, NMLS 1660690.';
 export const PHONE = '+17252620484', PHONE_SAY = '725-262-0484', EMAIL = 'pfreeman@axenrealty.com';
 
-const P = (n) => `assets/photos/${n}-1000.webp`;
+const P = (n) => `assets/photos/${n}-1000.webp`, M = (n) => `assets/map/menu-${n}.webp`;
 /* The main menu, in the doc's order. Each entry: [page, name, photo, where to look in it, the line under the photo] */
 export const MENU = [
   { name: 'Buy', id: 'm-buy', links: [
@@ -30,13 +30,13 @@ export const MENU = [
     ['fha-loans', 'FHA loans', P('room-timber'), '50% 60%', 'If your credit history is still growing'],
     ['down-payment-help', 'Down payment help', P('1763713512979'), '54% 60%', 'Savings aren’t the only road to a home'],
     ['jumbo-dscr-loans', 'Jumbo and DSCR loans', P('house-boulders'), '60% 62%', 'For a larger home, or a rental']] },
-  { name: 'Henderson', id: 'm-areas', links: [
-    ['areas/henderson', 'Henderson', P('1636580742835'), '50% 60%', 'Several towns sharing a name'],
-    ['areas/summerlin', 'Summerlin', P('1614411280615'), '50% 60%', 'Up against Red Rock Canyon'],
-    ['areas/north-las-vegas', 'North Las Vegas', P('1776708254050'), '50% 60%', 'Parks, trails and newer homes'],
-    ['areas/enterprise-southwest', 'Enterprise and Southwest', P('1780635764589'), '50% 60%', 'Growing communities south of the Strip'],
-    ['areas/centennial-hills', 'Centennial Hills', P('1707286556643'), '50% 60%', 'With the mountains close by'],
-    ['areas', 'All areas', P('1516325759459'), '50% 60%', 'Find the right neighborhood']] },
+  { name: 'Areas', id: 'm-areas', links: [              // this list shows the Areas page's own map instead of photos (build/menu-maps.mjs makes the pictures)
+    ['areas', 'All areas', M('all'), '50% 50%', 'Find the right neighborhood'],
+    ['areas/henderson', 'Henderson', M('henderson'), '50% 50%', 'Several towns sharing a name'],
+    ['areas/summerlin', 'Summerlin', M('summerlin'), '50% 50%', 'Up against Red Rock Canyon'],
+    ['areas/north-las-vegas', 'North Las Vegas', M('north-las-vegas'), '50% 50%', 'Parks, trails and newer homes'],
+    ['areas/enterprise-southwest', 'Enterprise and Southwest', M('enterprise-southwest'), '50% 50%', 'Growing communities south of the Strip'],
+    ['areas/centennial-hills', 'Centennial Hills', M('centennial-hills'), '50% 50%', 'With the mountains close by']] },
   { name: 'Healthy Homes and Community', id: 'm-healthy', links: [
     ['healthy-homes', 'Healthy Homes', P('1651077837628'), '50% 78%', 'What to notice in a home'],
     ['community', 'Community and events', P('1764174861962'), '60% 60%', 'Making your house a home']] },

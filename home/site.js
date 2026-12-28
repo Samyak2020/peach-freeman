@@ -16,10 +16,11 @@
     }));
   };
   const look = (a, now) => {
-    if (a === shown) return; const first = now || !shown; shown = a; z++;
+    if (a === shown) return; const map = (l) => !!l && l.dataset.img.includes('/map/'), maps = map(a) && map(shown), first = now || !shown; shown = a; z++; win.classList.toggle('mp', map(a));
     hows.forEach((w) => w.links.forEach((l) => l.classList.toggle('at', l === a))); const say = win.children[2]; say.textContent = a.dataset.say;
     a._im.forEach((m, k) => {
       m.style.visibility = 'visible'; m.style.zIndex = z; if (first || still) return;
+      if (maps) return m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });      // the same map: it stays put and only the lit area changes
       m.animate([{ clipPath: 'inset(100% 0 0 0)', transform: 'translateY(14%) scale(1.06)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 620, delay: k * 60, easing: 'cubic-bezier(.22,.8,.2,1)', fill: 'backwards' });
       win.children[k].animate([{ transform: 'none' }, { transform: `translateX(${k ? 5 : -5}px)`, offset: .3 }, { transform: 'none' }], { duration: 680, easing: 'ease-in-out' });
     });
