@@ -10,10 +10,10 @@ html.recolor::view-transition-group(*){animation-duration:.6s}html.recolor::view
 @media (max-height:470px){.cs>*{width:30px;height:30px}}
 html[data-colors=bluehour] :is(h1,h2){color:#ead28e}
 /* Blue Hour: the last card is chalk, the one bright thing on a dark page */
-html[data-colors=bluehour] .card{--ink:#17190a;--soft:#4c4d42;background:#f5f3ea;color:#17190a}html[data-colors=bluehour] .card h2{color:#17190a}
-html[data-colors=bluehour] .card .btn,html[data-colors=bluehour] main .shot .card .pair .btn.btn{background:#17190a;color:#ead28e}@media (hover:hover){html[data-colors=bluehour] .card .pair:hover .btn{background:#33361f}}
+html[data-colors=bluehour] .card{--ink:#0e1002;--soft:#4c4d42;background:#f5f3ea;color:#0e1002}html[data-colors=bluehour] .card h2{color:#0e1002}
+html[data-colors=bluehour] .card .btn,html[data-colors=bluehour] main .shot .card .pair .btn.btn{background:#0e1002;color:#ead28e}@media (hover:hover){html[data-colors=bluehour] .card .pair:hover .btn{background:#2a2d17}}
 html[data-colors=bluehour] .dot:before,html[data-colors=bluehour] .dot:after{background:#ead28e}
-html[data-colors=bluehour] :is(.ab main,.notable,.ease){background:#17190a!important}html[data-colors=bluehour].live :is(.notable,.ease){background:none!important}html[data-colors=bluehour] footer{background:#0f1105}
+html[data-colors=bluehour] :is(.ab main,.notable,.ease){background:#0e1002!important}html[data-colors=bluehour].live :is(.notable,.ease){background:none!important}html[data-colors=bluehour] footer{background:#080901}
 /* Palo Verde: on yellow, the button turns black */
 html[data-colors=paloverde] .card{background:#f9d24a}html[data-colors=paloverde] .card .lead{color:#33341f}
 html[data-colors=paloverde] .card .btn,html[data-colors=paloverde] .card .pair .btn{background:#17190a;color:#fff}@media (hover:hover){html[data-colors=paloverde] .card .pair:hover .btn{background:#33361f}}
