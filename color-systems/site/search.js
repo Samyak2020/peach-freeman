@@ -5,7 +5,7 @@
   const lenis = window.lenis = mv && window.Lenis ? new Lenis({ lerp: .085, wheelMultiplier: .95 }) : null;
   if (lenis) { const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   const find = $('.find'), flds = $$('.fld', find), wrap = $('.br'), grid = $('.br-grid'), homes = $$('.home', grid), say = $('.br-say'), status = $('.br-bar p'), lux = $('.br-lux'), none = $('.br-none'), all = $('.br-all'), wipe = $('.br-x'), note = $('.br-note'), toggle = $('.br-map-b');
-  const pins = $$('.vh'), ways = $$('.vl-a'), S = { area: '', slug: '', lo: 0, hi: 0 };
+  const pins = $$('.vh'), ways = $$('.vl-a,.vl-g'), more = $('.br-more-b'), FIRST = 12, S = { area: '', slug: '', lo: 0, hi: 0 };
   const phone = matchMedia('(max-width:820px)');
   const vEl = $('.valley'), V = Valley(vEl, (v) => vEl.classList.toggle('sm', v.s < .64)), tags = $$('.vt', vEl), side = $('.br-map');
   const sharp = (k) => $$('.vi[data-a]', vEl).forEach((p) => { const on = p.dataset.a === k; if (on && !p.src) { p.onload = () => p.classList.add('here'); p.src = p.dataset.src; } p.classList.toggle('on', on); });
@@ -21,15 +21,16 @@
       const x = a.left - b.left, y = a.top - b.top; if (x || y || a.width !== b.width) h.animate([{ transformOrigin: '0 0', transform: `translate(${x}px,${y}px) scale(${a.width / b.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.6,0,.14,1)' }); });
   };
   const point = (a) => { ways.forEach((w) => w.classList.toggle('on', w.dataset.a === (S.slug || a))); tags.forEach((t) => t.classList.toggle('on', t.dataset.n === (S.slug || a))); };      // a shape and its name answer together
-  const apply = () => {
+  const apply = (keep) => {
+    if (keep !== true) S.more = false;                 // a long list starts with twelve; any change of filter starts it again
     const on = (h) => { const d = h.dataset, has = d.has.split(', '); return (!S.slug || d.slug === S.slug) && +d.beds >= S.beds && +d.baths >= S.baths && (!S.type.length || S.type.includes(d.type)) && (S.year !== 'new' || has.includes('New build')) && (S.hoa !== '0' || has.includes('No HOA')) && S.has.every((k) => has.includes(k)); };
     const wait = [(S.lo || S.hi) && 'price', +S.size && 'inside space', +S.year && 'year built', +S.hoa && 'HOA cost'].filter(Boolean), list = wait.join(', ').replace(/, ([^,]*)$/, ' and $1');      // the samples have no real figures for these yet
-    change(() => { note.hidden = !list; if (list) note.textContent = `${list[0].toUpperCase() + list.slice(1)} will narrow these once real listings are connected.`; homes.forEach((h) => { h.hidden = !on(h); }); const n = homes.filter((h) => !h.hidden).length; say.hidden = n < homes.length; none.hidden = n > 0; lux.hidden = !S.has.includes('Luxury'); });
-    const n = homes.filter((h) => !h.hidden).length;
+    change(() => { note.hidden = !list; if (list) note.textContent = `${list[0].toUpperCase() + list.slice(1)} will narrow these once real listings are connected.`; homes.forEach((h) => { h.hidden = !on(h); }); const L = homes.filter((h) => !h.hidden), n = L.length; if (!S.more) L.slice(FIRST).forEach((h) => { h.hidden = true; }); more.hidden = S.more || n <= FIRST; apply.n = n; say.hidden = n < homes.length; none.hidden = n > 0; lux.hidden = !S.has.includes('Luxury'); });
+    const n = apply.n;
     status.innerHTML = `<b>${n || 'No'} sample home${n === 1 ? '' : 's'}</b> <span>${S.area ? 'in ' + S.area : 'across the valley'}</span>`;
     $$('.p-go .btn', find).forEach((b) => { b.textContent = n ? `Show ${n} home${n === 1 ? '' : 's'}` : 'No homes match'; });
     wipe.hidden = !(S.slug || wait.length || +S.beds || +S.baths || S.type.length || S.year !== '0' || S.hoa || S.has.length);
-    pins.forEach((p) => p.classList.toggle('off', homes[p.dataset.i].hidden)); point(''); side.classList.toggle('at', !!S.slug);
+    pins.forEach((p) => p.classList.toggle('off', homes[p.dataset.i].hidden || (!S.slug && p.dataset.i >= FIRST))); point(''); side.classList.toggle('at', !!S.slug);
     if (S.slug !== apply.at) { apply.at = S.slug; sharp(S.slug); const w = S.slug && ways.find((k) => k.dataset.a === S.slug).getBBox(), m = w && Math.max(Math.max(w.width, w.height) * .12, 120 - w.width / 2); V.keep(0, 0); V.fit(w ? [w.x - m, w.y - m, w.width + 2 * m, w.height + 2 * m] : null, 1300); all.hidden = !S.slug; }
   }; apply.at = '';
 
@@ -45,7 +46,7 @@
   find.addEventListener('focusout', (e) => { const f = e.target.closest('.fld'); if (f && e.relatedTarget && !f.contains(e.relatedTarget)) $('button', f).setAttribute('aria-expanded', 'false'); });
   find.addEventListener('submit', (e) => { e.preventDefault(); shut(); const y = wrap.getBoundingClientRect().top + scrollY - 84; Ride(lenis, y); });
   const areas = $$('.p-areas button'), slug = (n) => n.toLowerCase().replace(' and ', ' ').replace(/ /g, '-');
-  const pick = (name) => { S.area = name; S.slug = name ? slug(name) : ''; areas.forEach((x) => x.setAttribute('aria-pressed', x.dataset.area === name)); show(flds[0], name || 'Anywhere'); apply(); };
+  const pick = (name) => { S.area = name; S.slug = name ? slug(name) : ''; areas.forEach((x) => x.setAttribute('aria-pressed', x.dataset.area === name)); show(flds[0], name || 'All areas'); apply(); };
   areas.forEach((b) => b.addEventListener('click', () => { pick(b.dataset.area); shut(); $('button', flds[0]).focus({ preventScroll: true }); }));
   // price: two handles on one line, or type it. "450" means $450,000 and "1.2" means $1.2 million
   const PR = [0, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 800, 900, 1000, 1250, 1500, 2000, 3000, 0].map((k) => k * 1000), END = PR.length - 1, rng = $('.rng'), lo = $('#f-min'), hi = $('#f-max'), from$ = $('#f-from'), to$ = $('#f-to');
@@ -77,7 +78,7 @@
   all.addEventListener('click', () => pick(''));
 
   /* ---------- the map ---------- */
-  [...ways, ...tags].forEach((w) => { const k = w.dataset.a || w.dataset.n; w.addEventListener('pointerenter', () => point(k)); w.addEventListener('pointerleave', () => point('')); w.addEventListener('click', () => pick(S.slug === k ? '' : areas.find((b) => b.dataset.area && slug(b.dataset.area) === k).dataset.area)); });
+  [...ways, ...tags, $('.vl-v')].forEach((w) => { const k = w.dataset.a || w.dataset.n; w.addEventListener('pointerenter', () => point(k)); w.addEventListener('pointerleave', () => point('')); w.addEventListener('click', () => pick(S.slug === k || k === 'all' ? '' : areas.find((b) => b.dataset.area && slug(b.dataset.area) === k).dataset.area)); });
   const lit = (i) => pins.forEach((p) => p.classList.toggle('on', +p.dataset.i === i));
   homes.forEach((h, i) => { h.addEventListener('pointerenter', () => lit(i)); h.addEventListener('pointerleave', () => lit(-1)); });
   pins.forEach((p) => { const k = homes[p.dataset.i].dataset.slug; p.addEventListener('pointerenter', () => point(k)); p.addEventListener('pointerleave', () => point('')); });
@@ -85,11 +86,12 @@
     const h = homes[p.dataset.i], y = h.getBoundingClientRect().top + scrollY - Math.max(96, (innerHeight - h.offsetHeight) / 2); Ride(lenis, y);
     if (mv) h.animate([{ transform: 'none' }, { transform: 'scale(1.025)' }, { transform: 'none' }], { duration: 700, delay: 500, easing: 'ease-in-out' }); $('a', h).focus({ preventScroll: true });
   }));
+  $('button', more).addEventListener('click', () => { const next = homes.filter((h) => !h.hidden).length; S.more = true; apply(true); homes.filter((h) => !h.hidden)[next]?.querySelector('a').focus({ preventScroll: true }); });
   const map = (on) => { change(() => { wrap.classList.toggle('wide', !on); toggle.setAttribute('aria-pressed', on); }); if (on) V.size(); };
   toggle.addEventListener('click', () => map(wrap.classList.contains('wide')));
 
   if (phone.matches) { wrap.classList.add('wide'); toggle.setAttribute('aria-pressed', 'false'); }
-  lay();
+  apply();
   const from = () => { const k = location.hash.slice(1), b = areas.find((x) => x.dataset.area && slug(x.dataset.area) === k); if (b) pick(b.dataset.area); if (k === 'luxury') { set('has', ['Luxury']); names(); apply(); } };
   // coming back from a home: the same filters and the same place in the list
   addEventListener('pagehide', () => { try { sessionStorage.setItem('pf-browse', JSON.stringify({ y: scrollY, S, wide: wrap.classList.contains('wide') })); } catch (e) {} });
@@ -97,7 +99,7 @@
   addEventListener('hashchange', from);
   if (was?.S) {
     history.scrollRestoration = 'manual'; S.lo = was.S.lo; S.hi = was.S.hi; price(); Object.keys(NONE).forEach((k) => set(k, was.S[k])); names(); if (was.wide !== wrap.classList.contains('wide')) map(!was.wide);
-    pick(was.S.area); homes.forEach((x) => x.getAnimations().forEach((a) => a.finish()));
+    pick(was.S.area); if (was.S.more) { S.more = true; apply(true); } homes.forEach((x) => x.getAnimations().forEach((a) => a.finish()));
     const back = () => { scrollTo(0, was.y); lenis?.scrollTo(was.y, { immediate: true, force: true }); }; back(); requestAnimationFrame(back); return;
   }
   from(); if (location.hash) requestAnimationFrame(() => { scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true }); });

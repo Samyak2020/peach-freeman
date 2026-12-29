@@ -1,7 +1,7 @@
 /* The map in the menu's Areas list: the Areas page's own map, photographed with each area lit. Run it after changing that map, then run build/colors.mjs:
    node build/menu-maps.mjs            (needs Microsoft Edge)   one picture for the whole valley and one for each area, in every palette. Name one or more (coast,sunset) to do only those */
 import { spawn } from 'child_process'; import fs from 'fs'; import http from 'http'; import os from 'os'; import path from 'path'; import { PALETTES } from './palettes.mjs';
-const only = process.argv[2], AREAS = ['', 'henderson', 'summerlin', 'north-las-vegas', 'enterprise-southwest', 'centennial-hills'], W = 480, H = 326, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const only = process.argv[2], AREAS = ['all', 'henderson', 'summerlin', 'north-las-vegas', 'enterprise-southwest', 'centennial-hills'], W = 480, H = 326, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = '.' + decodeURIComponent(new URL(q.url, 'http://x').pathname); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : d); }); }); await new Promise((r) => srv.listen(4427, r));
 const run = async (k, n) => {
@@ -15,7 +15,7 @@ const run = async (k, n) => {
     const s = document.createElement('style'); s.textContent = '.hu{position:fixed!important;inset:0!important;z-index:999;margin:0!important;padding:0!important}.hu-m{position:absolute!important;inset:0 auto auto 0!important;width:${W}px!important;height:${H}px!important;margin:0!important;--l0:-1px!important;--l1:26px!important;--mr:2vw!important;overflow:hidden}.hu-m .valley{padding:26px 14px 34px!important}.hu .clear,.hu .soft{-webkit-mask:none!important;mask:none!important}.vt{font-size:12.5px!important;visibility:hidden}.vt.on{visibility:visible}*{transition:none!important;animation:none!important}'; document.head.append(s); })()`); await wait(700);
   const out = `color-systems/maps/${k}`; fs.mkdirSync(out, { recursive: true });
   for (const a of AREAS) { await js(`document.querySelectorAll('.hu-a a').forEach((l) => l.dispatchEvent(new Event('blur'))); ${a ? `document.querySelector('.hu-a a[data-a=${a}]').dispatchEvent(new PointerEvent('pointerenter'))` : ''}`); await wait(250);
-    const r = await send('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 0, y: 0, width: W, height: H, scale: 1 } }); fs.writeFileSync(`${out}/menu-${a || 'all'}.webp`, Buffer.from(r.data, 'base64')); }
+    const r = await send('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 0, y: 0, width: W, height: H, scale: 1 } }); fs.writeFileSync(`${out}/menu-${a}.webp`, Buffer.from(r.data, 'base64')); }
   ws.close(); p.kill(); await wait(300); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} console.log(k, 'done');
 };
 const q = Object.keys(PALETTES).filter((k) => !only || only.split(',').includes(k)).map((k, i) => [k, i]); await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await run(...q.shift()); })); srv.close(); process.exit();

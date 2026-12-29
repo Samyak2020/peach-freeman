@@ -1,15 +1,17 @@
-/* Community */
+/* Community, and Healthy Homes */
 .flow main{background:linear-gradient(#f7e8c8,#fbf0d8 30%,#fcf3df 65%,#f7e9ca)}
 .hh-p h2{font-size:clamp(34px,min(4.1vw,7.6svh),78px);line-height:1.04;letter-spacing:-.042em;text-wrap:balance}
 .hh-p main .mo-l{display:inline-block;padding:9px 0;font-weight:560;color:var(--deep);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 /* the words sit over the doorway, with everyone in the kitchen below them */
 .hh-p .fu{--zoom:1.26}.hh-p .fu-p img{object-position:50% 0}@media (min-aspect-ratio:17/10){.hh-p .fu{--zoom:1.14}}
+/* on Healthy Homes they sit against the wall and the ceiling, with the class below them and the teacher to the right */
+.ho-p .fu{--zoom:1.16}.ho-p .fu-p img{left:0;object-position:50% 0}@media (max-aspect-ratio:3/2){.ho-p .fu{--zoom:1.34}}
+.ho-p .fu h1{font-size:clamp(40px,min(5.6vw,12svh),112px);line-height:1;white-space:nowrap}
 
 /* what to notice: Peach on one side, four plain things on the other */
 .hh-n{display:grid;grid-template-columns:minmax(0,calc(45vw - var(--m))) minmax(0,1fr);align-items:center;padding:clamp(90px,18svh,220px) var(--m) 0}
 .hh-n figure{margin:0;width:min(35vw,72svh)}.hh-n figure img{display:block;width:100%;height:auto;aspect-ratio:1280/1601;object-fit:cover;border-radius:22px}
 .hh-n figcaption{max-width:26em;padding-top:clamp(10px,2svh,20px);font-size:clamp(17px,min(1.2vw,2.35svh),20px);line-height:1.4;color:var(--soft)}.hh-n figcaption .mo-l{padding:4px 0;white-space:nowrap}
-.hh-n .hh-r>.lead{max-width:27em;padding-top:clamp(14px,2.8svh,32px)}
 .hh-n dl{display:grid;gap:clamp(18px,3.7svh,44px);padding-top:clamp(30px,6.4svh,78px)}
 .hh-n dl>div{display:grid;grid-template-columns:clamp(180px,16.5vw,310px) minmax(0,1fr);align-items:baseline}
 .hh-n dt{font-size:clamp(25px,min(2.3vw,4.4svh),42px);font-weight:480;letter-spacing:-.036em;line-height:1.08}.hh-n dt i{font-style:normal}
@@ -40,6 +42,7 @@
 @media (max-width:1100px) and (min-width:821px){.hh-n dl>div{grid-template-columns:1fr;gap:4px}.hh-s{grid-template-columns:1fr}.hh-s h3{min-height:0}}
 @media (max-width:820px){
   .hh-p h2{font-size:min(9.4vw,48px)}.hh-p .fu{--zoom:1.3}.hh-p .fu-p img{object-position:55% 0}.hh-p .fu-p:after{background:linear-gradient(rgba(16,26,28,.42),rgba(16,26,28,.56) 40%,rgba(16,26,28,.5) 58%,rgba(16,26,28,.08) 80%)}
+  .ho-p .fu{--zoom:1.56}.ho-p .fu-p img{left:-28%;object-position:62% 0}.ho-p .fu-p:after{background:linear-gradient(rgba(16,26,28,.4),rgba(16,26,28,.58) 42%,rgba(16,26,28,.56) 62%,rgba(16,26,28,.1))}.ho-p .fu h1{font-size:min(10.8vw,76px)}
   .hh-n,.hh-m,.hh-g,.hh-e{display:block;padding-top:96px}
   .hh-n figure{width:auto;max-width:520px}.hh-n figure img{border-radius:18px}.hh-r{padding-top:56px}.hh-n dl{gap:24px;padding-top:32px}.hh-n dl>div{grid-template-columns:1fr;gap:4px}.hh-n dt{font-size:27px}.hh-n dd{font-size:18px}
   .hh-w{padding:26px 0 28px;font-size:23px;line-height:1.46}.hh-m>img{max-width:520px;margin-top:44px;border-radius:18px}

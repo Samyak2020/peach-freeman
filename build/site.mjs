@@ -19,7 +19,8 @@ export const MENU = [
     ['buy', 'Buying a home', P('1559006863'), '50% 72%', 'Five steps to your keys'],
     ['search', 'Search homes', P('house-mountain'), '50% 57%', 'Homes for sale across the valley'],
     ['first-time-buyers', 'First-time buyers', P('1601276174812'), '50% 38%', 'Every new term, explained'],
-    ['luxury', 'Luxury homes', P('house-timber'), '62% 60%', 'Privacy, craftsmanship and space']] },
+    ['luxury', 'Luxury homes', P('house-timber'), '62% 60%', 'Privacy, craftsmanship and space'],
+    ['healthy-homes', 'Healthy Homes', P('1651077837628'), '50% 78%', 'What to notice in a home']] },
   { name: 'Sell', id: 'm-sell', links: [
     ['sell', 'Selling a home', P('1785024773247'), '60% 60%', 'Find out what your home may be worth'],
     ['sell-and-buy', 'Sell and buy together', P('1624213647811'), '50% 56%', 'Both closings on one calendar']] },
@@ -52,7 +53,7 @@ export const FOOTER = [
 ];
 
 /* Pages that moved: the old address opens the new one, so links already sent keep working */
-export const MOVED = { 'healthy-homes': 'community' };
+export const MOVED = {};
 
 /* Every loan page ends with the other loan pages, and with the page that explains one person doing both jobs */
 export const LOANS = [['pre-approval', 'How pre-approval works'], ['va-loans', 'VA loans'], ['fha-loans', 'FHA loans'], ['down-payment-help', 'Down payment help'], ['jumbo-dscr-loans', 'Jumbo and DSCR loans'], ['index#together', 'Your agent and loan officer in one']];

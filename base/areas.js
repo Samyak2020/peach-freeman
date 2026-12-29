@@ -1,7 +1,7 @@
 /* Areas: the map of the whole valley, and the five area pages where a dot crosses the map as you read. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const root = document.documentElement, mv = root.classList.contains('mv'), el = $('.valley'), ways = $$('.vl-a,.vl-f', el);
+  const root = document.documentElement, mv = root.classList.contains('mv'), el = $('.valley'), ways = $$('.vl-a,.vl-f,.vl-g', el);
   const lenis = window.lenis = mv && window.Lenis ? new Lenis({ lerp: .085, wheelMultiplier: .95 }) : null;
   let every = () => {}; if (mv) { const loop = (t) => { lenis?.raf(t); every(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 
@@ -14,10 +14,11 @@
     const V = Valley(el), hu = $('.hu'); ways.forEach((p, i) => p.style.setProperty('--n', i)); el.classList.add('drawn');
     const links = $$('.hu-a a'), tags = $$('.vt', el), set = (a) => { links.forEach((l) => l.classList.toggle('on', l.dataset.a === a)); tags.forEach((t) => t.classList.toggle('on', t.dataset.n === a)); hu.classList.toggle('some', !!a); ways.forEach((p) => p.classList.toggle('on', p.dataset.a === a)); };
     links.forEach((l) => { l.addEventListener('pointerenter', () => set(l.dataset.a)); l.addEventListener('focus', () => set(l.dataset.a)); l.addEventListener('blur', () => set('')); }); $('.hu-a').addEventListener('pointerleave', () => set(''));
-    [...ways, ...tags].forEach((p) => { const k = p.dataset.a || p.dataset.n; p.addEventListener('pointerenter', () => set(k)); p.addEventListener('pointerleave', () => set('')); p.addEventListener('click', () => links.find((l) => l.dataset.a === k).click()); });
+    [...ways, ...tags, $('.vl-v', el)].forEach((p) => { const k = p.dataset.a || p.dataset.n; p.addEventListener('pointerenter', () => set(k)); p.addEventListener('pointerleave', () => set('')); p.addEventListener('click', () => links.find((l) => l.dataset.a === k).click()); });
     // the word you press grows into the title of its page while the map closes in; only then does the page change
     let pass = false;
     links.forEach((l) => {
+      if (l.dataset.a === 'all') return;                // every home in the valley: an ordinary link to the search page
       l.addEventListener('pointerenter', () => { ahead(l.href); new Image().src = `assets/map/${l.dataset.a}.webp`; }, { once: true });
       l.addEventListener('click', (e) => {
         if (!mv || pass || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); if (hu.classList.contains('leaving')) return;
