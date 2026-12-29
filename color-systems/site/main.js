@@ -1,6 +1,6 @@
 /* Two window panes. Each .slot in the HTML marks where a pane should sit, and between slots the panes glide from one to the next.
    They do it twice: the opening film becomes Peach's window, and the house in Home and Loan parts into the Two Doors.
-   Everywhere else photos scroll with the page: the large home settles into its place, and the map comes up over the doors. */
+   Everywhere else photos scroll with the page. The map section is still: it arrives like any other part of the page and holds while the places change. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement, live = root.classList.contains('live');
@@ -82,7 +82,7 @@
   const make = (cls, parent) => { const d = document.createElement('div'); d.className = cls; parent.append(d); return d; };
   const slots = $$('.slot').map((el) => {
     const d = el.dataset, sticky = getComputedStyle(el).position === 'sticky';
-    return { el, run: +d.run, joined: d.p === 'ab', p: d.p, full: el.classList.contains('full'), host: el.closest('.d-in'), sticky, glue: 'glue' in d, clips: (d.clips || '').split(' ').filter(Boolean).map((c) => matchMedia('(max-width:820px)').matches ? c.replace('.mp4', '-m.mp4') : c),      // phones get lighter copies
+    return { el, run: +d.run, joined: d.p === 'ab', p: d.p, full: el.classList.contains('full'), sticky, glue: 'glue' in d, clips: (d.clips || '').split(' ').filter(Boolean).map((c) => matchMedia('(max-width:820px)').matches ? c.replace('.mp4', '-m.mp4') : c),      // phones get lighter copies
      
       fx: +(d.fx || .5), fy: +(d.fy || .5), z: +(d.z || 0), leaf: d.leaf && d.leaf.split(' ').map(Number), room: d.room,
       imgs: $$('img', el) };
@@ -145,16 +145,13 @@
   const measure = () => {
     vw = root.clientWidth; vh = innerHeight; const sy = scrollY;
     docEnd = root.scrollHeight - vh;
-    // the two doors rest here; the map starts to cover them once they have been still for a moment
-    const sv = xText.offsetHeight, dBox = dIn.getBoundingClientRect(), dH = doorSlots[0].el.getBoundingClientRect().height;
-    const hold = Math.round(vw <= 820 ? Math.min(92, sv - dBox.height - 84) : (sv - dH) / 2 + Math.min(34, sv * .045));
-    doors.style.setProperty('--hold', hold + 'px'); explore.style.setProperty('--lap', Math.round(hold + dBox.height + sv * .05) + 'px');
+    // on a phone the two doors land near the top, so the words under them are on the screen too
+    const doorsAt = vw <= 820 ? Math.min(92, xText.offsetHeight - dIn.offsetHeight - 84) : null;
     slots.forEach((s) => {
       const box = s.el.getBoundingClientRect(); s.w = box.width; s.h = box.height; s.x = box.left;
-      if (s.host) { const pb = doors.getBoundingClientRect(), hb = s.host.getBoundingClientRect(), pt = parseFloat(getComputedStyle(doors).paddingTop) || 0, off = box.top - hb.top; s.top = pb.top + sy + pt + off; s.hold = hold + off; s.travel = pb.height - pt - hb.height; }
-      else if (s.sticky) { const pb = s.el.parentElement.getBoundingClientRect(); s.top = pb.top + sy; s.hold = parseFloat(getComputedStyle(s.el).top) || 0; const pt = parseFloat(getComputedStyle(s.el.parentElement).paddingTop) || 0; s.top = pb.top + sy + pt; s.travel = pb.height - pt - box.height; }
+      if (s.sticky) { const pb = s.el.parentElement.getBoundingClientRect(); s.top = pb.top + sy; s.hold = parseFloat(getComputedStyle(s.el).top) || 0; const pt = parseFloat(getComputedStyle(s.el.parentElement).paddingTop) || 0; s.top = pb.top + sy + pt; s.travel = pb.height - pt - box.height; }
       else { s.top = box.top + sy; s.travel = s.hold = 0; }
-      const mid = s.full ? 0 : s.glue ? s.top - (s.el.parentElement.getBoundingClientRect().top + sy) : s.hold ? s.hold : (vh - s.h) / 2 + Math.min(34, vh * .045);      // centred in the space below the menu
+      const mid = s.full ? 0 : s.leaf && doorsAt !== null ? doorsAt : s.glue ? s.top - (s.el.parentElement.getBoundingClientRect().top + sy) : s.hold ? s.hold : (vh - s.h) / 2 + Math.min(34, vh * .045);      // centred in the space below the menu
       s.in = s.top - mid; s.out = s.in + s.travel;
     });
     measureN();
@@ -221,12 +218,14 @@
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); }); el.addEventListener('pointerleave', off); el.addEventListener('focus', on); el.addEventListener('blur', off);
   }));
   const touch = matchMedia('(hover: none)').matches;
-  const doorsText = $('.d-text'), xText = $('.x-text'), hello = $('.hello'), helloS = slots.find((s) => s.glue), helloAll = $$('.hl-a,.hl-b,.lead,.h-vid', hello), hearMe = $('.h-pl', hello), hiThere = $('.hl-a', hello), doors = $('.doors'), dIn = $('.d-in'), explore = $('.explore'), xPh = $('.x-ph'), xIm = $('.x-im'), X = { in: 0, travel: 1, imgs: $$('.x-im img').map((im, i) => Object.assign(im, { op: i ? 0 : 1, z: 0 })) }, shot = $('.shot'), shotPh = $('.s-ph'), shotImg = $('.s-ph img'), card = $('.card'), heroText = $('.hero-text');
+  const doorsText = $('.d-text'), xText = $('.x-text'), hello = $('.hello'), helloS = slots.find((s) => s.glue), helloAll = $$('.hl-a,.hl-b,.lead,.h-vid', hello), hearMe = $('.h-pl', hello), hiThere = $('.hl-a', hello), dIn = $('.d-in'), xPh = $('.x-ph'), X = { in: 0, travel: 1, imgs: $$('.x-im img').map((im, i) => Object.assign(im, { op: i ? 0 : 1, z: 0 })) }, shot = $('.shot'), shotPh = $('.s-ph'), shotImg = $('.s-ph img'), card = $('.card'), heroText = $('.hero-text');
   helloS.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') helloS.want = 1; }); helloS.el.addEventListener('pointerleave', () => { helloS.want = 0; });
   const fade = (el, v) => { v = Math.round(v * 100) / 100; if (el._v !== v) { el._v = v; el.style.opacity = v; el.style.pointerEvents = v < .3 ? 'none' : ''; } };
   // keyboard: tabbing into words that are still faded brings the page to them
   const goTo = (y) => Ride(lenis, y);
-  [[heroText, slots[0]], [hello, helloS], [doorsText, doorSlots[0]], [xText, X]].forEach(([el, s]) => el.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && (el === hello ? helloAll[0] : el)._v < .9) requestAnimationFrame(() => goTo(s.in + 4)); }));
+  [[heroText, slots[0]], [hello, helloS], [doorsText, doorSlots[0]]].forEach(([el, s]) => el.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && (el === hello ? helloAll[0] : el)._v < .9) requestAnimationFrame(() => goTo(s.in + 4)); }));
+  xText.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && scrollY < X.in - 4) requestAnimationFrame(() => goTo(X.in + 4)); });
+  map.classList.add('go');
 
   const drawPanes = (run, ri, sy, now, dt) => {
     run.panes.forEach((p) => {
@@ -329,18 +328,13 @@
     const hi = smooth(sy, helloS.in - .34 * vh, helloS.in - .03 * vh); helloAll.forEach((el) => fade(el, hi));
     helloS.near = (helloS.near || 0) + ((helloS.want || 0) - (helloS.near || 0)) * (1 - Math.exp(-dt / 180));
     films.forEach(([L, p]) => L.film.run(!L.film.held && p.el.style.visibility === 'visible' && L.vis === 1 && !document.hidden && !root.classList.contains('watching')));
-    map.classList.toggle('go', xText._v > .55);
-    fade(doorsText, smooth(tDoors, .74, .98)); { const s = doorSlots[0], a = sy - s.in; doorsText.style.transform = `translateY(${(catchUp(a, .07 * vh) - catchUp(a - s.travel, .07 * vh)).toFixed(1)}px)`; }      // the words are held exactly as the photos are
-    // the map comes up over the doors, a little narrower than the screen, and widens as it covers them
+    fade(doorsText, smooth(tDoors, .74, .98));
+    // the map section holds still; only its photo changes, with the place
     if (sy > X.in - 1.3 * vh && sy < X.in + X.travel + 1.2 * vh) {
-      const wide = smooth(sy, X.in - .9 * vh, X.in - .22 * vh), d = dt / 900, top = X.imgs[area], over = X.imgs.filter((m) => m !== top && m.z > top.z && m.op > 0);
-      if (xPh._w !== wide) { xPh._w = wide; xPh.style.clipPath = wide < 1 ? `inset(0 ${((1 - wide) * 6).toFixed(2)}% round ${(14 * Math.min(1, (1 - wide) * 6)).toFixed(1)}px)` : ''; }
+      const d = dt / 900, top = X.imgs[area], over = X.imgs.filter((m) => m !== top && m.z > top.z && m.op > 0);
       if (top.op < 1) top.op = Math.min(1, top.op + d); else if (over.length) over.forEach((m) => m.op = Math.max(0, m.op - d)); else X.imgs.forEach((m) => { if (m !== top) m.op = 0; });
       X.imgs.forEach((m) => { if (m._o !== m.op) { m._o = m.op; m.style.opacity = smooth(m.op).toFixed(3); m.style.visibility = m.op ? 'visible' : 'hidden'; } });
-      xIm.style.transform = `scale(${(1.02 + .012 * Math.sin(now / 2600)).toFixed(5)})`;
-      xPh.style.setProperty('--veil', smooth(sy, X.in - .5 * vh, X.in - .06 * vh).toFixed(3));
     }
-    fade(xText, smooth(sy, X.in - .34 * vh, X.in - .03 * vh));
     // the last photo widens as it arrives, then the card settles on it
     const wide = smooth(sy, shotTop - .95 * vh, shotTop - .4 * vh), cardIn = smooth(sy, shotTop - .62 * vh, shotTop - .36 * vh);
     if (sy > shotTop - 1.3 * vh || shotPh._w !== wide) {
