@@ -343,7 +343,7 @@
       "$description": "Chart, smallest part"
     }
   },
-  "Carmine": {
+  "Lantern": {
     "ground": {
       "$type": "color",
       "$value": "#ffffff",
@@ -351,7 +351,7 @@
     },
     "card": {
       "$type": "color",
-      "$value": "#faf2ee",
+      "$value": "#fde5d6",
       "$description": "Cards"
     },
     "ink": {
@@ -361,17 +361,17 @@
     },
     "soft": {
       "$type": "color",
-      "$value": "#573f3a",
+      "$value": "#553d38",
       "$description": "Smaller text"
     },
     "brand": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#260a0a",
       "$description": "Links and figures"
     },
     "fill": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#260a0a",
       "$description": "Buttons"
     },
     "on-fill": {
@@ -381,27 +381,27 @@
     },
     "over": {
       "$type": "color",
-      "$value": "#260a0a",
+      "$value": "#fc8e42",
       "$description": "Buttons under the pointer"
     },
     "on-over": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#260a0a",
       "$description": "Text on buttons under the pointer"
     },
     "night": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#fbbf98",
       "$description": "Dark sections"
     },
     "on-night": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#260a0a",
       "$description": "Text on dark sections"
     },
     "night-soft": {
       "$type": "color",
-      "$value": "#fbd3b9",
+      "$value": "#4a2620",
       "$description": "Smaller text on dark sections"
     },
     "foot": {
@@ -416,7 +416,7 @@
     },
     "line": {
       "$type": "color",
-      "$value": "#cdb7ae",
+      "$value": "#d9b5a1",
       "$description": "Thin lines and sliders"
     },
     "chip": {
@@ -426,7 +426,7 @@
     },
     "sel": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#260a0a",
       "$description": "Selected chip or date"
     },
     "on-sel": {
@@ -436,52 +436,52 @@
     },
     "panel": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#fbbf98",
       "$description": "Price panel"
     },
     "on-panel": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#260a0a",
       "$description": "Text on the price panel"
     },
     "panel-soft": {
       "$type": "color",
-      "$value": "#fbd3b9",
+      "$value": "#4a2620",
       "$description": "Smaller text on it"
     },
     "say": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#fbbf98",
       "$description": "Statement panel"
     },
     "on-say": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#260a0a",
       "$description": "Text on it"
     },
     "say-btn": {
       "$type": "color",
-      "$value": "#fbbf98",
+      "$value": "#260a0a",
       "$description": "Button on it"
     },
     "say-on": {
       "$type": "color",
-      "$value": "#260a0a",
+      "$value": "#ffffff",
       "$description": "Text on that button"
     },
     "show": {
       "$type": "color",
-      "$value": "#fbbf98",
+      "$value": "#fc8e42",
       "$description": "Large color card"
     },
     "on-show": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#260a0a",
       "$description": "Text on it"
     },
     "cta": {
       "$type": "color",
-      "$value": "#fbbf98",
+      "$value": "#fbbd71",
       "$description": "Closing card"
     },
     "on-cta": {
@@ -491,7 +491,7 @@
     },
     "cta-btn": {
       "$type": "color",
-      "$value": "#95241f",
+      "$value": "#260a0a",
       "$description": "Button on it"
     },
     "cta-on": {
@@ -501,7 +501,7 @@
     },
     "bar1": {
       "$type": "color",
-      "$value": "#fbbf98",
+      "$value": "#ffffff",
       "$description": "Chart, first part"
     },
     "bar2": {
@@ -511,7 +511,7 @@
     },
     "bar3": {
       "$type": "color",
-      "$value": "#fbbd71",
+      "$value": "#8a5a4a",
       "$description": "Chart, smallest part"
     }
   },

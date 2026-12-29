@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Lantern. White pages and black bean words. Blush fills whole screens, orange gets the one big moment, and earth yellow closes the page.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #ffffff;        /* Page background */
+  --card: #fde5d6;          /* Cards */
+  --ink: #260a0a;           /* Headings and text */
+  --soft: #553d38;          /* Smaller text */
+  --brand: #260a0a;         /* Links and figures */
+  --fill: #260a0a;          /* Buttons */
+  --on-fill: #ffffff;       /* Text on buttons */
+  --over: #fc8e42;          /* Buttons under the pointer */
+  --on-over: #260a0a;       /* Text on buttons under the pointer */
+  --night: #fbbf98;         /* Dark sections */
+  --on-night: #260a0a;      /* Text on dark sections */
+  --night-soft: #4a2620;    /* Smaller text on dark sections */
+  --foot: #260a0a;          /* Footer */
+  --accent: #fc8e42;        /* Second color in drawings */
+  --line: #d9b5a1;          /* Thin lines and sliders */
+  --chip: #ffffff;          /* Quiet chips */
+  --sel: #260a0a;           /* Selected chip or date */
+  --on-sel: #ffffff;        /* Text on it */
+  --panel: #fbbf98;         /* Price panel */
+  --on-panel: #260a0a;      /* Text on the price panel */
+  --panel-soft: #4a2620;    /* Smaller text on it */
+  --say: #fbbf98;           /* Statement panel */
+  --on-say: #260a0a;        /* Text on it */
+  --say-btn: #260a0a;       /* Button on it */
+  --say-on: #ffffff;        /* Text on that button */
+  --show: #fc8e42;          /* Large color card */
+  --on-show: #260a0a;       /* Text on it */
+  --cta: #fbbd71;           /* Closing card */
+  --on-cta: #260a0a;        /* Text on it */
+  --cta-btn: #260a0a;       /* Button on it */
+  --cta-on: #ffffff;        /* Text on that button */
+  --bar1: #ffffff;          /* Chart, first part */
+  --bar2: #fc8e42;          /* Chart, second part */
+  --bar3: #8a5a4a;          /* Chart, smallest part */
+}
