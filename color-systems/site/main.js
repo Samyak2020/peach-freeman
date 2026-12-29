@@ -140,7 +140,8 @@
   /* ---------- measuring ---------- */
     const isDark = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11 < 124;
   let vw = 0, vh = 0, lh = 0, docEnd = 0, shotTop = 0, shotH = 1, nameBox = null, grounds = [];
-  const n1 = $('#n1'), n2 = $('#n2'), brand = $('.brand');
+  const n1 = $('#n1'), n2 = $('#n2'), brand = $('.brand'), names = $('.names'), onPhoto = names.cloneNode(true);
+  onPhoto.classList.add('on'); $$('span', onPhoto).forEach((el) => el.removeAttribute('id')); names.after(onPhoto);      // while the photo opens, the letters over it are white and the ones still on the page stay in its text color
   const measure = () => {
     vw = root.clientWidth; vh = innerHeight; const sy = scrollY;
     docEnd = root.scrollHeight - vh;
@@ -241,7 +242,7 @@
       if (ri === 0) { const h = .1 * vh; r.y -= catchUp(sy - p.hop[0][1], h); }      // the window is picked up by the page as it lands
       if (ri === 0 && q < 1) {                       // the panes open from the middle of the screen
         const o = q, s = p.k === 'a' ? -1 : 1, w = r.w * o, h = mix(vh * .3, r.h, o);
-        r.x = s < 0 ? vw / 2 - w : vw / 2; r.w = w + (s < 0 ? 1 : 0); r.y = (r.h - h) / 2; r.h = h;
+        r.x = s < 0 ? vw / 2 - w : vw / 2; r.w = w + (s < 0 ? 1 : 0); r.y = (r.h - h) / 2; r.h = o ? h : 0;      // nothing shows, not even a line, until it starts to open
       }
       p.i = i; p.t = t; if (ri === 1 && p.k === 'a') tDoors = clamp((sy - p.hop[0][0]) / (p.hop[0][1] - p.hop[0][0]));
     });
@@ -359,8 +360,13 @@
 
     // her name travels from the middle, to the corners, to the header
     const n = smooth(sy, vh * .03, vh * .5);
-    [n1, n2].forEach((el, i) => { const b = nameBox[i], v = [0, 1, 2].map((k) => mix(mix(b.c[k], b.h[k], qn), b.l[k], n)); el.style.transform = `translate(${v[0]}px,${v[1]}px) scale(${v[2]})`; });
-    const w = clamp(smooth(q, .5, .8) - smooth(n, .7, .95)), col = `rgb(${inkNow.map((c) => Math.round(mix(c, 255, w))).join()})`;
+    const parting = q < 1, spans = parting ? [n1, n2, ...onPhoto.children] : [n1, n2];
+    spans.forEach((el, i) => { const b = nameBox[i % 2], v = [0, 1, 2].map((k) => mix(mix(b.c[k], b.h[k], qn), b.l[k], n)); el.style.transform = `translate(${v[0]}px,${v[1]}px) scale(${v[2]})`; });
+    if (parting) { const [p, o] = runs[0].panes.map((e) => e.r), x0 = Math.min(p.x, o.x), y0 = Math.min(p.y, o.y), x1 = Math.max(p.x + p.w, o.x + o.w), y1 = Math.max(p.y + p.h, o.y + o.h), c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join();
+      onPhoto.style.clipPath = `polygon(${c})`; names.style.clipPath = `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${c})`; }
+    if (parting === onPhoto.hidden) { onPhoto.hidden = !parting; if (!parting) names.style.clipPath = ''; }
+    const ink = inkNow, pale = !grounds[0].dark, base = n > .5 || isDark(ink) === pale ? ink : pale ? [20, 12, 7] : [255, 250, 238];      // on the page itself the name is always the opposite of what it stands on
+    const w = parting ? 0 : 1 - smooth(n, .7, .95), col = `rgb(${base.map((c) => Math.round(mix(c, 255, w))).join()})`;
     if (col !== cur) { cur = col; n1.style.color = n2.style.color = col; }
     brand.style.setProperty('--b', smooth(n, .5, .95).toFixed(3));
     root.classList.toggle('past', n > .6);

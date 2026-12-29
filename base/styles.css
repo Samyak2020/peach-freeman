@@ -53,7 +53,7 @@ h3{font-weight:560;font-size:24px;letter-spacing:-.015em;line-height:1.2}
 .names span{position:absolute;left:0;top:0;transform-origin:0 0;font:700 var(--name)/.8 Name,serif;letter-spacing:-.035em;white-space:nowrap}
 .names,.live .hero-text,.top{transition:opacity .8s}.settled .hero-text.hero-text{transition:none}
 .hn{font:700 var(--name)/.8 Name,serif;letter-spacing:-.035em;color:#fffaee;white-space:nowrap;display:block}
-html:not(.live) .names{display:none}
+html:not(.live) .names,.names[hidden]{display:none}.names.on{color:#fff}
 .live .hn,.live .ln{visibility:hidden}
 .intro .top,.intro .hero-text{opacity:0}
 
