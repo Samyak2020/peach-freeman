@@ -19,9 +19,9 @@
 .cal-g button{position:relative;display:grid;place-items:center;width:min(46px,100%);height:clamp(40px,6.1svh,48px);border-radius:99px;font-size:18px;font-weight:560;font-variant-numeric:tabular-nums;transition:background-color .2s,color .2s,scale .16s var(--ease)}
 @media (hover:hover){.cal-g button:hover{background:rgb(var(--b-f9ecd0))}}.cal-g button[aria-pressed=true]{background:var(--sel);color:var(--on-sel)}
 .cal-g button:disabled{font-weight:400;color:rgb(var(--t-9f906a));cursor:default;background:none}
-.cal-g small{position:absolute;bottom:3px;font-size:11px;line-height:1;font-weight:500}
+.cal-g small{position:absolute;bottom:3px;font-size:12px;line-height:1;font-weight:500}
 .times{display:flex;flex-direction:column;gap:clamp(8px,1.6svh,16px)}.times .cal-m{padding-bottom:0}
-.times h3{padding-bottom:6px;font-size:15px;font-weight:460;letter-spacing:0;color:var(--soft)}
+.times .tm{display:block;padding-bottom:6px;line-height:1.2;font-size:15px;font-weight:460;letter-spacing:0;color:var(--soft)}
 .times div p{display:flex;flex-wrap:wrap;gap:6px}
 .times button{min-width:74px;min-height:44px;padding:0 12px;border-radius:12px;font-size:17px;font-weight:540;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px rgb(var(--t-dccaa0));transition:background-color .2s,color .2s,box-shadow .2s,scale .16s var(--ease)}
 @media (hover:hover){.times button:hover{box-shadow:inset 0 0 0 1.5px var(--deep)}}.times button[aria-pressed=true]{background:var(--sel);color:var(--on-sel);box-shadow:none}

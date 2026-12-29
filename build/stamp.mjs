@@ -36,7 +36,7 @@ const footer = (file) => {
   <div class="f-top">
     <p class="f-say">My Focus <br>Is You</p>
     <nav class="f-nav" aria-label="Footer">${FOOTER.map(([h, L]) => `
-      <div><h3>${h}</h3><ul>${L.map(([p, n]) => `<li><a href="${link(p)}"${p === me ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul></div>`).join('')}
+      <div><h2>${h}</h2><ul>${L.map(([p, n]) => `<li><a href="${link(p)}"${p === me ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul></div>`).join('')}
     </nav>
   </div>
   <div class="f-low">
@@ -55,7 +55,7 @@ const footer = (file) => {
 const loans = (file) => {
   const { me, link } = from(file);
   return `<!-- loan links: written in build/site.mjs -->
-  <nav class="ll" aria-labelledby="ll-h"><h2 id="ll-h">More about home loans</h2><ul>${LOANS.filter((l) => l[0] !== me).map(([p, n]) => `<li><a href="${link(p)}">${n}</a></li>`).join('')}</ul></nav>
+  <nav class="ll" aria-labelledby="ll-h"><h2 id="ll-h">More About Home Loans</h2><ul>${LOANS.filter((l) => l[0] !== me).map(([p, n]) => `<li><a href="${link(p)}">${n}</a></li>`).join('')}</ul></nav>
   <!-- /loan links -->`;
 };
 let n = 0;
@@ -65,6 +65,9 @@ for (const f of files) {
   put(/<header class="top">[\s\S]*?<\/header>/, header(f)); put(/<footer>[\s\S]*?<\/footer>/, footer(f));
   put(/<div class="reach">[\s\S]*?<\/div>/, `<div class="reach"><a href="tel:${PHONE}">Call</a><a href="sms:${PHONE}">Text</a></div>`);
   put(/<!-- loan links[\s\S]*?<!-- \/loan links -->/, loans(f), false);
+  // what a shared link shows: the page's own title and description. The picture needs the final web address, so it waits for launch
+  const T = /<title>([\s\S]*?)<\/title>/.exec(s)[1].trim(), D = /<meta name="description" content="([^"]*)">/.exec(s)[0];
+  s = s.replace(/<meta property="og:[^>]*>\n/g, '').replace(D, () => D + '\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Peach Freeman">\n<meta property="og:title" content="' + T.replace(/"/g, '&quot;') + '">\n<meta property="og:description" content="' + /content="([^"]*)"/.exec(D)[1] + '">');
   if (s !== was) { fs.writeFileSync(at, s); n++; }
 }
 console.log(`${files.length} pages, ${n} updated`);

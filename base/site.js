@@ -53,6 +53,7 @@
     over(w.btn, 'pointerenter', () => { hi = setTimeout(() => drop(w), open ? 130 : 70); }); over(w.btn, 'pointerleave', () => clearTimeout(hi));
     w.el.addEventListener('focusout', (e) => { if (wide.matches && open === w && e.relatedTarget && !w.el.contains(e.relatedTarget)) drop(null); });
   });
+  bar.addEventListener('focusout', (e) => { if (!wide.matches && bar.classList.contains('open') && e.relatedTarget && !bar.contains(e.relatedTarget)) closeMenu(); });
   over(bar, 'pointerleave', () => { bye = setTimeout(() => drop(null), 220); }); over(bar, 'pointerenter', () => clearTimeout(bye));
   // everything the first opening needs is ready beforehand: the bar's real width and the photos
   const fit = () => bar.style.setProperty('--bw', bar.offsetWidth + 2 + 'px'); fit(); new ResizeObserver(fit).observe(bar);

@@ -91,13 +91,13 @@
   const film = (ly, list) => {
     const V = list.map((src, i) => { const v = document.createElement('video'); v.className = 'clip-v'; v.muted = v.playsInline = v.disablePictureInPicture = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = i ? 'none' : 'auto'; v.loop = list.length === 1; v.src = src; v.tabIndex = -1; ly.append(v); return v; });
     let on = 0, going = false, z = 1;
-    const show = (i) => { const v = V[i]; on = i; v.style.zIndex = ++z; v.currentTime = 0; if (v.currentTime > .2) v.load(); if (going) v.play().catch(() => {}); };
+    const show = (i) => { const v = V[i]; on = i; ly.dataset.clip = i; v.style.zIndex = ++z; v.currentTime = 0; if (v.currentTime > .2) v.load(); if (going) v.play().catch(() => {}); };
     V.forEach((v, i) => {
       const n = (i + 1) % V.length;
       v.addEventListener('playing', () => { if (i !== on) return; v.classList.add('in'); ly.classList.add('lit'); V[n].preload = 'auto'; setTimeout(() => { if (i === on) V.forEach((w) => { if (w !== v) { w.classList.remove('in'); w.pause(); } }); }, 1250); });      // the last one stays until this one is really moving
       if (V.length > 1) { v.addEventListener('timeupdate', () => { if (i === on && v.duration - v.currentTime < 1.3 && V[n].readyState > 2) show(n); }); v.addEventListener('ended', () => { if (i === on) show(n); }); }
     });
-    if (V.length > 1) V[1].preload = 'metadata';
+    ly.dataset.clip = 0; if (V.length > 1) V[1].preload = 'metadata';
     return { held: false, now: () => V[on], run: (yes) => { if (yes === going) return; going = yes; if (yes) V[on].play().catch(() => {}); else V.forEach((v) => v.pause()); } };
   };
   const films = [], sparing = navigator.connection?.saveData;
@@ -140,26 +140,6 @@
   /* ---------- measuring ---------- */
     const isDark = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11 < 124;
   let vw = 0, vh = 0, lh = 0, docEnd = 0, shotTop = 0, shotH = 1, nameBox = null, grounds = [];
-  /* ---------- the sky: a scheme can ask for one long sunset behind the page in place of a color for each section. It is a tall strip with the light at its foot; scrolling lets it sink, so the light goes down and the dark comes from above ---------- */
-  const skyStops = () => null, FALL = 1.7, skyEl = document.createElement('canvas'), sky = { on: false, at: -1, tones: [] };      // FALL: how fast the strip sinks. Slower shows more of the sunset on one screen
-  skyEl.className = 'sky'; skyEl.hidden = true; skyEl.setAttribute('aria-hidden', 'true'); document.body.prepend(skyEl);
-  const lin = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, unlin = (v) => 255 * clamp(v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055);
-  const toLab = (h) => { const [r, g, b] = [1, 3, 5].map((k) => lin(parseInt(h.slice(k, k + 2), 16))), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
-    return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
-  const fromLab = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
-    return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(unlin); };
-  const setSky = (sy) => {
-    const stops = skyStops(); sky.on = !!stops; if (!stops) { skyEl.hidden = true; return; }
-    const at = stops.map(([el, off, h]) => [$('main > .' + el).getBoundingClientRect().top + sy + off * vh, toLab(h)]), n = 1200;
-    sky.a = at[0][0] - .25 * vh; sky.b = at[at.length - 1][0] + .1 * vh; const both = $('main > .both').getBoundingClientRect().top + sy, doors = $('main > .doors').getBoundingClientRect().top + sy; sky.even = [Math.min(both + .05 * vh, doors - .9 * vh), doors - .66 * vh]; sky.end = $('.explore').getBoundingClientRect().top + sy;
-    const pad = .5 * vh / FALL, from = sky.a - pad, span = sky.b - sky.a + 2 * pad; let j = 0;
-    let row = Array.from({ length: n }, (_, i) => { const y = from + span * i / (n - 1); while (j < at.length - 2 && y > at[j + 1][0]) j++; const t = clamp((y - at[j][0]) / (at[j + 1][0] - at[j][0])); return at[j][1].map((v, k) => mix(v, at[j + 1][1][k], t)); });
-    const R = Math.round(.17 * vh / span * n); for (let pass = 0; pass < 3; pass++) row = row.map((_, i) => [0, 1, 2].map((k) => { let s = 0; for (let d = -R; d <= R; d++) s += row[clamp(i + d, 0, n - 1)][k]; return s / (2 * R + 1); }));      // no corner is left anywhere in it, so the speed of the change never jumps
-    sky.tones = row.map(fromLab); sky.from = from; sky.span = span; sky.h = (sky.b - sky.a) * FALL + vh;
-    skyEl.width = 1; skyEl.height = n; const c = skyEl.getContext('2d'), im = c.createImageData(1, n); sky.tones.forEach((t, i) => { const o = (n - 1 - i) * 4; t.forEach((v, k) => im.data[o + k] = Math.round(v)); im.data[o + 3] = 255; }); c.putImageData(im, 0, 0);
-    skyEl.style.height = sky.h.toFixed(1) + 'px';
-  };
-  const toneAt = (y) => sky.tones[Math.round(clamp((y - sky.from) / sky.span) * (sky.tones.length - 1))];
   const n1 = $('#n1'), n2 = $('#n2'), brand = $('.brand'), names = $('.names'), onPhoto = names.cloneNode(true);
   onPhoto.classList.add('on'); $$('span', onPhoto).forEach((el) => el.removeAttribute('id')); names.after(onPhoto);      // while the photo opens, the letters over it are white and the ones still on the page stay in its text color
   const measure = () => {
@@ -185,7 +165,6 @@
     fitMap();
     shotH = shot.offsetHeight; shotTop = shot.getBoundingClientRect().top + sy;
     grounds = $$('[data-ground]').map((el) => { const h = el.dataset.ground, c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); return { y: el.getBoundingClientRect().top + sy, cover: el === N, c, dark: isDark(c) }; });
-    setSky(sy);
     // her name: three places it can be
     const heroTop = $('.hero').getBoundingClientRect().top;
     const at = (id) => { const b = $(id).getBoundingClientRect(); return b; };
@@ -206,11 +185,8 @@
     let y = s.top + clamp(at0, 0, s.travel) + soft - sy;
     if (!s.joined) return { x: s.x, y, w: s.w, h: s.h, full: 0 };
     const half = Math.round(s.w / 2);
-    let x = k === 'a' ? s.x : s.x + half, w = k === 'a' ? half + 3 : s.w - half, dy = 0;
-    if (!s.full && !s.glue) {                        // joined photos arrive as two halves and close up
-      const apart = 1 - smooth(sy, s.in - .95 * vh, s.in - .12 * vh), gap = apart * vw * .02;
-      dy = apart * vh * (k === 'a' ? .26 : -.05); w -= gap; if (k === 'b') x += gap;
-    }
+    const x = k === 'a' ? s.x : s.x + half, w = k === 'a' ? half + 3 : s.w - half; let dy = 0;
+    if (!s.full && !s.glue) dy = (1 - smooth(sy, s.in - .95 * vh, s.in - .12 * vh)) * vh * .1;      // a photo always arrives in one piece, and only parts when it turns into the two doors
     return { x, y: y + dy, w, h: s.h, full: s.full ? 1 : 0 };
   };
 
@@ -380,7 +356,7 @@
     if (parting) { const [p, o] = runs[0].panes.map((e) => e.r), x0 = Math.min(p.x, o.x), y0 = Math.min(p.y, o.y), x1 = Math.max(p.x + p.w, o.x + o.w), y1 = Math.max(p.y + p.h, o.y + o.h), c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join();
       onPhoto.style.clipPath = `polygon(${c})`; names.style.clipPath = `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${c})`; }
     if (parting === onPhoto.hidden) { onPhoto.hidden = !parting; if (!parting) names.style.clipPath = ''; }
-    const ink = [23, 25, 10], pale = !grounds[0].dark, base = n > .5 || isDark(ink) === pale ? ink : pale ? [20, 12, 7] : [255, 250, 238];      // on the page itself the name is always the opposite of what it stands on
+    const ink = [23, 25, 10], pale = !grounds[0].dark, base = n > .5 || isDark(ink) === pale ? ink : pale ? [13, 10, 8] : [255, 250, 238];      // on the page itself the name is always the opposite of what it stands on
     const w = parting ? 0 : 1 - smooth(n, .7, .95), col = `rgb(${base.map((c) => Math.round(mix(c, 255, w))).join()})`;
     if (col !== cur) { cur = col; n1.style.color = n2.style.color = col; }
     brand.style.setProperty('--b', smooth(n, .5, .95).toFixed(3));
@@ -389,15 +365,7 @@
     // the ground drifts through the day; no section has a background of its own. Light to dark is one clean change, so text never sits on a middle tone
     let g = grounds[0].c; const y = sy + vh * .5;
     for (let i = 1; i < grounds.length; i++) { const turn = grounds[i].dark !== grounds[i - 1].dark, t = turn ? +(y > grounds[i].y + vh * (grounds[i].cover && vw > 820 ? .48 : .14)) : smooth(y, grounds[i].y - vh * .4, grounds[i].y + vh * .6); if (t > 0) g = g.map((c, k) => mix(c, grounds[i].c[k], t)); }
-    let night = isDark(g);
-    const up = sky.on && sy < sky.end; if (up === skyEl.hidden) skyEl.hidden = !up;
-    root.classList.toggle('one-sky', up); if (up) {                                        // the sky takes its time: it follows the page a little behind, and the words turn light only once it is dark behind them
-      const to = clamp(sy, sky.a, sky.b); sky.at = sky.at < 0 ? to : sky.at + (to - sky.at) * (1 - Math.exp(-dt / 340));
-      const flat = smooth(sky.at, ...sky.even);      // past the statement the gradient evens out into one color, and that color goes down to the dark all together, so Two Doors stands on a single color
-      skyEl.style.transform = `translate3d(0,${(FALL * (sky.at - sky.b)).toFixed(2)}px,0)`;
-      const t = toneAt(sky.at + (1 - flat) * (vw <= 820 ? .36 : .2) * vh / FALL); night = .2126 * lin(t[0]) + .7152 * lin(t[1]) + .0722 * lin(t[2]) < .185; g = toneAt(sky.at); if (!flat) g = g.map((v) => Math.round(v / 6) * 6); skyEl.style.opacity = (1 - flat).toFixed(3);
-    } else sky.at = -1;
-    g = g.map(Math.round).join(); if (g !== ground) { ground = g; root.style.backgroundColor = `rgb(${g})`; root.classList.toggle('night', night); }
+    const night = isDark(g); g = g.map(Math.round).join(); if (g !== ground) { ground = g; root.style.backgroundColor = `rgb(${g})`; root.classList.toggle('night', night); }
   };
 
   /* ---------- go ---------- */

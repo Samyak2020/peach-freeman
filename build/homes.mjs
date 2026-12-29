@@ -93,7 +93,7 @@ edit('base/search.html',
 for (const [slug, [area]] of Object.entries(AREAS)) {
   const L = HOMES.filter((h) => h.area === slug), html = `<!-- homes: written by build/homes.mjs -->
   <section class="hs" id="homes" aria-labelledby="hs-h">
-    <h2 id="hs-h">Homes for sale here</h2>
+    <h2 id="hs-h">Homes for Sale Here</h2>
     <ul>
 ${L.slice(0, ON_AREA).map((h, i) => `      ${open(h, i)}
         ${photos(h, '../')}

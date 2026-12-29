@@ -118,7 +118,7 @@
     const paint = () => {
       $$('[data-day]', G).forEach((b) => { const on = +b.dataset.day === S.day; b.setAttribute('aria-pressed', on); b.tabIndex = on ? 0 : -1; });
       const list = slots(S.day), by = ['morning', 'afternoon', 'evening'].map((p) => [p, list.filter((m) => part(m) === p)]).filter((g) => g[1].length);
-      T.innerHTML = `<p class="cal-m">${long(S.day)}</p>` + by.map(([p, l]) => `<div><h3>${p[0].toUpperCase() + p.slice(1)}</h3><p>${l.map((m) => `<button type="button" data-min="${m}" aria-pressed="${m === S.min}" aria-label="${clock(m)} ${ampm(m)}">${clock(m)}</button>`).join('')}</p></div>`).join('');
+      T.innerHTML = `<p class="cal-m">${long(S.day)}</p>` + by.map(([p, l]) => `<div role="group" aria-label="${p[0].toUpperCase() + p.slice(1)}"><b class="tm" aria-hidden="true">${p[0].toUpperCase() + p.slice(1)}</b><p>${l.map((m) => `<button type="button" data-min="${m}" aria-pressed="${m === S.min}" aria-label="${clock(m)} ${ampm(m)}">${clock(m)}</button>`).join('')}</p></div>`).join('');
       if (S.min === null) { sum.innerHTML = 'Pick a time that works for you.<small>All times are Las Vegas time. These are samples for now.</small>'; }
       else { const t = theirs(S.day, S.min); sum.innerHTML = `${wday(S.day)} at ${clock(S.min)} ${ampm(S.min)}<small>Las Vegas time${t ? `, ${t}` : ''}</small>`; $('.sum2', f).textContent = `${long(S.day)} at ${clock(S.min)} ${ampm(S.min)}`; }
       sum.classList.remove('nudge');

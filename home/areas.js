@@ -56,7 +56,7 @@
       to.u.style.transform = k ? `translate(${(z.x + .17 * fs * q - to.x).toFixed(2)}px,${(z.y + (to.y - z.w.y) * q - .06 * fs * q * k - to.y).toFixed(2)}px) scale(${(q * (1 + .25 * k)).toFixed(4)})` : '';
       nav.style.setProperty('--b', b.toFixed(1) + 'px'); veil.style.height = b + 34 + parseFloat(getComputedStyle(nav).marginTop) + 'px';
     }
-    veil.style.opacity = Math.min(1, s / 26); veil.style.background = `linear-gradient(#140c07,#180f09 30%,#180f09 65%,#140c07) 0 ${main.getBoundingClientRect().top - veil.getBoundingClientRect().top}px/100% ${main.offsetHeight}px no-repeat`;
+    veil.style.opacity = Math.min(1, s / 26); veil.style.background = `linear-gradient(#0d0a08,#110d0b 30%,#110d0b 65%,#0d0a08) 0 ${main.getBoundingClientRect().top - veil.getBoundingClientRect().top}px/100% ${main.offsetHeight}px no-repeat`;
   };
   shape(); addEventListener('resize', shape); document.fonts?.ready.then(shape); addEventListener('scroll', shrink, { passive: true });
   const open = (on, focus) => { const b = $('button', h); pop.hidden = !on; b.setAttribute('aria-expanded', on); if (on) $$('a', pop).forEach((a) => a.matches('[aria-current]') || a._ahead || (a._ahead = 1, ahead(a.href))); if (focus) (on ? $('[aria-current]', pop) : b).focus({ preventScroll: true }); };
