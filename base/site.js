@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const toast = $('.toast'), bar = $('.bar'), menu = $('.menu'); let tt;
-  const wide = matchMedia('(min-width:1261px)'), mouse = matchMedia('(hover:hover)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width:1101px)'), mouse = matchMedia('(hover:hover)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* The menu's lists: the window shows the page you're pointing at. Its two halves lift one after the other. All the lists share the one window. */
   const win = $('.hw-p'), hows = [...document.querySelectorAll('.how')].map((el) => ({ el, btn: $('button', el), box: $('.drop-in', el), links: [...el.querySelectorAll('.hw-l a')] }));
   let open = null, shown = null, z = 1, built = false, bye = 0, hi = 0, dim = 0;

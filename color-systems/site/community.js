@@ -1,4 +1,4 @@
-/* Healthy homes and community: one word breathes when you reach it, and the page scrolls smoothly. */
+/* Community: one word breathes when you reach it, and the page scrolls smoothly. */
 (() => {
   if (!document.documentElement.classList.contains('mv')) return;
   const n = document.querySelector('.hh-n'), seen = new IntersectionObserver((E) => { if (E.some((e) => e.isIntersecting)) { n.classList.add('in'); seen.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }); seen.observe(n.querySelector('dt i'));

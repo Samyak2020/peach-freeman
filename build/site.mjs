@@ -37,11 +37,9 @@ export const MENU = [
     ['areas/north-las-vegas', 'North Las Vegas', M('north-las-vegas'), '50% 50%', 'Parks, trails and newer homes'],
     ['areas/enterprise-southwest', 'Enterprise and Southwest', M('enterprise-southwest'), '50% 50%', 'Growing communities south of the Strip'],
     ['areas/centennial-hills', 'Centennial Hills', M('centennial-hills'), '50% 50%', 'With the mountains close by']] },
-  { name: 'Healthy Homes and Community', id: 'm-healthy', links: [
-    ['healthy-homes', 'Healthy Homes', P('1651077837628'), '50% 78%', 'What to notice in a home'],
-    ['community', 'Community and events', P('1764174861962'), '60% 60%', 'Making your house a home']] },
   { name: 'About', id: 'm-about', links: [
-    ['about', 'About Peach', 'assets/peach-coat.webp', '50% 24%', 'Her story, licenses and community work'],
+    ['about', 'About Peach', 'assets/peach-coat.webp', '50% 24%', 'Her story and licenses'],
+    ['community', 'Community', P('1764174861962'), '60% 60%', 'Making your house a home'],
     ['yoga', 'Yoga with Peach', 'assets/yoga.webp', '50% 34%', 'Online, or at your home']] }
 ];
 
@@ -52,6 +50,9 @@ export const FOOTER = [
   ['Contact', [['contact', 'Contact'], [`tel:${PHONE}`, PHONE_SAY], [`sms:${PHONE}`, 'Send a text'], [`mailto:${EMAIL}`, EMAIL.replace('@', '@<wbr>')]]],
   ['Legal', [['privacy', 'Privacy'], ['terms', 'Terms'], ['text-terms', 'Text terms'], ['accessibility', 'Accessibility']]]
 ];
+
+/* Pages that moved: the old address opens the new one, so links already sent keep working */
+export const MOVED = { 'healthy-homes': 'community' };
 
 /* Every loan page ends with the other loan pages, and with the page that explains one person doing both jobs */
 export const LOANS = [['pre-approval', 'How pre-approval works'], ['va-loans', 'VA loans'], ['fha-loans', 'FHA loans'], ['down-payment-help', 'Down payment help'], ['jumbo-dscr-loans', 'Jumbo and DSCR loans'], ['index#together', 'Your agent and loan officer in one']];

@@ -2,7 +2,7 @@
 //   home/                 the website, in the default colors below. Change the default here and run it again.
 //   color-systems/site/   the same website with every color option, switchable
 // A page added to base tomorrow is recolored without any extra work.
-import fs from 'fs'; import path from 'path'; import { PALETTES } from './palettes.mjs';
+import fs from 'fs'; import path from 'path'; import { PALETTES } from './palettes.mjs'; import { MOVED } from './site.mjs';
 const DEFAULT = 'sunset', IN = 'base', HOME = 'home', OUT = process.argv[2] || 'color-systems/site', KEYS = Object.keys(PALETTES);
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 const full = (h) => (h = h.toLowerCase(), h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h), mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
@@ -77,4 +77,5 @@ if (mine.includes('data-colors')) throw new Error('a color rule still names a sc
 fs.writeFileSync(HOME + '/colors.css', `/* ${P.name}. Made by build/colors.mjs */\nhtml:root{--fill:${fillOf(K)[0]};--on-fill:${fillOf(K)[1]};${own(K)}${[...urls].map(([u, id]) => `${id}:${u.replace(/%23([0-9a-fA-F]{6})/g, (_, h) => '%23' + answer(K, '#' + h.toLowerCase(), 't').slice(1))}`).join(';')}}\n${mine}\n`);
 const icon = HOME + '/assets/logo/icon.svg'; fs.writeFileSync(icon, fs.readFileSync(icon, 'utf8').replace(/(<rect[^>]*fill=")#\w+/, '$1' + fillOf(K)[0]).replace(/stroke="#\w+/, 'stroke="' + fillOf(K)[1]));
 fs.cpSync('color-systems/maps/' + K, HOME + '/assets/map', { recursive: true });
+for (const d of [OUT, HOME]) for (const [was, now] of Object.entries(MOVED)) fs.writeFileSync(`${d}/${was}.html`, `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<title>Peach Freeman</title>\n<link rel="canonical" href="${now}.html">\n<script>location.replace('${now}.html' + location.search + location.hash)</script>\n<meta http-equiv="refresh" content="0; url=${now}.html">\n<p><a href="${now}.html">This page moved</a></p>\n</html>\n`);
 console.log(pages, 'pages,', used.size, 'colors named,', urls.size, 'icons;', 'left as they are:', [...odd].join(' ') || 'none');
