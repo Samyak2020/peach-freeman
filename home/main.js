@@ -141,7 +141,7 @@
     const isDark = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11 < 124;
   let vw = 0, vh = 0, lh = 0, docEnd = 0, shotTop = 0, shotH = 1, nameBox = null, grounds = [];
   /* ---------- the sky: a scheme can ask for one long sunset behind the page in place of a color for each section. It is a tall strip with the light at its foot; scrolling lets it sink, so the light goes down and the dark comes from above ---------- */
-  const skyStops = () => [["hello",-0.75,"#fff0c0"],["hello",0.1,"#ffe6b0"],["hello",0.75,"#fecd88"],["notable",0.35,"#fbab52"],["notable",1.15,"#f88f22"],["ease",-0.3,"#f5801b"],["both",-0.35,"#ee6b15"],["both",0.1,"#ea6113"],["doors",-0.62,"#d9520f"],["doors",-0.3,"#b5430e"],["doors",0.1,"#7a2d0e"],["doors",0.55,"#40200f"],["doors",1.05,"#180f09"]], FALL = 1.7, skyEl = document.createElement('canvas'), sky = { on: false, at: -1, tones: [] };      // FALL: how fast the strip sinks. Slower shows more of the sunset on one screen
+  const skyStops = () => [["hello",-0.75,"#fff0c0"],["hello",0.1,"#ffe6b0"],["hello",0.75,"#fecd88"],["notable",0.35,"#fbab52"],["notable",1.15,"#f88f22"],["ease",-0.3,"#f5801b"],["both",-0.35,"#ee6b15"],["both",0.1,"#ea6113"],["doors",-0.72,"#dc5510"],["doors",-0.44,"#98390f"],["doors",-0.18,"#44200f"],["doors",0.02,"#1c110a"],["doors",0.12,"#140c07"]], FALL = 1.7, skyEl = document.createElement('canvas'), sky = { on: false, at: -1, tones: [] };      // FALL: how fast the strip sinks. Slower shows more of the sunset on one screen
   skyEl.className = 'sky'; skyEl.hidden = true; skyEl.setAttribute('aria-hidden', 'true'); document.body.prepend(skyEl);
   const lin = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, unlin = (v) => 255 * clamp(v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055);
   const toLab = (h) => { const [r, g, b] = [1, 3, 5].map((k) => lin(parseInt(h.slice(k, k + 2), 16))), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
@@ -151,7 +151,7 @@
   const setSky = (sy) => {
     const stops = skyStops(); sky.on = !!stops; if (!stops) { skyEl.hidden = true; return; }
     const at = stops.map(([el, off, h]) => [$('main > .' + el).getBoundingClientRect().top + sy + off * vh, toLab(h)]), n = 1200;
-    sky.a = at[0][0] - .25 * vh; sky.b = at[at.length - 1][0] + .1 * vh; sky.end = $('.explore').getBoundingClientRect().top + sy;
+    sky.a = at[0][0] - .25 * vh; sky.b = at[at.length - 1][0] + .1 * vh; const both = $('main > .both').getBoundingClientRect().top + sy, doors = $('main > .doors').getBoundingClientRect().top + sy; sky.even = [Math.min(both + .05 * vh, doors - .9 * vh), doors - .66 * vh]; sky.end = $('.explore').getBoundingClientRect().top + sy;
     const pad = .5 * vh / FALL, from = sky.a - pad, span = sky.b - sky.a + 2 * pad; let j = 0;
     let row = Array.from({ length: n }, (_, i) => { const y = from + span * i / (n - 1); while (j < at.length - 2 && y > at[j + 1][0]) j++; const t = clamp((y - at[j][0]) / (at[j + 1][0] - at[j][0])); return at[j][1].map((v, k) => mix(v, at[j + 1][1][k], t)); });
     const R = Math.round(.17 * vh / span * n); for (let pass = 0; pass < 3; pass++) row = row.map((_, i) => [0, 1, 2].map((k) => { let s = 0; for (let d = -R; d <= R; d++) s += row[clamp(i + d, 0, n - 1)][k]; return s / (2 * R + 1); }));      // no corner is left anywhere in it, so the speed of the change never jumps
@@ -391,10 +391,11 @@
     for (let i = 1; i < grounds.length; i++) { const turn = grounds[i].dark !== grounds[i - 1].dark, t = turn ? +(y > grounds[i].y + vh * (grounds[i].cover && vw > 820 ? .48 : .14)) : smooth(y, grounds[i].y - vh * .4, grounds[i].y + vh * .6); if (t > 0) g = g.map((c, k) => mix(c, grounds[i].c[k], t)); }
     let night = isDark(g);
     const up = sky.on && sy < sky.end; if (up === skyEl.hidden) skyEl.hidden = !up;
-    if (up) {                                        // the sky takes its time: it follows the page a little behind, and the words turn light only once it is dark behind them
+    root.classList.toggle('one-sky', up); if (up) {                                        // the sky takes its time: it follows the page a little behind, and the words turn light only once it is dark behind them
       const to = clamp(sy, sky.a, sky.b); sky.at = sky.at < 0 ? to : sky.at + (to - sky.at) * (1 - Math.exp(-dt / 340));
+      const flat = smooth(sky.at, ...sky.even);      // past the statement the gradient evens out into one color, and that color goes down to the dark all together, so Two Doors stands on a single color
       skyEl.style.transform = `translate3d(0,${(FALL * (sky.at - sky.b)).toFixed(2)}px,0)`;
-      const t = toneAt(sky.at + (vw <= 820 ? .36 : .2) * vh / FALL); night = .2126 * lin(t[0]) + .7152 * lin(t[1]) + .0722 * lin(t[2]) < .185; g = toneAt(sky.at).map((v) => Math.round(v / 6) * 6);
+      const t = toneAt(sky.at + (1 - flat) * (vw <= 820 ? .36 : .2) * vh / FALL); night = .2126 * lin(t[0]) + .7152 * lin(t[1]) + .0722 * lin(t[2]) < .185; g = toneAt(sky.at); if (!flat) g = g.map((v) => Math.round(v / 6) * 6); skyEl.style.opacity = (1 - flat).toFixed(3);
     } else sky.at = -1;
     g = g.map(Math.round).join(); if (g !== ground) { ground = g; root.style.backgroundColor = `rgb(${g})`; root.classList.toggle('night', night); }
   };

@@ -347,7 +347,7 @@ a,button,label,summary{-webkit-tap-highlight-color:transparent}
 /* the homepage goes dark for Notable Properties and the statement after it; main.js adds .night while they pass */
 .live.night main>section:not(.hero,.explore,.close),html:not(.live) main>section:is(.notable,.ease){--ink:rgb(var(--t-fff0ce));--soft:rgb(var(--t-cbbf98));--deep:rgb(var(--t-e8ae52));color:var(--ink)}
 html:not(.live) main>section:is(.notable,.ease){background:rgb(var(--b-14170a))!important}html:not(.live) .ease{padding-bottom:clamp(72px,13svh,130px)}
-html.live{transition:background-color .5s cubic-bezier(.4,0,.2,1)}html.live main>section:not(.hero,.explore,.close){transition:color .35s linear}
+html.live{transition:background-color .5s cubic-bezier(.4,0,.2,1)}html.live.one-sky{transition:none}html.live main>section:not(.hero,.explore,.close){transition:color .35s linear}
 html.live.night main .btn.solid,html:not(.live) :is(.notable,.ease) .btn.solid{background:rgb(var(--b-fff0ce));color:var(--on-night)}
 @media (hover:hover){html.live.night main .btn.solid:hover,html:not(.live) :is(.notable,.ease) .btn.solid:hover{background:rgb(var(--b-ffffff));color:var(--on-white)}html.live.night main>section:not(.hero,.explore,.close) .btn.line:hover{background:rgb(var(--b-fff0ce));color:var(--on-night);border-color:rgb(var(--t-fff0ce))}}
 a.in{font-weight:560;color:var(--deep);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
