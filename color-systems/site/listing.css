@@ -53,6 +53,7 @@ html:not(.mv) .op-p{inset:var(--g) var(--e) var(--g) var(--x);border-radius:22px
 .mc-b{padding-top:clamp(20px,4.2svh,46px)}
 .mc .c-say{margin:0;padding:0}.mc .c-say :is(input,select){border:0;border-bottom:1.5px solid rgb(var(--t-b0a078));border-radius:0;background-color:transparent;color:var(--ink);padding:0;min-width:0;transition:border-color .3s}
 .mc .c-say select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1.05em;background:var(--u-0) right .05em top 55%/.8em no-repeat}.mc .c-say input{field-sizing:content}
+.mc .c-say .pk{padding-left:0;border-bottom:1.5px solid rgb(var(--t-b0a078));color:var(--ink)}.mc .c-say .pk:is(:focus-visible,[aria-expanded=true]){border-color:var(--deep);box-shadow:0 1.5px 0 var(--deep)}
 .mc-n{max-width:34em;padding-top:clamp(12px,2.4svh,24px);color:var(--soft);text-wrap:pretty}.mc .u{margin-top:8px}
 /* the price range opens out of its own button */
 .pr{position:relative;width:max-content;max-width:100%}.pr .u{position:relative}.pr .u:after{content:"";position:absolute;left:100%;top:50%;width:9px;height:9px;margin:-7px 0 0 11px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .35s var(--ease),margin .35s var(--ease)}.pr .u[aria-expanded=true]:after{transform:rotate(225deg);margin-top:-2px}

@@ -17,18 +17,18 @@ const P = (n) => `assets/photos/${n}-1000.webp`, M = (n) => `assets/map/menu-${n
 export const MENU = [
   { name: 'Buy', id: 'm-buy', links: [
     ['buy', 'Buying a home', P('1559006863'), '50% 72%', 'Five steps to your keys'],
-    ['search', 'Search homes', P('house-mountain'), '50% 57%', 'Homes for sale across the valley'],
+    ['search', 'Search homes', P('house-tree'), '60% 60%', 'Homes for sale across the valley'],
     ['first-time-buyers', 'First-time buyers', P('1601276174812'), '50% 38%', 'Every new term, explained'],
     ['luxury', 'Luxury homes', P('house-timber'), '62% 60%', 'Privacy, craftsmanship and space'],
     ['healthy-homes', 'Healthy Homes', P('1651077837628'), '50% 78%', 'What to notice in a home']] },
   { name: 'Sell', id: 'm-sell', links: [
-    ['sell', 'Selling a home', P('1785024773247'), '60% 60%', 'Find out what your home may be worth'],
+    ['sell', 'Selling a home', P('house-row'), '50% 76%', 'Find out what your home may be worth'],
     ['sell-and-buy', 'Sell and buy together', P('1624213647811'), '50% 56%', 'Both closings on one calendar']] },
   { name: 'Home Loans', id: 'm-loans', links: [
     ['home-loans', 'Your loan options', P('1540321975033'), '62% 78%', 'Understanding your loan options'],
-    ['pre-approval', 'How pre-approval works', P('1793362584816'), '18% 50%', 'Get pre-approved before you shop'],
-    ['va-loans', 'VA loans', P('house-clay'), '60% 62%', 'If you’ve served'],
-    ['fha-loans', 'FHA loans', P('room-timber'), '50% 60%', 'If your credit history is still growing'],
+    ['pre-approval', 'How pre-approval works', P('house-yard'), '30% 60%', 'Get pre-approved before you shop'],
+    ['va-loans', 'VA loans', P('house-new'), '56% 50%', 'If you’ve served'],
+    ['fha-loans', 'FHA loans', P('house-palm'), '50% 80%', 'If your credit history is still growing'],
     ['down-payment-help', 'Down payment help', P('1763713512979'), '54% 60%', 'Savings aren’t the only road to a home'],
     ['jumbo-dscr-loans', 'Jumbo and DSCR loans', P('house-boulders'), '60% 62%', 'For a larger home, or a rental']] },
   { name: 'Areas', id: 'm-areas', links: [              // this list shows the Areas page's own map instead of photos (build/menu-maps.mjs makes the pictures)

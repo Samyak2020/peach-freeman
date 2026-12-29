@@ -149,6 +149,7 @@
 .browse .home{width:auto!important}.browse .home[hidden],.br-say[hidden],.br-none[hidden]{display:none}.browse .home>*{animation:none}
 .browse .home .ph{flex:none;aspect-ratio:4/3}.browse .home.w{grid-column:1/-1}.browse .home.w .ph{aspect-ratio:2/1}
 .br-more{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;color:var(--soft)}.br-more span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){.br-more{align-items:baseline}.br-more span{white-space:normal;text-wrap:pretty}}
 .br-more button{flex:none;min-height:44px;margin:-6px 0;font-weight:560;color:var(--deep);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-thickness .2s}@media (hover:hover){.br-more button:hover{text-decoration-thickness:3px}}
 .br-say{display:flex;align-items:center;padding:0 8% 60px 4%;font-size:clamp(24px,min(2.2vw,4.4svh),40px);line-height:1.16;letter-spacing:-.03em;font-weight:480;text-wrap:balance}
 .br-none{padding:9svh 0}.br-none h2{font-size:clamp(32px,3.4vw,60px)}.br-none .lead{padding:12px 0 24px}

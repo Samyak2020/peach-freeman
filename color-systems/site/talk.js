@@ -39,6 +39,50 @@
   const consent = (id) => `<label class="ok"><input type="checkbox" id="${id}-ok" name="ok"><i aria-hidden="true"></i><span>Peach may call and text me about real estate and home loans. This is optional and isn’t required to work with her. <a href="${here}text-terms.html">Text terms</a> and <a href="${here}privacy.html">privacy</a></span></label>`;
   const bad = (input, msg) => { const e = document.getElementById(input.getAttribute('aria-describedby')); input.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (e) e.textContent = msg || ''; return !msg; };
 
+  /* ---------- a choice inside a sentence: its list opens right under the words. The real <select> stays behind it and keeps the value ---------- */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let shutPick = null;
+  const pick = (sel) => {
+    if (!sel || sel.sync || !HTMLElement.prototype.showPopover) return;
+    const id = (sel.id || 'pk' + ++uid) + '-l', opts = [...sel.options], b = document.createElement('button'), l = document.createElement('span'); let at = -1, typed = '', tt = 0, bye = 0;
+    b.type = 'button'; b.className = 'pk'; b.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    for (const [k, v] of Object.entries({ role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': sel.getAttribute('aria-label') })) b.setAttribute(k, v);
+    l.className = 'pk-l'; l.id = id; l.popover = 'manual'; l.setAttribute('role', 'listbox'); l.setAttribute('aria-label', sel.getAttribute('aria-label')); l.dataset.lenisPrevent = '';
+    l.innerHTML = '<i aria-hidden="true"></i>' + opts.map((o, i) => `<span role="option" id="${id}${i}">${o.text}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></span>`).join('');
+    sel.hidden = true; sel.after(b, l); const word = b.firstChild, hi = l.firstChild, rows = $$('[role=option]', l), isOpen = () => b.getAttribute('aria-expanded') === 'true';
+    const go = (i, glide) => {                         // the soft highlight glides from row to row under a mouse, and lands at once for the keyboard
+      at = i; rows.forEach((r, k) => r.classList.toggle('at', k === i)); b.setAttribute('aria-activedescendant', rows[i].id);
+      hi.style.transitionDuration = glide && !calm ? '' : '0s'; hi.style.transform = `translateY(${rows[i].offsetTop}px)`; hi.style.height = rows[i].offsetHeight + 'px'; if (!glide) rows[i].scrollIntoView({ block: 'nearest' });
+    };
+    const place = () => {                              // the choices line up with the words they replace; above them when there is more room there
+      const r = b.getBoundingClientRect(), W = document.documentElement.clientWidth, H = innerHeight; if (r.bottom < 0 || r.top > H) return shut();
+      l.style.maxHeight = ''; const h = l.scrollHeight, down = H - r.bottom - 26, up = r.top - 26, over = down < h && up > down;
+      l.style.maxHeight = Math.max(120, over ? up : down) + 'px'; l.classList.toggle('over', over);
+      l.style.left = Math.max(10, Math.min(r.left - parseFloat(getComputedStyle(rows[0]).paddingLeft) - 8 + parseFloat(getComputedStyle(b).paddingLeft), W - l.offsetWidth - 10)) + 'px';
+      l.style.top = (over ? r.top - Math.min(h, up) - 12 : r.bottom + 12) + 'px';
+    };
+    const open = () => { if (isOpen()) return; shutPick?.(); shutPick = shut; clearTimeout(bye); if (!l.matches(':popover-open')) l.showPopover(); b.setAttribute('aria-expanded', 'true'); place(); go(sel.selectedIndex); requestAnimationFrame(() => l.classList.add('in')); };
+    function shut() { if (!isOpen()) return; shutPick = null; b.setAttribute('aria-expanded', 'false'); b.removeAttribute('aria-activedescendant'); l.classList.remove('in'); bye = setTimeout(() => l.matches(':popover-open') && l.hidePopover(), calm ? 0 : 150); }
+    const show = (moved) => { const t = opts[sel.selectedIndex].text; rows.forEach((r, k) => r.setAttribute('aria-selected', k === sel.selectedIndex)); if (word.textContent === t) return; word.textContent = t; if (moved && !calm) word.animate([{ opacity: 0, transform: 'translateY(.22em)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,.8,.2,1)' }); };
+    const choose = (i) => { shut(); if (i === sel.selectedIndex) return; sel.selectedIndex = i; show(true); sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); };
+    b.addEventListener('click', () => isOpen() ? shut() : open());
+    b.addEventListener('keydown', (e) => {
+      const on = isOpen(), n = rows.length, k = e.key;
+      if (k === 'Escape') { if (on) { e.preventDefault(); e.stopPropagation(); shut(); } return; }
+      if (k === 'Tab') { if (on) choose(at); return; }
+      if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); return on ? go((at + (k === 'ArrowDown' ? 1 : -1) + n) % n) : open(); }
+      if (on && (k === 'Home' || k === 'End')) { e.preventDefault(); return go(k === 'Home' ? 0 : n - 1); }
+      if (on && (k === 'Enter' || (k === ' ' && !typed))) { e.preventDefault(); return choose(at); }
+      if (k.length === 1 && k !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { open(); clearTimeout(tt); tt = setTimeout(() => typed = '', 700); typed += k.toLowerCase(); const i = opts.findIndex((o) => o.text.toLowerCase().startsWith(typed)); if (i >= 0) go(i); }
+    });
+    b.addEventListener('blur', shut);
+    l.addEventListener('pointerdown', (e) => e.preventDefault());                              // the words keep the focus while the list is open
+    l.addEventListener('pointermove', (e) => { const i = rows.indexOf(e.target.closest('[role=option]')); if (i >= 0 && i !== at && e.pointerType === 'mouse') go(i, true); });
+    l.addEventListener('click', (e) => { const i = rows.indexOf(e.target.closest('[role=option]')); if (i >= 0) choose(i); });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !b.contains(e.target) && !l.contains(e.target)) shut(); });
+    addEventListener('scroll', (e) => { if (isOpen() && e.target !== l) place(); }, { capture: true, passive: true }); addEventListener('resize', shut);
+    sel.sync = () => show(); show();
+  };
+
   /* ---------- pick a time ---------- */
   const book = (root, start = {}) => {
     const id = 'bk' + ++uid, S = { want: start.want || 'buy', day: 0, min: null };
@@ -116,7 +160,8 @@
       <div class="lt" data-step="2" hidden tabindex="-1"><p class="big"></p><p class="next-up"></p><p class="note">This is a draft of the page, so your message wasn’t sent.</p><button type="button" class="u again">Write another</button></div>
     </form>`;
     const f = $('form', root), E = f.elements, err = $('.err', f), about = $('.about', f), pen = document.createElement('canvas').getContext('2d');
-    const fit = () => { $$('.words input, .words select', f).forEach((i) => { const c = getComputedStyle(i); pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; const t = i.tagName === 'SELECT' ? i.selectedOptions[0].text : i.value || i.placeholder, ls = parseFloat(c.letterSpacing) || 0; i.style.width = Math.ceil(pen.measureText(t).width + ls * t.length + (i.tagName === 'SELECT' ? parseFloat(c.fontSize) * .95 : 6)) + 'px'; }); };
+    pick(E.want);
+    const fit = () => { E.want.sync?.(); $$('.words input, .words select:not([hidden])', f).forEach((i) => { const c = getComputedStyle(i); pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; const t = i.tagName === 'SELECT' ? i.selectedOptions[0].text : i.value || i.placeholder, ls = parseFloat(c.letterSpacing) || 0; i.style.width = Math.ceil(pen.measureText(t).width + ls * t.length + (i.tagName === 'SELECT' ? parseFloat(c.fontSize) * .95 : 6)) + 'px'; }); };
     f.addEventListener('input', (e) => { fit(); e.target.removeAttribute('aria-invalid'); err.textContent = ''; if (e.target.name === 'more') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; } });
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const miss = (i, m) => { i.setAttribute('aria-invalid', 'true'); err.textContent = m; i.focus(); };
@@ -135,6 +180,7 @@
     return { set, fit, focus: () => E.name.focus({ preventScroll: true }) };
   };
 
+  $$('.c-say select').forEach(pick);
   $$('[data-book]').forEach((r) => book(r)); $$('[data-letter]').forEach((r) => letter(r));
 
   /* ---------- the panel ---------- */
