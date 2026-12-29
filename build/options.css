@@ -156,7 +156,7 @@ figure svg text{font-family:Text,system-ui,sans-serif}
 .last{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .last div{grid-column:span 4}
 .last div{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(40px,9svh,96px) var(--m);background:var(--ground);color:var(--ink)}
-.last div:nth-child(n+4){grid-column:span 3;padding-bottom:clamp(110px,17svh,170px)}.last div:nth-child(n+4) h2{font-size:clamp(28px,2.8vw,54px)}
+.last div:nth-child(n+4){grid-column:span 4;padding-bottom:clamp(110px,17svh,170px)}.last div:nth-child(n+4) h2{font-size:clamp(28px,2.8vw,54px)}
 .last h2{font-size:clamp(34px,3.6vw,68px);white-space:nowrap}
 .note{position:fixed;z-index:21;left:50%;bottom:84px;translate:-50% 0;width:max-content;max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:#1b1b18;color:#fff;font-size:16px;line-height:1.35;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .note.on{opacity:1;visibility:visible}
@@ -236,7 +236,7 @@ figure.wide{grid-column:auto}
 .stage picture,.stage img{position:absolute;inset:0;width:100%;height:100%}
 .stage img{object-fit:cover;object-position:50% 0}
 .stage .in{z-index:2}
-.names{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.names{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .names button{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:clamp(80px,10.5svh,104px);padding:14px 16px 13px;background:var(--ground);color:var(--ink);font-size:clamp(17px,1.45vw,25px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
 .names button:before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .5s var(--in)}
 .names [aria-pressed=true]:before{transform:none}

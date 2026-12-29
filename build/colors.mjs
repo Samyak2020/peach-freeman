@@ -1,4 +1,4 @@
-// node build/colors.mjs   reads base/ (the pages, in Courtyard's colors) and makes two things:
+// node build/colors.mjs   reads base/ (the pages, written in one set of working colors) and makes two things:
 //   home/                 the website, in the default colors below. Change the default here and run it again.
 //   color-systems/site/   the same website with every color option, switchable
 // A page added to base tomorrow is recolored without any extra work.
@@ -8,7 +8,7 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = 
 const full = (h) => (h = h.toLowerCase(), h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h), mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
 const lum = (h) => { const [r, g, b] = rgb(h).map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return Math.cbrt(.2126 * r + .7152 * g + .0722 * b); };
 
-/* what each Courtyard color is for. b: as a surface, t: as text, a line or a ring */
+/* what each color in base/ is for. b: as a surface, t: as text, a line or a ring */
 const exact = (P) => ({ '#fffaee': { b: P.card, t: '#ffffff' }, '#ffffff': { b: '#ffffff', t: '#ffffff' }, '#000000': { b: '#000000', t: '#000000' },
   '#f7e8c8': P.ground, '#f7e9ca': P.ground, '#f8eacc': P.ground, '#f9eccf': P.ground, '#f9ecd0': P.ground, '#f8e9cb': P.ground, '#f6e7c6': P.ground, '#faefd6': P.lift, '#faf0da': P.lift, '#fbf0d8': P.lift, '#fcf2de': P.lift, '#fcf3df': P.lift,
   '#f4e1b9': P.deep1, '#f4e6c4': P.deep1, '#f3e4c2': P.deep1, '#f1e2bf': P.deep1, '#f0e1bd': P.deep1, '#efd8a9': P.deep2, '#eedfb9': P.deep2, '#eddeb8': P.deep2,
@@ -21,8 +21,8 @@ const exact = (P) => ({ '#fffaee': { b: P.card, t: '#ffffff' }, '#ffffff': { b: 
   '#38371a': P.map[0], '#262515': P.map[0], '#887f4a': P.map[2], '#e6dab2': P.map[3], '#a3341f': '#a3261a' });
 /* the shading over photos belongs to each photo, so no palette touches it */
 const PHOTO = new Set(['#101a1c', '#0e181a', '#101e1e', '#17120c', '#18323e', '#0e1a2a', '#0c1a1a', '#122630', '#4c7283', '#4c6379', '#5d5a35']);
-const TABLE = Object.fromEntries(KEYS.map((k) => [k, k === 'courtyard' ? null : exact(PALETTES[k])])), used = new Map(), odd = new Set();
-const answer = (k, h, role) => { if (k === 'courtyard') return h; const v = TABLE[k][h]; if (!v) return h; return typeof v === 'string' ? v : v[role]; };
+const TABLE = Object.fromEntries(KEYS.map((k) => [k, exact(PALETTES[k])])), used = new Map(), odd = new Set();
+const answer = (k, h, role) => { const v = TABLE[k][h]; if (!v) return h; return typeof v === 'string' ? v : v[role]; };
 const token = (h, role) => { h = full(h); if (PHOTO.has(h) || h === '#000000') return null; if (!TABLE.lake[h]) odd.add(h); const id = `--${role}-${h.slice(1)}`; used.set(id, [h, role]); return id; };
 
 /* a color's job is read from the property it sits in */
@@ -45,7 +45,7 @@ const list = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.
 const once = (s, a, b) => { if (!s.includes(a)) throw new Error('not found: ' + a.slice(0, 80)); return s.replace(a, b); };
 
 fs.rmSync(OUT, { recursive: true, force: true }); let pages = 0;
-fs.cpSync(HOME + '/assets', OUT + '/assets', { recursive: true }); fs.cpSync('color-systems/maps/courtyard', OUT + '/assets/map', { recursive: true });
+fs.cpSync(HOME + '/assets', OUT + '/assets', { recursive: true }); 
 for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(OUT, rel); fs.mkdirSync(path.dirname(to), { recursive: true });
   if (/\.(css|html|js)$/.test(rel) && !rel.startsWith('assets/') && rel !== 'house.js') { let s = fs.readFileSync(f, 'utf8');
     if (rel.endsWith('.css')) s = css(onFill(s));
@@ -57,14 +57,14 @@ for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(O
     fs.writeFileSync(to, s); } else fs.copyFileSync(f, to); }
 
 /* the values behind every name, one block for each palette */
-const trip = (h) => rgb(h).join(' '), fillOf = (k) => k === 'courtyard' ? ['#98481f', '#fffaee'] : [PALETTES[k].fill, PALETTES[k].onFill];
-const own = (k) => { const P = PALETTES[k], c = k === 'courtyard'; return `--over:${c ? '#17190a' : P.over};--on-night:${c ? '#17190a' : P.nightOn};--on-white:${P.dark ? P.ground : P.ink};--on-ink:${c ? '#fffaee' : P.dark ? P.ground : '#ffffff'};${c ? '--sel:#98481f;--on-sel:#fffaee;--nb:#98481f;--on-nb:#fffaee;--lite:#fffaee;--on-lite:#17190a;--inv:#fffaee;--on-inv:#17190a;' : pairs({ sel: P.sel || [P.fill, P.onFill], nb: [P.nightBtn, P.nightOn], lite: P.lite || [P.card, P.ink], inv: P.inv || P.lite || [P.card, P.ink] })}color-scheme:${P.dark ? 'dark' : 'light'};`; };
+const trip = (h) => rgb(h).join(' '), fillOf = (k) => [PALETTES[k].fill, PALETTES[k].onFill];
+const own = (k) => { const P = PALETTES[k]; return `--over:${P.over};--on-night:${P.nightOn};--on-white:${P.dark ? P.ground : P.ink};--on-ink:${P.dark ? P.ground : '#ffffff'};${pairs({ sel: P.sel || [P.fill, P.onFill], nb: [P.nightBtn, P.nightOn], lite: P.lite || [P.card, P.ink], inv: P.inv || P.lite || [P.card, P.ink] })}color-scheme:${P.dark ? 'dark' : 'light'};`; };
 const pairs = (o) => Object.entries(o).map(([k, [a, b]]) => `--${k}:${a};--on-${k}:${b};`).join('');
 const block = (k) => `html[data-colors=${k}]{--fill:${fillOf(k)[0]};--on-fill:${fillOf(k)[1]};${own(k)}${[...used].map(([id, [h, r]]) => `${id}:${trip(answer(k, h, r))}`).join(';')}${[...urls].map(([u, id]) => `;${id}:${u.replace(/%23([0-9a-fA-F]{6})/g, (_, h) => '%23' + answer(k, '#' + h.toLowerCase(), 't').slice(1))}`).join('')}}`;
 fs.writeFileSync(path.join(OUT, 'colors.css'), `/* made by build/colors.mjs */\n${KEYS.map(block).join('\n')}\n` + fs.readFileSync('build/colors-extra.css', 'utf8'));
-const G = ['#f7e8c8', '#14170a', '#f4e1b9', '#efd8a9'], DATA = Object.fromEntries(KEYS.map((k) => [k, { name: PALETTES[k].name, g: Object.fromEntries(G.map((h) => [h, h === '#14170a' && PALETTES[k].dark ? PALETTES[k].night : answer(k, h, 'b')])), r: PALETTES[k].rooms || {}, ink: rgb(answer(k, '#17190a', 't')), dot: [fillOf(k)[0], PALETTES[k].ground, k === 'courtyard' ? '#14170a' : PALETTES[k].accent === PALETTES[k].ink ? '#17190a' : PALETTES[k].accent] }]));
-for (const f of ['colors.js', 'colors-switch.js']) fs.writeFileSync(path.join(OUT, f), fs.readFileSync('build/' + f, 'utf8').replace('/*DATA*/{}', () => JSON.stringify(DATA)).replace('/*DEFAULT*/', DEFAULT));
-for (const k of KEYS) if (k !== 'courtyard') { const d = `color-systems/maps/${k}`; if (fs.existsSync(d)) fs.cpSync(d, path.join(OUT, 'assets/map-' + k), { recursive: true }); else console.log('no maps yet for', k); }
+const G = ['#f7e8c8', '#14170a', '#f4e1b9', '#efd8a9'], DATA = Object.fromEntries(KEYS.map((k) => [k, { name: PALETTES[k].name, g: Object.fromEntries(G.map((h) => [h, h === '#14170a' && PALETTES[k].dark ? PALETTES[k].night : answer(k, h, 'b')])), r: PALETTES[k].rooms || {}, ink: rgb(answer(k, '#17190a', 't')), dot: [fillOf(k)[0], PALETTES[k].ground, PALETTES[k].accent === PALETTES[k].ink ? '#17190a' : PALETTES[k].accent] }]));
+for (const f of ['colors.js', 'colors-switch.js']) fs.writeFileSync(path.join(OUT, f), fs.readFileSync('build/' + f, 'utf8').replace('/*DATA*/{}', () => JSON.stringify(DATA)).replaceAll('/*DEFAULT*/', DEFAULT));
+for (const k of KEYS) { const d = `color-systems/maps/${k}`; if (fs.existsSync(d)) fs.cpSync(d, path.join(OUT, 'assets/map' + (k === DEFAULT ? '' : '-' + k)), { recursive: true }); else console.log('no maps yet for', k); }
 
 /* the website itself: the same pages with the default's values written in, and nothing to switch */
 const K = DEFAULT, P = PALETTES[K], plain = (s) => s.replace(/rgb\(var\((--[bt]-[0-9a-f]{6})\)(\/[^)]*(?:\([^()]*\)[^()]*)*)?\)/g, (m, id, a) => { const h = answer(K, ...used.get(id)); return a ? `rgb(${trip(h)}${a})` : h; });

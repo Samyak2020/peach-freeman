@@ -6,7 +6,7 @@ Website for Peach Freeman: homes, home loans and yoga in Las Vegas and Henderson
 | --- | --- |
 | `home/` | The website, in the default color scheme (Sunset). Made by `build/colors.mjs`, so change `base/` instead |
 | `base/` | The pages, styles and scripts to edit |
-| `color-systems/` | The color options page, plus the whole website in each of the seven color schemes (`color-systems/site/`) |
+| `color-systems/` | The color options page, plus the whole website in each of the six color schemes (`color-systems/site/`) |
 | `logo-variations/` | The two logo versions, with every SVG |
 | `logos/` | The earlier logo round |
 | `build/` | Scripts that write the shared parts and the color options |

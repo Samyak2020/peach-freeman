@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Open House. Yard signs and listing sites: white pages, sign navy, one bright blue and a touch of brass.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #ffffff;        /* Page background */
+  --card: #f1f5fc;          /* Cards */
+  --ink: #071d49;           /* Headings and text */
+  --soft: #3d4c74;          /* Smaller text */
+  --brand: #1250e6;         /* Links and figures */
+  --fill: #1250e6;          /* Buttons */
+  --on-fill: #ffffff;       /* Text on buttons */
+  --over: #071d49;          /* Buttons under the pointer */
+  --on-over: #ffffff;       /* Text on buttons under the pointer */
+  --night: #071d49;         /* Dark sections */
+  --on-night: #ffffff;      /* Text on dark sections */
+  --night-soft: #c6d3ee;    /* Smaller text on dark sections */
+  --foot: #051536;          /* Footer */
+  --accent: #c8a45d;        /* Second color in drawings */
+  --line: #b2c0db;          /* Thin lines and sliders */
+  --chip: #ffffff;          /* Quiet chips */
+  --sel: #1250e6;           /* Selected chip or date */
+  --on-sel: #ffffff;        /* Text on it */
+  --panel: #071d49;         /* Price panel */
+  --on-panel: #ffffff;      /* Text on the price panel */
+  --panel-soft: #c6d3ee;    /* Smaller text on it */
+  --say: #1250e6;           /* Statement panel */
+  --on-say: #ffffff;        /* Text on it */
+  --say-btn: #ffffff;       /* Button on it */
+  --say-on: #071d49;        /* Text on that button */
+  --show: #d9e6ff;          /* Large color card */
+  --on-show: #071d49;       /* Text on it */
+  --cta: #071d49;           /* Closing card */
+  --on-cta: #ffffff;        /* Text on it */
+  --cta-btn: #1250e6;       /* Button on it */
+  --cta-on: #ffffff;        /* Text on that button */
+  --bar1: #4f86ff;          /* Chart, first part */
+  --bar2: #c8a45d;          /* Chart, second part */
+  --bar3: #8397c4;          /* Chart, smallest part */
+}

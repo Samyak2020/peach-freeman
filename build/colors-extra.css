@@ -17,14 +17,14 @@ html[data-colors=bluehour] :is(.ab main,.notable,.ease){background:#0b0d02!impor
 /* Blue Hour: names on a single area's map sit on dark tags, so they read on the gold */
 html[data-colors=bluehour] .vs b{margin-top:-4px;padding:4px 8px 5px;border-radius:4px;background:#080901;color:#f5f3ea;text-shadow:none}html[data-colors=bluehour] .vs:not(.vc):before{box-shadow:0 0 0 1px #0b0d02}
 /* one area on its own page wears the same color as on the overview map */
-html[data-colors=bluehour]{--area:#ead28e;--area-o:.74}html[data-colors=hedge]{--area:#7d8a4b;--area-o:.5}html[data-colors=coast]{--area:#bcd5ab;--area-o:.92}html[data-colors=sunset]{--area:#f88f22;--area-o:.86}html[data-colors=lantern]{--area:#fc8e42;--area-o:.8}
-html:not([data-colors=courtyard],[data-colors=lake]) :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
-html:not([data-colors=courtyard],[data-colors=lake]) .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
+html[data-colors=bluehour]{--area:#ead28e;--area-o:.74}html[data-colors=hedge]{--area:#7d8a4b;--area-o:.5}html[data-colors=coast]{--area:#bcd5ab;--area-o:.92}html[data-colors=sunset]{--area:#f88f22;--area-o:.86}html[data-colors=openhouse]{--area:#1250e6;--area-o:.86}
+html:not([data-colors=lake]) :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
+html:not([data-colors=lake]) .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
 /* on a dark photo or a dark page the main button turns white */
 html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fff;color:#17190a}
 @media (hover:hover){html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#e7e5df;color:#17190a}}
 /* a homepage section with a color of its own: without the scroll blending it is a plain band, with room above and below */
-html:is([data-colors=coast],[data-colors=lantern]):not(.live) main>.doors{margin-top:20svh;padding-top:18svh;padding-bottom:18svh}html:not(.live)[data-colors=coast] main>.doors{background:#bcd5ab!important}html:not(.live)[data-colors=lantern] main>.doors{background:#fc8e42!important}
+html:is([data-colors=coast],[data-colors=openhouse]):not(.live) main>.doors{margin-top:20svh;padding-top:18svh;padding-bottom:18svh}html:not(.live)[data-colors=coast] main>.doors{background:#bcd5ab!important}html:not(.live)[data-colors=openhouse] main>.doors{background:#d9e6ff!important}
 html[data-colors=sunset]:not(.live) main>.both{padding-top:18svh;padding-bottom:18svh}html[data-colors=sunset]:not(.live) main>.ease{padding-top:14svh}@media (max-width:820px){html[data-colors=sunset]:not(.live) main>.notable{padding-bottom:14svh}}
 html:not(.live)[data-colors=sunset] main>.hello{background:#fff0c0!important}html:not(.live)[data-colors=sunset] main>.notable{background:#fbb931!important}html:not(.live)[data-colors=sunset] main>.ease{background:#f88f22!important}html:not(.live)[data-colors=sunset] main>.both{background:#ea6113!important}
 /* Coast: dark words on the lake blue, white words on the deep water at the end, and the closing card is the lighter orange */
@@ -42,25 +42,39 @@ html[data-colors=sunset] .card{--ink:#140c07;--soft:#140c07;--head:#140c07;backg
 html[data-colors=sunset] :is(.dot:before,.dot:after){background:#fff0c0}html[data-colors=sunset] .dot:before{background:#fbb931}html[data-colors=sunset] .dot:after{background:#fbb931}
 html[data-colors=sunset] .ab main{background:#140c07}html[data-colors=sunset] footer{background:#0d0804}
 html[data-colors=sunset] .vs b{margin-top:-4px;padding:4px 8px 5px;border-radius:4px;background:#0d0804;color:#fdf9f1;text-shadow:none}
-/* Lantern: black bean words on every bright color, light words only on the black bean at the end, and an earth yellow closing card */
-html[data-colors=lantern] main>:is(.notable,.ease){--ink:#260a0a;--soft:#4a2620}
-html[data-colors=lantern] footer{background:#260a0a;color:#fdeee4}html[data-colors=lantern] footer :is(.f-say,.f-up,.f-axen b){color:#fbbf98}html[data-colors=lantern] footer :is(.f-nav h3,.f-low){color:#d9bdb0}html[data-colors=lantern] footer .todo{color:#fbbd71}
-html[data-colors=lantern] :is(.card,.co-b.co-b.co-b){background:#fbbd71;color:#260a0a}html[data-colors=lantern] .card .lead{color:#4a2a1c}html[data-colors=lantern] .card .btn,html[data-colors=lantern] main .shot .card .pair .btn.btn{background:#260a0a;color:#fff}
-/* Lantern: Peach's own page is black bean with the name in peach, and it runs straight into the footer */
-html[data-colors=lantern] :is(.k-yo,.k-dance){--b-14170a:38 10 10;--b-12140c:38 10 10;--b-0e100a:38 10 10;--b-10120a:38 10 10;--t-fff6e2:253 238 228}
-html[data-colors=lantern] .ab main{--b-14170a:38 10 10;--t-fff6e2:253 238 228;--t-fffaee:251 191 152;--t-d5c79c:217 189 176;background:#260a0a;color:#fdeee4}html[data-colors=lantern] .ab main :is(h1,h2){color:#fbbf98}
-/* a black bean button warms to orange under the pointer, and its words turn dark with it */
-@media (hover:hover){html[data-colors=lantern] :is(.btn.solid:hover,.nx button:hover){color:#260a0a}html[data-colors=lantern] .card .pair:hover .btn.btn{background:#4d211b;color:#fff}}
 /* Sunset: the price panel is lit, the one bright panel on a dark page */
 html[data-colors=sunset] .c-out{background:#f88f22;color:#140c07}html[data-colors=sunset] .c-out :is(.c-l,.c-big,.c-big b,dt,.c-n){color:#140c07}html[data-colors=sunset] .c-out .btn{background:#140c07;color:#fff0c0}@media (hover:hover){html[data-colors=sunset] .c-out .btn:hover{background:#432f20;color:#fff0c0}}
-/* the price panel is bright in Coast and Lantern, so everything on it is dark */
-html[data-colors=coast] .c-out,html[data-colors=coast] .c-out .c-big b{color:#0c1a26}html[data-colors=lantern] .c-out,html[data-colors=lantern] .c-out .c-big b{color:#260a0a}
-/* on a dark photo Lantern's main button is the orange one */
-html[data-colors=lantern] :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fc8e42;color:#260a0a}@media (hover:hover){html[data-colors=lantern] :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#fbbd71;color:#260a0a}}
+/* the price panel is bright in Coast, so everything on it is dark */
+html[data-colors=coast] .c-out,html[data-colors=coast] .c-out .c-big b{color:#0c1a26}
 /* charts on a colored panel: every part has to show against it */
-html[data-colors=coast] .n-bar i[data-b=net]{background:#fff}html[data-colors=coast] :is(.n-bar i[data-b=fee],.k-fee){background:#14283a}html[data-colors=coast] .k-rent{background:#fff;color:#10202e}html[data-colors=coast] .k-pay{background:#14283a;color:#fff}html[data-colors=lantern] .k-rent{background:#fff;color:#260a0a}html[data-colors=lantern] .k-pay{background:#260a0a;color:#fff}html[data-colors=hedge] .k-rent{color:#fff}
+html[data-colors=coast] .n-bar i[data-b=net]{background:#fff}html[data-colors=coast] :is(.n-bar i[data-b=fee],.k-fee){background:#14283a}html[data-colors=coast] .k-rent{background:#fff;color:#10202e}html[data-colors=coast] .k-pay{background:#14283a;color:#fff}html[data-colors=hedge] .k-rent{color:#fff}
 html[data-colors=sunset] .k-pay{background:#432f20;color:#fdf9f1}
 html[data-colors=bluehour] .k-pay{background:#2c2f1f;color:#f5f3ea}html[data-colors=bluehour] .k-rent{color:#0b0d02}
 html[data-colors=sunset] .n-bar i[data-b=net]{background:#140c07}html[data-colors=sunset] :is(.n-bar i[data-b=owe],.k-owe){background:#fff0c0}html[data-colors=sunset] :is(.n-bar i[data-b=fee],.k-fee){background:#a3360a}html[data-colors=sunset] :is(.n-bar i[data-b=rest],.k-rest){background:#5a3a22}
-html[data-colors=lantern] .n-bar i[data-b=net]{background:#fff}html[data-colors=lantern] :is(.n-bar i[data-b=owe],.k-owe){background:#260a0a}html[data-colors=lantern] :is(.n-bar i[data-b=fee],.k-fee){background:#fc8e42}html[data-colors=lantern] :is(.n-bar i[data-b=rest],.k-rest){background:#8a5a4a}
-html[data-colors=coast] .cal li:before{background:#fff}html[data-colors=coast] .cal li:not(:last-child):after{background:#14283a55}html[data-colors=lantern] .cal li:before{background:#fff}html[data-colors=lantern] .cal li:not(:last-child):after{background:#260a0a40}
+html[data-colors=coast] .cal li:before{background:#fff}html[data-colors=coast] .cal li:not(:last-child):after{background:#14283a55}
+/* Open House: the menu is solid white from the first moment, and the name sits on a navy plate, the way it does on a sign */
+html[data-colors=openhouse] .bar,html[data-colors=openhouse].past .bar{color:#071d49}html[data-colors=openhouse] .bar:before,html[data-colors=openhouse].past .bar:before{background:#fff;border-color:#fff;box-shadow:0 8px 26px -10px rgb(7 29 73/.34)}
+html[data-colors=openhouse] .bar .btn,html[data-colors=openhouse].past .bar .btn{background:#1250e6;color:#fff}@media (hover:hover){html[data-colors=openhouse] .bar .btn:hover,html[data-colors=openhouse].past .bar .btn:hover{background:#071d49;color:#fff}}
+html[data-colors=openhouse] .brand{background:rgb(7 29 73/var(--b));border-color:rgb(255 255 255/calc(var(--b)*.2));color:#fff}html[data-colors=openhouse] .mk{stroke:#fff}html[data-colors=openhouse].past .names span{color:#fff!important}
+/* Open House: the opening photo sinks into navy behind her name, and lets go of it as the page starts to move */
+html[data-colors=openhouse] .hero-text{isolation:isolate}html[data-colors=openhouse] .hero-text:before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:74%;pointer-events:none;background:linear-gradient(rgb(7 29 73/0),rgb(7 29 73/.34) 30%,rgb(7 29 73/.86) 62%,#071d49 88%)}
+html[data-colors=openhouse].live .hero-text:before{bottom:-30svh;height:calc(74% + 30svh);background:linear-gradient(rgb(7 29 73/0),rgb(7 29 73/.34) 22svh,rgb(7 29 73/.86) 46svh,#071d49 65svh)}
+html[data-colors=openhouse] .hero .line{background:#fff;color:#071d49;border-color:#fff}@media (hover:hover){html[data-colors=openhouse] .hero .line:hover{background:#d9e6ff;border-color:#d9e6ff}html[data-colors=openhouse] .hero .solid:hover{background:#fff;color:#071d49}}
+/* Open House: Listed and Sold are tags, blue and brass */
+html[data-colors=openhouse] .prop .cap span:last-child{justify-self:end;margin-top:3px;padding:2px 8px 3px;border-radius:4px;background:#1250e6;color:#fff;font-weight:560;line-height:1.2}html[data-colors=openhouse] .prop[href$="#sold"] .cap span:last-child{background:#c8a45d;color:#071d49}@media (max-width:820px){html[data-colors=openhouse] .prop .cap span:last-child{justify-self:start}}
+/* Open House: one full screen of listing blue, with white words and a white button */
+html[data-colors=openhouse] main>.ease{--soft:#fff;color:#fff}html[data-colors=openhouse]:not(.live) main>.ease{background:#1250e6!important}html[data-colors=openhouse].live.night main>.ease .btn.solid,html[data-colors=openhouse]:not(.live) main>.ease .btn.solid{background:#fff;color:#071d49}@media (hover:hover){html[data-colors=openhouse].live.night main>.ease .btn.solid:hover,html[data-colors=openhouse]:not(.live) main>.ease .btn.solid:hover{background:#071d49;color:#fff}}
+/* Open House: homes on the map are blue pins with a white ring */
+html[data-colors=openhouse] .dot:before{background:#1250e6;box-shadow:0 0 0 3.5px #fff}html[data-colors=openhouse] .dot:after{background:#fff}
+/* Open House: the closing card is the sign in front of the house, navy with a thin brass edge */
+html[data-colors=openhouse] :is(.card,.co-b.co-b.co-b){--ink:#fff;--soft:#dbe5f8;background:#071d49;color:#fff}html[data-colors=openhouse] .card{padding:clamp(28px,min(2.7vw,4.6svh),48px);outline:1.5px solid #c8a45d;outline-offset:-11px}html[data-colors=openhouse] .card .lead{color:#dbe5f8}
+html[data-colors=openhouse] .card .btn,html[data-colors=openhouse] main .shot .card .pair .btn.btn{background:#1250e6;color:#fff}@media (hover:hover){html[data-colors=openhouse] .card .pair:hover .btn.btn{background:#fff;color:#071d49}}
+html[data-colors=openhouse] footer{background:#051536;color:#fff}html[data-colors=openhouse] footer :is(.f-say,.f-up,.f-axen b){color:#fff}html[data-colors=openhouse] footer .f-nav h3{color:#c8a45d}html[data-colors=openhouse] footer .f-low{color:#c6d3ee}html[data-colors=openhouse] footer .todo{color:#c8a45d}
+/* Open House: photos behind a page title are shaded with the same navy */
+html[data-colors=openhouse] .fu:not(.lite) .fu-p:after{background:radial-gradient(62vw 64svh at 50% 50%,rgb(7 29 73/.62),rgb(7 29 73/.56) 50%,rgb(7 29 73/.16) 100%)}@media (max-width:820px){html[data-colors=openhouse] .fu:not(.lite) .fu-p:after{background:linear-gradient(rgb(7 29 73/.5),rgb(7 29 73/.6) 40%,rgb(7 29 73/.56) 66%,rgb(7 29 73/.26))}}
+/* Open House: names on a single area's map sit on navy tags */
+html[data-colors=openhouse] .vs b{margin-top:-4px;padding:4px 8px 5px;border-radius:4px;background:#071d49;color:#fff;text-shadow:none}
+/* Open House: charts on the navy panel */
+html[data-colors=openhouse] .n-bar i[data-b=net]{background:#fff}html[data-colors=openhouse] :is(.n-bar i[data-b=owe],.k-owe){background:#4f86ff}html[data-colors=openhouse] :is(.n-bar i[data-b=fee],.k-fee){background:#c8a45d}html[data-colors=openhouse] :is(.n-bar i[data-b=rest],.k-rest){background:#8397c4}
+html[data-colors=openhouse] .k-pay{background:#2b4a94;color:#fff}
+@media (max-width:820px){html[data-colors=openhouse] .reach{background:#fff;box-shadow:0 8px 26px -10px rgb(7 29 73/.4)}}
