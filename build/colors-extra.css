@@ -25,7 +25,7 @@ html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-danc
 @media (hover:hover){html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#e7e5df;color:#17190a}}
 /* a homepage section with a color of its own: without the scroll blending it is a plain band, with room above and below */
 html:is([data-colors=coast],[data-colors=carmine]):not(.live) main>.doors{margin-top:20svh;padding-top:18svh;padding-bottom:18svh}html:not(.live)[data-colors=coast] main>.doors{background:#bcd5ab!important}html:not(.live)[data-colors=carmine] main>.doors{background:#fbbf98!important}
-html[data-colors=sunset]:not(.live) main>.both{padding-top:18svh;padding-bottom:18svh}html[data-colors=sunset]:not(.live) main>.ease{padding-top:14svh}
+html[data-colors=sunset]:not(.live) main>.both{padding-top:18svh;padding-bottom:18svh}html[data-colors=sunset]:not(.live) main>.ease{padding-top:14svh}@media (max-width:820px){html[data-colors=sunset]:not(.live) main>.notable{padding-bottom:14svh}}
 html:not(.live)[data-colors=sunset] main>.hello{background:#ffe3b3!important}html:not(.live)[data-colors=sunset] main>.notable{background:#fbb931!important}html:not(.live)[data-colors=sunset] main>.ease{background:#f88f22!important}html:not(.live)[data-colors=sunset] main>.both{background:#ea6113!important}
 /* Coast: dark words on the lake blue, white words on the deep water at the end, and the closing card is the lighter orange */
 html[data-colors=coast] main>:is(.notable,.ease){--ink:#0c1a26;--soft:#122332}
