@@ -153,10 +153,8 @@ figure svg text{font-family:Text,system-ui,sans-serif}
 .t3{font:400 clamp(20px,1.6vw,27px)/1.32 Text;letter-spacing:-.01em}
 .t4{font:560 24px/1.2 Text;letter-spacing:-.015em}
 .t6{justify-self:start;display:flex;align-items:center;min-height:48px;padding:0 21px;border-radius:99px;background:var(--fill);color:var(--on-fill);font:540 17px/1 Text}
-.last{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.last div{grid-column:span 4}
-.last div{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(40px,9svh,96px) var(--m);background:var(--ground);color:var(--ink)}
-.last div:nth-child(n+4){grid-column:span 4;padding-bottom:clamp(110px,17svh,170px)}.last div:nth-child(n+4) h2{font-size:clamp(28px,2.8vw,54px)}
+.last{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.last div{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:clamp(56px,13svh,140px) var(--m) clamp(110px,19svh,190px);background:var(--ground);color:var(--ink)}
 .last h2{font-size:clamp(34px,3.6vw,68px);white-space:nowrap}
 .note{position:fixed;z-index:21;left:50%;bottom:84px;translate:-50% 0;width:max-content;max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:#1b1b18;color:#fff;font-size:16px;line-height:1.35;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .note.on{opacity:1;visibility:visible}
@@ -208,7 +206,7 @@ figure.wide{grid-column:auto}
 .go .btn{width:100%;min-height:56px;font-size:17px;padding:0 14px}
 .type li{grid-template-columns:minmax(0,1fr)}
 .cx p{font-size:10.9vw}
-.last{grid-template-columns:minmax(0,1fr)}
+.last{grid-auto-flow:row}
 .last div:nth-child(n){grid-column:1/-1;padding-bottom:44px}
 .last div{padding:44px var(--m)}
 .last div:last-child:nth-child(n){padding-bottom:120px}
@@ -236,7 +234,7 @@ figure.wide{grid-column:auto}
 .stage picture,.stage img{position:absolute;inset:0;width:100%;height:100%}
 .stage img{object-fit:cover;object-position:50% 0}
 .stage .in{z-index:2}
-.names{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.names{position:sticky;top:0;z-index:4;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .names button{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:clamp(80px,10.5svh,104px);padding:14px 16px 13px;background:var(--ground);color:var(--ink);font-size:clamp(17px,1.45vw,25px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
 .names button:before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .5s var(--in)}
 .names [aria-pressed=true]:before{transform:none}
@@ -269,7 +267,13 @@ figure.wide{grid-column:auto}
 .f,.f.xl,.f.mid{min-height:118px}.f.xl{min-height:40svh}.f.mid{min-height:180px}.f.xl b{font-size:clamp(44px,13.5vw,70px)}
 .fl-top{gap:14px}
 .tabs,.names{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100vw}.tabs{margin:0 calc(var(--m)*-1);padding:0 var(--m)}.tabs button{flex:none}
-.names{display:flex}.names button{flex:0 0 128px;min-height:78px}
+.names{display:flex}.names button{flex:1 0 128px;min-height:78px}
 .pick{bottom:12px;max-width:calc(100vw - 20px)}.pick :is(a,button){padding:0 11px;font-size:15px;gap:0}.pick a i+span{display:none}.pick a[aria-current] i+span{display:inline;padding-left:7px}.pick a i{width:18px;height:18px}
 @keyframes lay{from{transform:translateX(-100%)}}}
 @media (min-width:761px) and (max-width:1000px){.nm{font-size:4.1vw}.open h1{font-size:16px}}
+/* Open House: no fade over the photo. It stays whole on top, and the name sits on plain navy under it, the way it does on a sign */
+#openhouse .cover{--plate:clamp(170px,31svh,330px);padding-bottom:0;min-height:max(100svh,600px)}
+#openhouse .cover img{height:calc(100% - var(--plate));-webkit-mask:none;mask:none;animation:none}
+#openhouse .cover h2{font-size:min(10.4vw,21svh);white-space:nowrap}
+#openhouse .cover :is(h2,p){align-self:end;height:var(--plate);display:flex;align-items:center;padding:0}
+@media (max-width:760px){#openhouse .cover{--plate:206px;gap:0}#openhouse .cover h2{height:96px;align-items:flex-end;font-size:17.4vw}#openhouse .cover p{height:110px;align-items:flex-start;padding-top:12px}}

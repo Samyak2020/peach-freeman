@@ -18,4 +18,4 @@ const run = async (k, n) => {
     const r = await send('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 0, y: 0, width: W, height: H, scale: 1 } }); fs.writeFileSync(`${out}/menu-${a}.webp`, Buffer.from(r.data, 'base64')); }
   ws.close(); p.kill(); await wait(300); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} console.log(k, 'done');
 };
-const q = Object.keys(PALETTES).filter((k) => !only || only.split(',').includes(k)).map((k, i) => [k, i]); await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await run(...q.shift()); })); srv.close(); process.exit();
+const q = Object.keys(PALETTES).filter((k) => !PALETTES[k].draft).filter((k) => !only || only.split(',').includes(k)).map((k, i) => [k, i]); await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await run(...q.shift()); })); srv.close(); process.exit();

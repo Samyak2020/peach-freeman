@@ -140,6 +140,26 @@
   /* ---------- measuring ---------- */
     const isDark = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11 < 124;
   let vw = 0, vh = 0, lh = 0, docEnd = 0, shotTop = 0, shotH = 1, nameBox = null, grounds = [];
+  /* ---------- the sky: a scheme can ask for one long sunset behind the page in place of a color for each section. It is a tall strip with the light at its foot; scrolling lets it sink, so the light goes down and the dark comes from above ---------- */
+  const skyStops = () => [["hello",-0.75,"#fff0c0"],["hello",0.1,"#ffe6b0"],["hello",0.75,"#fecd88"],["notable",0.35,"#fbab52"],["notable",1.15,"#f88f22"],["ease",-0.3,"#f5801b"],["both",-0.35,"#ee6b15"],["both",0.1,"#ea6113"],["doors",-0.62,"#d9520f"],["doors",-0.3,"#b5430e"],["doors",0.1,"#7a2d0e"],["doors",0.55,"#40200f"],["doors",1.05,"#180f09"]], FALL = 1.7, skyEl = document.createElement('canvas'), sky = { on: false, at: -1, tones: [] };      // FALL: how fast the strip sinks. Slower shows more of the sunset on one screen
+  skyEl.className = 'sky'; skyEl.hidden = true; skyEl.setAttribute('aria-hidden', 'true'); document.body.prepend(skyEl);
+  const lin = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, unlin = (v) => 255 * clamp(v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055);
+  const toLab = (h) => { const [r, g, b] = [1, 3, 5].map((k) => lin(parseInt(h.slice(k, k + 2), 16))), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
+  const fromLab = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(unlin); };
+  const setSky = (sy) => {
+    const stops = skyStops(); sky.on = !!stops; if (!stops) { skyEl.hidden = true; return; }
+    const at = stops.map(([el, off, h]) => [$('main > .' + el).getBoundingClientRect().top + sy + off * vh, toLab(h)]), n = 1200;
+    sky.a = at[0][0] - .25 * vh; sky.b = at[at.length - 1][0] + .1 * vh; sky.end = $('.explore').getBoundingClientRect().top + sy;
+    const pad = .5 * vh / FALL, from = sky.a - pad, span = sky.b - sky.a + 2 * pad; let j = 0;
+    let row = Array.from({ length: n }, (_, i) => { const y = from + span * i / (n - 1); while (j < at.length - 2 && y > at[j + 1][0]) j++; const t = clamp((y - at[j][0]) / (at[j + 1][0] - at[j][0])); return at[j][1].map((v, k) => mix(v, at[j + 1][1][k], t)); });
+    const R = Math.round(.17 * vh / span * n); for (let pass = 0; pass < 3; pass++) row = row.map((_, i) => [0, 1, 2].map((k) => { let s = 0; for (let d = -R; d <= R; d++) s += row[clamp(i + d, 0, n - 1)][k]; return s / (2 * R + 1); }));      // no corner is left anywhere in it, so the speed of the change never jumps
+    sky.tones = row.map(fromLab); sky.from = from; sky.span = span; sky.h = (sky.b - sky.a) * FALL + vh;
+    skyEl.width = 1; skyEl.height = n; const c = skyEl.getContext('2d'), im = c.createImageData(1, n); sky.tones.forEach((t, i) => { const o = (n - 1 - i) * 4; t.forEach((v, k) => im.data[o + k] = Math.round(v)); im.data[o + 3] = 255; }); c.putImageData(im, 0, 0);
+    skyEl.style.height = sky.h.toFixed(1) + 'px';
+  };
+  const toneAt = (y) => sky.tones[Math.round(clamp((y - sky.from) / sky.span) * (sky.tones.length - 1))];
   const n1 = $('#n1'), n2 = $('#n2'), brand = $('.brand'), names = $('.names'), onPhoto = names.cloneNode(true);
   onPhoto.classList.add('on'); $$('span', onPhoto).forEach((el) => el.removeAttribute('id')); names.after(onPhoto);      // while the photo opens, the letters over it are white and the ones still on the page stay in its text color
   const measure = () => {
@@ -165,6 +185,7 @@
     fitMap();
     shotH = shot.offsetHeight; shotTop = shot.getBoundingClientRect().top + sy;
     grounds = $$('[data-ground]').map((el) => { const h = el.dataset.ground, c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); return { y: el.getBoundingClientRect().top + sy, cover: el === N, c, dark: isDark(c) }; });
+    setSky(sy);
     // her name: three places it can be
     const heroTop = $('.hero').getBoundingClientRect().top;
     const at = (id) => { const b = $(id).getBoundingClientRect(); return b; };
@@ -368,7 +389,14 @@
     // the ground drifts through the day; no section has a background of its own. Light to dark is one clean change, so text never sits on a middle tone
     let g = grounds[0].c; const y = sy + vh * .5;
     for (let i = 1; i < grounds.length; i++) { const turn = grounds[i].dark !== grounds[i - 1].dark, t = turn ? +(y > grounds[i].y + vh * (grounds[i].cover && vw > 820 ? .48 : .14)) : smooth(y, grounds[i].y - vh * .4, grounds[i].y + vh * .6); if (t > 0) g = g.map((c, k) => mix(c, grounds[i].c[k], t)); }
-    const night = isDark(g); g = g.map(Math.round).join(); if (g !== ground) { ground = g; root.style.backgroundColor = `rgb(${g})`; root.classList.toggle('night', night); }
+    let night = isDark(g);
+    const up = sky.on && sy < sky.end; if (up === skyEl.hidden) skyEl.hidden = !up;
+    if (up) {                                        // the sky takes its time: it follows the page a little behind, and the words turn light only once it is dark behind them
+      const to = clamp(sy, sky.a, sky.b); sky.at = sky.at < 0 ? to : sky.at + (to - sky.at) * (1 - Math.exp(-dt / 340));
+      skyEl.style.transform = `translate3d(0,${(FALL * (sky.at - sky.b)).toFixed(2)}px,0)`;
+      const t = toneAt(sky.at + (vw <= 820 ? .36 : .2) * vh / FALL); night = .2126 * lin(t[0]) + .7152 * lin(t[1]) + .0722 * lin(t[2]) < .185; g = toneAt(sky.at).map((v) => Math.round(v / 6) * 6);
+    } else sky.at = -1;
+    g = g.map(Math.round).join(); if (g !== ground) { ground = g; root.style.backgroundColor = `rgb(${g})`; root.classList.toggle('night', night); }
   };
 
   /* ---------- go ---------- */

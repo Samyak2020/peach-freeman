@@ -1,4 +1,4 @@
-/* Peach Freeman, color option: Sunset. The homepage goes down with the sun: pale gold, gold, orange, ember, then a warm dark that stays for the rest of the site.
+/* Peach Freeman, color option: Sunset. The homepage goes down with the sun: pale gold, orange, ember, then a warm dark that stays for the rest of the site.
    Typography is in typography.css and is the same for every option. */
 :root {
   --ground: #140c07;        /* Page background */
@@ -26,7 +26,7 @@
   --on-say: #140c07;        /* Text on it */
   --say-btn: #140c07;       /* Button on it */
   --say-on: #fff0c0;        /* Text on that button */
-  --show: #fbb931;          /* Large color card */
+  --show: #fff0c0;          /* Large color card */
   --on-show: #140c07;       /* Text on it */
   --cta: #fff0c0;           /* Closing card */
   --on-cta: #140c07;        /* Text on it */

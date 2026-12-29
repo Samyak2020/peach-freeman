@@ -2,8 +2,8 @@
 //   home/                 the website, in the default colors below. Change the default here and run it again.
 //   color-systems/site/   the same website with every color option, switchable
 // A page added to base tomorrow is recolored without any extra work.
-import fs from 'fs'; import path from 'path'; import { PALETTES } from './palettes.mjs'; import { MOVED } from './site.mjs';
-const DEFAULT = 'sunset', IN = 'base', HOME = 'home', OUT = process.argv[2] || 'color-systems/site', KEYS = Object.keys(PALETTES);
+import fs from 'fs'; import path from 'path'; import { PALETTES } from './palettes.mjs'; import { MOVED } from './site.mjs'; import { LIVE, DRAFTS, mapsOf, shelve } from './drafts.mjs';
+const DEFAULT = 'sunset', IN = 'base', HOME = 'home', OUT = process.argv[2] || 'color-systems/site', KEYS = LIVE; shelve();
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 const full = (h) => (h = h.toLowerCase(), h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h), mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
 const lum = (h) => { const [r, g, b] = rgb(h).map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return Math.cbrt(.2126 * r + .7152 * g + .0722 * b); };
@@ -23,7 +23,7 @@ const exact = (P) => ({ '#fffaee': { b: P.card, t: '#ffffff' }, '#ffffff': { b: 
 const PHOTO = new Set(['#101a1c', '#0e181a', '#101e1e', '#17120c', '#18323e', '#0e1a2a', '#0c1a1a', '#122630', '#4c7283', '#4c6379', '#5d5a35']);
 const TABLE = Object.fromEntries(KEYS.map((k) => [k, exact(PALETTES[k])])), used = new Map(), odd = new Set();
 const answer = (k, h, role) => { const v = TABLE[k][h]; if (!v) return h; return typeof v === 'string' ? v : v[role]; };
-const token = (h, role) => { h = full(h); if (PHOTO.has(h) || h === '#000000') return null; if (!TABLE.lake[h]) odd.add(h); const id = `--${role}-${h.slice(1)}`; used.set(id, [h, role]); return id; };
+const token = (h, role) => { h = full(h); if (PHOTO.has(h) || h === '#000000') return null; if (!TABLE[DEFAULT][h]) odd.add(h); const id = `--${role}-${h.slice(1)}`; used.set(id, [h, role]); return id; };
 
 /* a color's job is read from the property it sits in */
 const prop = (s, i) => { let d = 0; for (let j = i - 1; j >= 0; j--) { const c = s[j]; if (c === ')') d++; else if (c === '(') d--; else if (d <= 0 && (c === ';' || c === '{' || c === '"' || c === "'" || c === '`')) { return s.slice(j + 1, i).split(':')[0].trim().toLowerCase(); } } return s.slice(0, i).split(':')[0].trim().toLowerCase(); };
@@ -51,7 +51,7 @@ for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(O
     if (rel.endsWith('.css')) s = css(onFill(s));
     if (rel.endsWith('.html')) { pages++; const up = rel.includes('/') ? '../' : ''; s = s.replace(/(<style>)([\s\S]*?)(<\/style>)/g, (m, a, b, c) => a + css(onFill(b)) + c).replace(/(\sstyle=")([^"]*#[0-9a-fA-F]{3,6}[^"]*)"/g, (m, a, b) => a + css(b) + '"');
       s = once(s, '<link rel="stylesheet"', `<link rel="stylesheet" href="${up}colors.css"><script src="${up}colors.js"></script>\n<link rel="stylesheet"`); s = once(s, '</body>', `<script src="${up}colors-switch.js"></script>\n</body>`); }
-    if (rel === 'main.js') { s = once(s, 'const h = el.dataset.ground, c =', 'const h = groundOf(el.dataset.ground, el), c ='); s = once(s, '[23, 25, 10]', 'inkNow'); }
+    if (rel === 'main.js') { s = once(s, 'const h = el.dataset.ground, c =', 'const h = groundOf(el.dataset.ground, el), c ='); s = once(s, '[23, 25, 10]', 'inkNow'); s = once(s, 'skyStops = () => null', 'skyStops = () => PF[root.dataset.colors].sky || null'); }
     if (rel === 'areas.js') { s = once(s, 'linear-gradient(#f7e8c8,#fbf0d8 30%,#fcf3df 65%,#f7e9ca)', css('background:linear-gradient(#f7e8c8,#fbf0d8 30%,#fcf3df 65%,#f7e9ca)').slice(11)); s = once(s, '`assets/map/${', '`${mapDir}${'); }
     if (rel === 'listing.js') s = once(s, 'background:#f8eacc', css('background:#f8eacc'));
     fs.writeFileSync(to, s); } else fs.copyFileSync(f, to); }
@@ -61,21 +61,23 @@ const trip = (h) => rgb(h).join(' '), fillOf = (k) => [PALETTES[k].fill, PALETTE
 const own = (k) => { const P = PALETTES[k]; return `--over:${P.over};--on-night:${P.nightOn};--on-white:${P.dark ? P.ground : P.ink};--on-ink:${P.dark ? P.ground : '#ffffff'};${pairs({ sel: P.sel || [P.fill, P.onFill], nb: [P.nightBtn, P.nightOn], lite: P.lite || [P.card, P.ink], inv: P.inv || P.lite || [P.card, P.ink] })}color-scheme:${P.dark ? 'dark' : 'light'};`; };
 const pairs = (o) => Object.entries(o).map(([k, [a, b]]) => `--${k}:${a};--on-${k}:${b};`).join('');
 const block = (k) => `html[data-colors=${k}]{--fill:${fillOf(k)[0]};--on-fill:${fillOf(k)[1]};${own(k)}${[...used].map(([id, [h, r]]) => `${id}:${trip(answer(k, h, r))}`).join(';')}${[...urls].map(([u, id]) => `;${id}:${u.replace(/%23([0-9a-fA-F]{6})/g, (_, h) => '%23' + answer(k, '#' + h.toLowerCase(), 't').slice(1))}`).join('')}}`;
-fs.writeFileSync(path.join(OUT, 'colors.css'), `/* made by build/colors.mjs */\n${KEYS.map(block).join('\n')}\n` + fs.readFileSync('build/colors-extra.css', 'utf8'));
-const G = ['#f7e8c8', '#14170a', '#f4e1b9', '#efd8a9'], DATA = Object.fromEntries(KEYS.map((k) => [k, { name: PALETTES[k].name, g: Object.fromEntries(G.map((h) => [h, h === '#14170a' && PALETTES[k].dark ? PALETTES[k].night : answer(k, h, 'b')])), r: PALETTES[k].rooms || {}, ink: rgb(answer(k, '#17190a', 't')), dot: [fillOf(k)[0], PALETTES[k].ground, PALETTES[k].accent === PALETTES[k].ink ? '#17190a' : PALETTES[k].accent] }]));
+/* rules that only speak of a drafted scheme stay in build/, and so does the note above them */
+const extra = fs.readFileSync('build/colors-extra.css', 'utf8').split('\n').filter((l) => { const n = [...l.matchAll(/data-colors=(\w+)/g)].map((m) => m[1]); return !n.length || l.includes(':not([data-colors') || n.some((k) => !DRAFTS.includes(k)); }).filter((l, i, L) => !l.startsWith('/*') || (L[i + 1] && !L[i + 1].startsWith('/*'))).join('\n');
+fs.writeFileSync(path.join(OUT, 'colors.css'), `/* made by build/colors.mjs */\n${KEYS.map(block).join('\n')}\n` + extra);
+const G = ['#f7e8c8', '#14170a', '#f4e1b9', '#efd8a9'], DATA = Object.fromEntries(KEYS.map((k) => [k, { name: PALETTES[k].name, g: Object.fromEntries(G.map((h) => [h, h === '#14170a' && PALETTES[k].dark ? PALETTES[k].night : answer(k, h, 'b')])), r: PALETTES[k].rooms || {}, sky: PALETTES[k].sky, ink: rgb(answer(k, '#17190a', 't')), dot: [fillOf(k)[0], PALETTES[k].ground, PALETTES[k].accent === PALETTES[k].ink ? '#17190a' : PALETTES[k].accent] }]));
 for (const f of ['colors.js', 'colors-switch.js']) fs.writeFileSync(path.join(OUT, f), fs.readFileSync('build/' + f, 'utf8').replace('/*DATA*/{}', () => JSON.stringify(DATA)).replaceAll('/*DEFAULT*/', DEFAULT));
-for (const k of KEYS) { const d = `color-systems/maps/${k}`; if (fs.existsSync(d)) fs.cpSync(d, path.join(OUT, 'assets/map' + (k === DEFAULT ? '' : '-' + k)), { recursive: true }); else console.log('no maps yet for', k); }
+for (const k of KEYS) { const d = mapsOf(k); if (fs.existsSync(d)) fs.cpSync(d, path.join(OUT, 'assets/map' + (k === DEFAULT ? '' : '-' + k)), { recursive: true }); else console.log('no maps yet for', k); }
 
 /* the website itself: the same pages with the default's values written in, and nothing to switch */
 const K = DEFAULT, P = PALETTES[K], plain = (s) => s.replace(/rgb\(var\((--[bt]-[0-9a-f]{6})\)(\/[^)]*(?:\([^()]*\)[^()]*)*)?\)/g, (m, id, a) => { const h = answer(K, ...used.get(id)); return a ? `rgb(${trip(h)}${a})` : h; });
 for (const f of list(IN)) { const rel = f.slice(IN.length + 1), to = path.join(HOME, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); if (!/\.(css|html|js)$/.test(rel) || rel === 'house.js') { fs.copyFileSync(f, to); continue; }
   let s = plain(fs.readFileSync(path.join(OUT, rel), 'utf8')).replace(/<script src="(\.\.\/)?colors(-switch)?\.js"><\/script>\n?/g, (m, up, sw) => sw ? '' : '\n').replace(/\n\n(<link rel="stylesheet")/, '\n$1').replace(/<section class="([^"]*)"([^>]*)data-ground="(#[0-9a-f]{6})"/g, (m, cl, mid, h) => { const room = Object.keys(DATA[K].r).find((k) => cl.split(' ').includes(k)); return `<section class="${cl}"${mid}data-ground="${room ? DATA[K].r[room] : DATA[K].g[h] || h}"`; });
-  if (rel === 'main.js') { s = once(s, 'groundOf(el.dataset.ground, el)', 'el.dataset.ground'); s = once(s, 'inkNow', JSON.stringify(DATA[K].ink)); } if (rel === 'areas.js') s = once(s, '`${mapDir}${', '`assets/map/${');
+  if (rel === 'main.js') { s = once(s, 'groundOf(el.dataset.ground, el)', 'el.dataset.ground'); s = once(s, 'inkNow', JSON.stringify(DATA[K].ink)); s = once(s, 'PF[root.dataset.colors].sky || null', JSON.stringify(DATA[K].sky || null)); } if (rel === 'areas.js') s = once(s, '`${mapDir}${', '`assets/map/${');
   if (/groundOf|inkNow|mapDir|var\(--[bt]-[0-9a-f]{6}/.test(s)) throw new Error('something still switches in ' + rel); fs.writeFileSync(to, s); }
 const mine = fs.readFileSync('build/colors-extra.css', 'utf8').split('\n').filter((l) => /^(html|@media \(hover)/.test(l) && (l.startsWith('html:not([data-colors') ? !l.split(') ')[0].includes(K) : l.includes(K)) && !l.includes('recolor')).join('\n').replace(new RegExp('html((?::not\\(\\.\\w+\\))?)\\[data-colors=' + K + '\\]', 'g'), 'html:root$1').replace(/html:(?:is|not)\(\[data-colors[^)]*\)/g, 'html:root').replace(/html\[data-colors=\w+\]\{[^}]*\}/g, '');
 if (mine.includes('data-colors')) throw new Error('a color rule still names a scheme: ' + mine.match(/.{0,60}data-colors.{0,60}/)[0]);
 fs.writeFileSync(HOME + '/colors.css', `/* ${P.name}. Made by build/colors.mjs */\nhtml:root{--fill:${fillOf(K)[0]};--on-fill:${fillOf(K)[1]};${own(K)}${[...urls].map(([u, id]) => `${id}:${u.replace(/%23([0-9a-fA-F]{6})/g, (_, h) => '%23' + answer(K, '#' + h.toLowerCase(), 't').slice(1))}`).join(';')}}\n${mine}\n`);
 const icon = HOME + '/assets/logo/icon.svg'; fs.writeFileSync(icon, fs.readFileSync(icon, 'utf8').replace(/(<rect[^>]*fill=")#\w+/, '$1' + fillOf(K)[0]).replace(/stroke="#\w+/, 'stroke="' + fillOf(K)[1]));
-fs.cpSync('color-systems/maps/' + K, HOME + '/assets/map', { recursive: true });
+fs.cpSync(mapsOf(K), HOME + '/assets/map', { recursive: true });
 for (const d of [OUT, HOME]) for (const [was, now] of Object.entries(MOVED)) fs.writeFileSync(`${d}/${was}.html`, `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<title>Peach Freeman</title>\n<link rel="canonical" href="${now}.html">\n<script>location.replace('${now}.html' + location.search + location.hash)</script>\n<meta http-equiv="refresh" content="0; url=${now}.html">\n<p><a href="${now}.html">This page moved</a></p>\n</html>\n`);
 console.log(pages, 'pages,', used.size, 'colors named,', urls.size, 'icons;', 'left as they are:', [...odd].join(' ') || 'none');

@@ -127,7 +127,7 @@
     },
     "show": {
       "$type": "color",
-      "$value": "#fbb931",
+      "$value": "#fff0c0",
       "$description": "Large color card"
     },
     "on-show": {
