@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Coast. Clean white, lake blue and soft celadon green, with one hot orange on every button.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #ffffff;        /* Page background */
+  --card: #f0f0f0;          /* Cards */
+  --ink: #10202e;           /* Headings and text */
+  --soft: #474d54;          /* Smaller text */
+  --brand: #2a5580;         /* Links and figures */
+  --fill: #ff5f00;          /* Buttons */
+  --on-fill: #10202e;       /* Text on buttons */
+  --over: #ff9f1c;          /* Buttons under the pointer */
+  --on-over: #10202e;       /* Text on buttons under the pointer */
+  --night: #6a91b6;         /* Dark sections */
+  --on-night: #0c1a26;      /* Text on dark sections */
+  --night-soft: #122332;    /* Smaller text on dark sections */
+  --foot: #14283a;          /* Footer */
+  --accent: #6a91b6;        /* Second color in drawings */
+  --line: #b7babd;          /* Thin lines and sliders */
+  --chip: #ffffff;          /* Quiet chips */
+  --sel: #ff5f00;           /* Selected chip or date */
+  --on-sel: #10202e;        /* Text on it */
+  --panel: #6a91b6;         /* Price panel */
+  --on-panel: #0c1a26;      /* Text on the price panel */
+  --panel-soft: #122332;    /* Smaller text on it */
+  --say: #6a91b6;           /* Statement panel */
+  --on-say: #0c1a26;        /* Text on it */
+  --say-btn: #ff5f00;       /* Button on it */
+  --say-on: #10202e;        /* Text on that button */
+  --show: #bcd5ab;          /* Large color card */
+  --on-show: #10202e;       /* Text on it */
+  --cta: #ff9f1c;           /* Closing card */
+  --on-cta: #10202e;        /* Text on it */
+  --cta-btn: #10202e;       /* Button on it */
+  --cta-on: #ffffff;        /* Text on that button */
+  --bar1: #ff5f00;          /* Chart, first part */
+  --bar2: #14283a;          /* Chart, second part */
+  --bar3: #bcd5ab;          /* Chart, smallest part */
+}

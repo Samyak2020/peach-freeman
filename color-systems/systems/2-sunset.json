@@ -1,0 +1,174 @@
+{
+  "Sunset": {
+    "ground": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Page background"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "#2a1b11",
+      "$description": "Cards"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#fff3e0",
+      "$description": "Headings and text"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "#d8c5b0",
+      "$description": "Smaller text"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "#fbb931",
+      "$description": "Links and figures"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#f88f22",
+      "$description": "Buttons"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on buttons"
+    },
+    "over": {
+      "$type": "color",
+      "$value": "#fbb931",
+      "$description": "Buttons under the pointer"
+    },
+    "on-over": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on buttons under the pointer"
+    },
+    "night": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Dark sections"
+    },
+    "on-night": {
+      "$type": "color",
+      "$value": "#fff3e0",
+      "$description": "Text on dark sections"
+    },
+    "night-soft": {
+      "$type": "color",
+      "$value": "#d8c5b0",
+      "$description": "Smaller text on dark sections"
+    },
+    "foot": {
+      "$type": "color",
+      "$value": "#120a06",
+      "$description": "Footer"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#ea6113",
+      "$description": "Second color in drawings"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#69503c",
+      "$description": "Thin lines and sliders"
+    },
+    "chip": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Quiet chips"
+    },
+    "sel": {
+      "$type": "color",
+      "$value": "#f88f22",
+      "$description": "Selected chip or date"
+    },
+    "on-sel": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on it"
+    },
+    "panel": {
+      "$type": "color",
+      "$value": "#f88f22",
+      "$description": "Price panel"
+    },
+    "on-panel": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on the price panel"
+    },
+    "panel-soft": {
+      "$type": "color",
+      "$value": "#3a2212",
+      "$description": "Smaller text on it"
+    },
+    "say": {
+      "$type": "color",
+      "$value": "#ea6113",
+      "$description": "Statement panel"
+    },
+    "on-say": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on it"
+    },
+    "say-btn": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Button on it"
+    },
+    "say-on": {
+      "$type": "color",
+      "$value": "#ffe3b3",
+      "$description": "Text on that button"
+    },
+    "show": {
+      "$type": "color",
+      "$value": "#fbb931",
+      "$description": "Large color card"
+    },
+    "on-show": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on it"
+    },
+    "cta": {
+      "$type": "color",
+      "$value": "#ffe3b3",
+      "$description": "Closing card"
+    },
+    "on-cta": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Text on it"
+    },
+    "cta-btn": {
+      "$type": "color",
+      "$value": "#1a100a",
+      "$description": "Button on it"
+    },
+    "cta-on": {
+      "$type": "color",
+      "$value": "#ffe3b3",
+      "$description": "Text on that button"
+    },
+    "bar1": {
+      "$type": "color",
+      "$value": "#ffe3b3",
+      "$description": "Chart, first part"
+    },
+    "bar2": {
+      "$type": "color",
+      "$value": "#a3360a",
+      "$description": "Chart, second part"
+    },
+    "bar3": {
+      "$type": "color",
+      "$value": "#5a3a22",
+      "$description": "Chart, smallest part"
+    }
+  }
+}

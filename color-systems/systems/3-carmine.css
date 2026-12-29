@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Carmine. One deep red against clean white, a soft blush to answer it, and black bean to close the page.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #ffffff;        /* Page background */
+  --card: #faf2ee;          /* Cards */
+  --ink: #260a0a;           /* Headings and text */
+  --soft: #573f3a;          /* Smaller text */
+  --brand: #95241f;         /* Links and figures */
+  --fill: #95241f;          /* Buttons */
+  --on-fill: #ffffff;       /* Text on buttons */
+  --over: #260a0a;          /* Buttons under the pointer */
+  --on-over: #ffffff;       /* Text on buttons under the pointer */
+  --night: #95241f;         /* Dark sections */
+  --on-night: #ffffff;      /* Text on dark sections */
+  --night-soft: #fbd3b9;    /* Smaller text on dark sections */
+  --foot: #260a0a;          /* Footer */
+  --accent: #fc8e42;        /* Second color in drawings */
+  --line: #cdb7ae;          /* Thin lines and sliders */
+  --chip: #ffffff;          /* Quiet chips */
+  --sel: #95241f;           /* Selected chip or date */
+  --on-sel: #ffffff;        /* Text on it */
+  --panel: #95241f;         /* Price panel */
+  --on-panel: #ffffff;      /* Text on the price panel */
+  --panel-soft: #fbd3b9;    /* Smaller text on it */
+  --say: #95241f;           /* Statement panel */
+  --on-say: #ffffff;        /* Text on it */
+  --say-btn: #fbbf98;       /* Button on it */
+  --say-on: #260a0a;        /* Text on that button */
+  --show: #fbbf98;          /* Large color card */
+  --on-show: #95241f;       /* Text on it */
+  --cta: #fbbf98;           /* Closing card */
+  --on-cta: #260a0a;        /* Text on it */
+  --cta-btn: #95241f;       /* Button on it */
+  --cta-on: #ffffff;        /* Text on that button */
+  --bar1: #fbbf98;          /* Chart, first part */
+  --bar2: #fc8e42;          /* Chart, second part */
+  --bar3: #fbbd71;          /* Chart, smallest part */
+}

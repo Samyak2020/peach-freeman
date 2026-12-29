@@ -1,5 +1,5 @@
 /* The map in the menu's Areas list: the Areas page's own map, photographed with each area lit. Run it after changing that map, then run build/colors.mjs:
-   node build/menu-maps.mjs            (needs Microsoft Edge)   one picture for the whole valley and one for each area, in every palette */
+   node build/menu-maps.mjs            (needs Microsoft Edge)   one picture for the whole valley and one for each area, in every palette. Name one or more (coast,sunset) to do only those */
 import { spawn } from 'child_process'; import fs from 'fs'; import http from 'http'; import os from 'os'; import path from 'path'; import { PALETTES } from './palettes.mjs';
 const only = process.argv[2], AREAS = ['', 'henderson', 'summerlin', 'north-las-vegas', 'enterprise-southwest', 'centennial-hills'], W = 480, H = 326, wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -18,4 +18,4 @@ const run = async (k, n) => {
     const r = await send('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 0, y: 0, width: W, height: H, scale: 1 } }); fs.writeFileSync(`${out}/menu-${a || 'all'}.webp`, Buffer.from(r.data, 'base64')); }
   ws.close(); p.kill(); await wait(300); try { fs.rmSync(prof, { recursive: true, force: true }); } catch {} console.log(k, 'done');
 };
-const q = Object.keys(PALETTES).filter((k) => !only || k === only).map((k, i) => [k, i]); await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await run(...q.shift()); })); srv.close(); process.exit();
+const q = Object.keys(PALETTES).filter((k) => !only || only.split(',').includes(k)).map((k, i) => [k, i]); await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await run(...q.shift()); })); srv.close(); process.exit();

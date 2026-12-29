@@ -17,9 +17,42 @@ html[data-colors=bluehour] :is(.ab main,.notable,.ease){background:#0b0d02!impor
 /* Blue Hour: names on a single area's map sit on dark tags, so they read on the gold */
 html[data-colors=bluehour] .vs b{margin-top:-4px;padding:4px 8px 5px;border-radius:4px;background:#080901;color:#f5f3ea;text-shadow:none}html[data-colors=bluehour] .vs:not(.vc):before{box-shadow:0 0 0 1px #0b0d02}
 /* one area on its own page wears the same color as on the overview map */
-html[data-colors=bluehour]{--area:#ead28e;--area-o:.74}html[data-colors=hedge]{--area:#7d8a4b;--area-o:.5}
-html:is([data-colors=bluehour],[data-colors=hedge]) :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
-html:is([data-colors=bluehour],[data-colors=hedge]) .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
+html[data-colors=bluehour]{--area:#ead28e;--area-o:.74}html[data-colors=hedge]{--area:#7d8a4b;--area-o:.5}html[data-colors=coast]{--area:#bcd5ab;--area-o:.92}html[data-colors=sunset]{--area:#f88f22;--area-o:.86}html[data-colors=carmine]{--area:#fbbf98;--area-o:.86}
+html:not([data-colors=courtyard],[data-colors=lake]) :is(.ar-m,.wh-m) .vl .vl-a.me{fill:var(--area);fill-opacity:var(--area-o)}
+html:not([data-colors=courtyard],[data-colors=lake]) .ot path{fill:var(--area);fill-opacity:calc(var(--area-o)*.7)}
 /* on a dark photo or a dark page the main button turns white */
 html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fff;color:#17190a}
 @media (hover:hover){html:is([data-colors=hedge],[data-colors=lake]) :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#e7e5df;color:#17190a}}
+/* a homepage section with a color of its own: without the scroll blending it is a plain band, with room above and below */
+html:is([data-colors=coast],[data-colors=carmine]):not(.live) main>.doors{margin-top:20svh;padding-top:18svh;padding-bottom:18svh}html:not(.live)[data-colors=coast] main>.doors{background:#bcd5ab!important}html:not(.live)[data-colors=carmine] main>.doors{background:#fbbf98!important}
+html[data-colors=sunset]:not(.live) main>.both{padding-top:18svh;padding-bottom:18svh}html[data-colors=sunset]:not(.live) main>.ease{padding-top:14svh}
+html:not(.live)[data-colors=sunset] main>.hello{background:#ffe3b3!important}html:not(.live)[data-colors=sunset] main>.notable{background:#fbb931!important}html:not(.live)[data-colors=sunset] main>.ease{background:#f88f22!important}html:not(.live)[data-colors=sunset] main>.both{background:#ea6113!important}
+/* Coast: dark words on the lake blue, white words on the deep water at the end, and the closing card is the lighter orange */
+html[data-colors=coast] main>:is(.notable,.ease){--ink:#0c1a26;--soft:#122332}
+html[data-colors=coast] footer{background:#14283a;color:#f2f6f9}html[data-colors=coast] footer :is(.f-say,.f-up,.f-axen b){color:#fff}html[data-colors=coast] footer :is(.f-nav h3,.f-low){color:#c3d2df}html[data-colors=coast] footer .todo{color:#ffb14a}
+html[data-colors=coast] :is(.card,.co-b.co-b.co-b){background:#ff9f1c;color:#10202e}html[data-colors=coast] .card .lead{color:#1b2a37}html[data-colors=coast] .card .btn,html[data-colors=coast] main .shot .card .pair .btn.btn{background:#10202e;color:#fff}@media (hover:hover){html[data-colors=coast] .card .pair:hover .btn{background:#2a4256}}
+/* Sunset: pale gold titles; while the page is still bright, everything on it is umber */
+html[data-colors=sunset]{--head:#ffe3b3}html[data-colors=sunset] :is(h1,h2){color:var(--head)}
+html[data-colors=sunset]:not(.live) main>:is(.hello,.notable,.ease,.both),html[data-colors=sunset].live:not(.night) main>section:not(.hero,.explore,.close){--ink:#1a100a;--soft:#2e1a0d;--deep:#1a100a;--head:#1a100a;color:#1a100a}
+html[data-colors=sunset]:not(.live) main>:is(.hello,.notable,.ease,.both) .btn.solid,html[data-colors=sunset].live:not(.night) main>section:not(.hero,.explore,.close) .btn.solid{background:#1a100a;color:#ffe3b3}
+html[data-colors=sunset] .hello .h-pl{background:#1a100a;color:#ffe3b3}html[data-colors=sunset] .hello .h-pl i{color:#d8c5b0}
+html[data-colors=sunset] .card{--ink:#1a100a;--soft:#4a3220;--head:#1a100a;background:#ffe3b3;color:#1a100a}html[data-colors=sunset] .card .btn,html[data-colors=sunset] main .shot .card .pair .btn.btn{background:#1a100a;color:#ffe3b3}@media (hover:hover){html[data-colors=sunset] .card .pair:hover .btn{background:#432f20}}
+html[data-colors=sunset] :is(.dot:before,.dot:after){background:#ffe3b3}html[data-colors=sunset] .dot:before{background:#fbb931}html[data-colors=sunset] .dot:after{background:#fbb931}
+html[data-colors=sunset] .ab main{background:#1a100a}html[data-colors=sunset] footer{background:#120a06}
+html[data-colors=sunset] .vs b{margin-top:-4px;padding:4px 8px 5px;border-radius:4px;background:#120a06;color:#fff3e0;text-shadow:none}
+/* Carmine: red titles on white, blush titles on red, and a blush closing card */
+html[data-colors=carmine]{--head:#95241f}html[data-colors=carmine] :is(h1,h2){color:var(--head)}html[data-colors=carmine] :is(.hero,.explore,.fu:not(.lite),.se-hero,.k-yo,.k-dance){--head:#fff}@media (min-width:821px){html[data-colors=carmine] :is(.lo-hero,.walk){--head:#fff}}@media (max-width:820px){html[data-colors=carmine] .op{--head:#fff}}
+html[data-colors=carmine] main>:is(.notable,.ease),html[data-colors=carmine] :is(.ab main,.k-cmp article+article){--head:#fbbf98}html.live[data-colors=carmine]:not(.night) main>:is(.notable,.ease){--head:#95241f}html.live.night[data-colors=carmine] main>section:not(.hero,.explore,.close){--head:#fbbf98}
+html[data-colors=carmine] footer{background:#260a0a}
+html[data-colors=carmine] .card{background:#fbbf98}html[data-colors=carmine] .card .lead{color:#4a2a22}
+/* Sunset: the price panel is lit, the one bright panel on a dark page */
+html[data-colors=sunset] .c-out{background:#f88f22;color:#1a100a}html[data-colors=sunset] .c-out :is(.c-l,.c-big,.c-big b,dt,.c-n){color:#1a100a}html[data-colors=sunset] .c-out .btn{background:#1a100a;color:#ffe3b3}@media (hover:hover){html[data-colors=sunset] .c-out .btn:hover{background:#432f20;color:#ffe3b3}}
+/* Coast: everything on the lake blue price panel is dark, so it reads */
+html[data-colors=coast] .c-out,html[data-colors=coast] .c-out .c-big b{color:#0c1a26}
+/* on a dark photo, or on the red itself, Carmine's main button turns blush */
+html[data-colors=carmine] :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid{background:#fbbf98;color:#260a0a}@media (hover:hover){html[data-colors=carmine] :is(.fu:not(.lite),.k-yo,.k-dance,.nm-e) .btn.solid:hover{background:#fff;color:#260a0a}}
+/* charts on a colored panel: every part has to show against it */
+html[data-colors=coast] .n-bar i[data-b=net]{background:#fff}html[data-colors=coast] :is(.n-bar i[data-b=fee],.k-fee){background:#14283a}html[data-colors=coast] .k-db i{background:#fff}html[data-colors=coast] .k-db b{background:#14283a}html[data-colors=carmine] .k-db b{background:#fbd3b9}
+html[data-colors=sunset] .n-bar i[data-b=net]{background:#1a100a}html[data-colors=sunset] :is(.n-bar i[data-b=owe],.k-owe){background:#ffe3b3}html[data-colors=sunset] :is(.n-bar i[data-b=fee],.k-fee){background:#a3360a}html[data-colors=sunset] :is(.n-bar i[data-b=rest],.k-rest){background:#5a3a22}
+html[data-colors=carmine] :is(.n-bar i[data-b=owe],.k-owe){background:#fbbf98}html[data-colors=carmine] :is(.n-bar i[data-b=rest],.k-rest){background:#fbbd71}
+html[data-colors=coast] .cal li:before{background:#fff}html[data-colors=coast] .cal li:not(:last-child):after{background:#14283a55}

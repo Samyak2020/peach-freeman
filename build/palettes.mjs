@@ -2,6 +2,18 @@
 // ground: the page · card: panels on it · fill/onFill/over: buttons, and buttons under the pointer · brand: links and figures in text
 // accent: the second color in drawings · night: the dark sections · rooms: a homepage section that takes a color of its own
 export const PALETTES = {
+  // a clear day at the shore: white pages, one long stretch of lake blue, soft green for land, platinum panels, and orange only on what you press
+  coast: { name: 'Coast', ground: '#ffffff', lift: '#ffffff', deep1: '#ffffff', deep2: '#f3f3f3', card: '#f0f0f0', track: '#dcdcdc', line: '#b7babd', edge: '#777d83', mid: '#5b6167', soft: '#474d54', ink: '#10202e',
+    brand: '#2a5580', fill: '#ff5f00', onFill: '#10202e', over: '#ff9f1c', accent: '#6a91b6', pale: '#bcd5ab', night: '#6a91b6', foot: '#14283a', panel: '#6a91b6', onNight: '#0c1a26', nightSoft: '#122332', nightLink: '#0c1a26', nightBtn: '#ff5f00', nightOn: '#10202e', high: '#0c1a26', curtain: '#6a91b6',
+    rooms: { doors: '#bcd5ab' }, lite: ['#ff5f00', '#10202e'], inv: ['#ffffff', '#10202e'], map: ['#2f4425', '#5f7a4e', '#bcd5ab', '#e2ecd9'], tones: ['#3c5230', '#5f7a4e', '#7f9b6b', '#9bb986', '#bcd5ab', '#cbdfbd', '#dce9d2', '#e9f1e3'] },
+  // the homepage goes through a sunset as you scroll, pale gold to burnt orange, then it is night: a deep umber for every other page, with the same four colors glowing on it
+  sunset: { name: 'Sunset', dark: true, ground: '#1a100a', lift: '#1f140c', deep1: '#1f140c', deep2: '#26180f', card: '#2a1b11', track: '#432f20', line: '#69503c', edge: '#a68d76', mid: '#bfa892', soft: '#d8c5b0', ink: '#fff3e0',
+    brand: '#fbb931', fill: '#f88f22', onFill: '#1a100a', over: '#fbb931', accent: '#ea6113', pale: '#4a2c17', night: '#1a100a', foot: '#120a06', panel: '#2a1b11', onNight: '#fff3e0', nightSoft: '#d8c5b0', nightLink: '#fbb931', nightBtn: '#f88f22', nightOn: '#1a100a', high: '#ffe3b3', curtain: '#ea6113',
+    rooms: { hero: '#ffe3b3', hello: '#ffe3b3', notable: '#fbb931', ease: '#f88f22', both: '#ea6113' }, lite: ['#f88f22', '#1a100a'], inv: ['#1a100a', '#ffe3b3'], map: ['#fff3e0', '#d8c5b0', '#f88f22', '#33200f'], tones: ['#ffe3b3', '#fdd07a', '#fbb931', '#f88f22', '#c8701c', '#95541a', '#4a2c17', '#2e1c10'] },
+  // one deep red leads on clean white, a soft blush answers it, and black bean closes the page
+  carmine: { name: 'Carmine', ground: '#ffffff', lift: '#ffffff', deep1: '#ffffff', deep2: '#fbf3ee', card: '#faf2ee', track: '#eddfd8', line: '#cdb7ae', edge: '#8d736b', mid: '#6f5650', soft: '#573f3a', ink: '#260a0a',
+    brand: '#95241f', fill: '#95241f', onFill: '#ffffff', over: '#260a0a', accent: '#fc8e42', pale: '#fbbf98', night: '#95241f', foot: '#260a0a', panel: '#95241f', onNight: '#ffffff', nightSoft: '#fbd3b9', nightLink: '#fbbd71', nightBtn: '#fbbf98', nightOn: '#260a0a', high: '#fbbf98', curtain: '#95241f',
+    rooms: { doors: '#fbbf98' }, lite: ['#fbbf98', '#260a0a'], inv: ['#ffffff', '#260a0a'], map: ['#5a1411', '#95241f', '#fbbf98', '#fde8dc'], tones: ['#6b1814', '#95241f', '#cf6a45', '#fc8e42', '#fba873', '#fbbf98', '#fdd8c0', '#fdeadf'] },
   // the green of a clipped garden hedge, on pale stone, with one bloom
   hedge: { name: 'Hedge', ground: '#f4f4f1', lift: '#f8f8f6', deep1: '#ecede7', deep2: '#dfe2d3', card: '#ffffff', track: '#dcded2', line: '#b5b9a8', edge: '#7b8070', mid: '#616656', soft: '#4d5243', ink: '#17190a',
     brand: '#3b4a12', fill: '#3b4a12', onFill: '#ffffff', over: '#17190a', accent: '#c8386f', pale: '#f3d3df', night: '#1f290a', foot: '#1f290a', panel: '#2b3710', onNight: '#f7f8f0', nightSoft: '#c6ccb1', nightLink: '#f7f8f0', nightBtn: '#ffffff', nightOn: '#1f290a', high: '#f7f8f0', curtain: '#3b4a12',

@@ -1,0 +1,38 @@
+/* Peach Freeman, color option: Sunset. The homepage goes down with the sun: pale gold, gold, orange, ember, then a warm dark that stays for the rest of the site.
+   Typography is in typography.css and is the same for every option. */
+:root {
+  --ground: #1a100a;        /* Page background */
+  --card: #2a1b11;          /* Cards */
+  --ink: #fff3e0;           /* Headings and text */
+  --soft: #d8c5b0;          /* Smaller text */
+  --brand: #fbb931;         /* Links and figures */
+  --fill: #f88f22;          /* Buttons */
+  --on-fill: #1a100a;       /* Text on buttons */
+  --over: #fbb931;          /* Buttons under the pointer */
+  --on-over: #1a100a;       /* Text on buttons under the pointer */
+  --night: #1a100a;         /* Dark sections */
+  --on-night: #fff3e0;      /* Text on dark sections */
+  --night-soft: #d8c5b0;    /* Smaller text on dark sections */
+  --foot: #120a06;          /* Footer */
+  --accent: #ea6113;        /* Second color in drawings */
+  --line: #69503c;          /* Thin lines and sliders */
+  --chip: #1a100a;          /* Quiet chips */
+  --sel: #f88f22;           /* Selected chip or date */
+  --on-sel: #1a100a;        /* Text on it */
+  --panel: #f88f22;         /* Price panel */
+  --on-panel: #1a100a;      /* Text on the price panel */
+  --panel-soft: #3a2212;    /* Smaller text on it */
+  --say: #ea6113;           /* Statement panel */
+  --on-say: #1a100a;        /* Text on it */
+  --say-btn: #1a100a;       /* Button on it */
+  --say-on: #ffe3b3;        /* Text on that button */
+  --show: #fbb931;          /* Large color card */
+  --on-show: #1a100a;       /* Text on it */
+  --cta: #ffe3b3;           /* Closing card */
+  --on-cta: #1a100a;        /* Text on it */
+  --cta-btn: #1a100a;       /* Button on it */
+  --cta-on: #ffe3b3;        /* Text on that button */
+  --bar1: #ffe3b3;          /* Chart, first part */
+  --bar2: #a3360a;          /* Chart, second part */
+  --bar3: #5a3a22;          /* Chart, smallest part */
+}
