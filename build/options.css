@@ -24,10 +24,12 @@ h4{font-weight:560;font-size:24px;letter-spacing:-.015em;line-height:1.2}
 .solid{background:var(--fill);color:var(--on-fill)}
 .lit{background:var(--say-btn);color:var(--say-on)}
 .line{box-shadow:inset 0 0 0 1.5px currentColor}
+[data-s=sunset] .btn.line{background:var(--second);color:var(--on-second);box-shadow:none}
 @media (hover:hover){.solid:hover{background:var(--over);color:var(--on-over)}
 .lit:hover{filter:brightness(1.08)}
 .ctl .line:hover{background:var(--ink);color:var(--card);box-shadow:none}
 .say .line:hover{background:var(--on-say);color:var(--say);box-shadow:none}
+[data-s=sunset] .btn.line:hover{background:var(--on-say);color:var(--say)}[data-s=sunset] .ctl .btn.line:hover{background:var(--say);color:var(--on-say)}
 }
 .bs{display:flex;flex-wrap:wrap;gap:8px}
 /* opening */

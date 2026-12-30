@@ -1,4 +1,4 @@
-/* Peach Freeman, color option: Sunset. The end of the day: pale gold for the welcome and the homes, a warm dark for the rest, and orange only on what you press.
+/* Peach Freeman, color option: Sunset. The end of the day: pale gold for the welcome and the homes, a warm dark for the rest, gold and white buttons, and sand for what needs to stand apart.
    Typography is in typography.css and is the same for every option. */
 :root {
   --ground: #0d0a08;        /* Page background */
@@ -6,33 +6,35 @@
   --ink: #fdf9f1;           /* Headings and text */
   --soft: #d8c5b0;          /* Smaller text */
   --brand: #fbb931;         /* Links and figures */
-  --fill: #f88f22;          /* Buttons */
+  --fill: #fbb931;          /* Buttons */
   --on-fill: #0d0a08;       /* Text on buttons */
-  --over: #fbb931;          /* Buttons under the pointer */
+  --over: #fff0c0;          /* Buttons under the pointer */
   --on-over: #0d0a08;       /* Text on buttons under the pointer */
   --night: #0d0a08;         /* Dark sections */
   --on-night: #fdf9f1;      /* Text on dark sections */
   --night-soft: #d8c5b0;    /* Smaller text on dark sections */
   --foot: #080605;          /* Footer */
-  --accent: #ea6113;        /* Second color in drawings */
+  --accent: #d8c5b0;        /* Second color in drawings */
   --line: #5f4d41;          /* Thin lines and sliders */
   --chip: #0d0a08;          /* Quiet chips */
-  --sel: #f88f22;           /* Selected chip or date */
+  --sel: #fbb931;           /* Selected chip or date */
   --on-sel: #0d0a08;        /* Text on it */
   --panel: #fff0c0;         /* Price panel */
   --on-panel: #0d0a08;      /* Text on the price panel */
   --panel-soft: #3a2212;    /* Smaller text on it */
+  --second: #ffffff;        /* Second buttons */
+  --on-second: #0d0a08;     /* Text on second buttons */
   --say: #fff0c0;           /* Statement panel */
   --on-say: #0d0a08;        /* Text on it */
-  --say-btn: #f88f22;       /* Button on it */
+  --say-btn: #fbb931;       /* Button on it */
   --say-on: #0d0a08;        /* Text on that button */
   --show: #fff0c0;          /* Large color card */
   --on-show: #0d0a08;       /* Text on it */
   --cta: #fff0c0;           /* Closing card */
   --on-cta: #0d0a08;        /* Text on it */
-  --cta-btn: #f88f22;       /* Button on it */
+  --cta-btn: #fbb931;       /* Button on it */
   --cta-on: #0d0a08;        /* Text on that button */
-  --bar1: #b08a62;          /* Chart, first part */
+  --bar1: #a08c76;          /* Chart, first part */
   --bar2: #ea6113;          /* Chart, second part */
-  --bar3: #6f5038;          /* Chart, smallest part */
+  --bar3: #5f4d41;          /* Chart, smallest part */
 }

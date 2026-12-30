@@ -38,7 +38,7 @@
 /* from the offer to the keys, in order */
 .cal{--soft:#d8c5b0;background:#181310;color:#fdf9f1}
 .cal ol{list-style:none;padding-top:clamp(20px,4svh,44px)}.cal li{position:relative;display:grid;gap:2px;padding:0 0 clamp(16px,3svh,32px) 34px}.cal li b{font-size:clamp(20px,min(1.6vw,3.1svh),28px);font-weight:500;letter-spacing:-.024em;line-height:1.2}.cal li span{color:var(--soft);line-height:1.36;text-wrap:pretty}
-.cal li:before{content:"";position:absolute;left:0;top:.36em;width:14px;height:14px;border-radius:50%;background:#ea6113}.cal li:not(:last-child):after{content:"";position:absolute;left:6.25px;top:calc(.36em + 19px);bottom:calc(-.36em + 5px);width:1.5px;background:#5d5a35}.cal li:last-child{padding-bottom:0}
+.cal li:before{content:"";position:absolute;left:0;top:.36em;width:14px;height:14px;border-radius:50%;background:#d8c5b0}.cal li:not(:last-child):after{content:"";position:absolute;left:6.25px;top:calc(.36em + 19px);bottom:calc(-.36em + 5px);width:1.5px;background:#5d5a35}.cal li:last-child{padding-bottom:0}
 .cal-n{padding-top:clamp(20px,3.8svh,40px);font-size:15px;line-height:1.36;color:var(--soft)}
 .flow .close{margin-top:clamp(90px,18svh,200px)}.flow .s-ph img{height:100%}
 

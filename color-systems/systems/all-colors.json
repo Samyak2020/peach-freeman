@@ -27,7 +27,7 @@
     },
     "fill": {
       "$type": "color",
-      "$value": "#f88f22",
+      "$value": "#fbb931",
       "$description": "Buttons"
     },
     "on-fill": {
@@ -37,7 +37,7 @@
     },
     "over": {
       "$type": "color",
-      "$value": "#fbb931",
+      "$value": "#fff0c0",
       "$description": "Buttons under the pointer"
     },
     "on-over": {
@@ -67,7 +67,7 @@
     },
     "accent": {
       "$type": "color",
-      "$value": "#ea6113",
+      "$value": "#d8c5b0",
       "$description": "Second color in drawings"
     },
     "line": {
@@ -82,7 +82,7 @@
     },
     "sel": {
       "$type": "color",
-      "$value": "#f88f22",
+      "$value": "#fbb931",
       "$description": "Selected chip or date"
     },
     "on-sel": {
@@ -105,6 +105,16 @@
       "$value": "#3a2212",
       "$description": "Smaller text on it"
     },
+    "second": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Second buttons"
+    },
+    "on-second": {
+      "$type": "color",
+      "$value": "#0d0a08",
+      "$description": "Text on second buttons"
+    },
     "say": {
       "$type": "color",
       "$value": "#fff0c0",
@@ -117,7 +127,7 @@
     },
     "say-btn": {
       "$type": "color",
-      "$value": "#f88f22",
+      "$value": "#fbb931",
       "$description": "Button on it"
     },
     "say-on": {
@@ -147,7 +157,7 @@
     },
     "cta-btn": {
       "$type": "color",
-      "$value": "#f88f22",
+      "$value": "#fbb931",
       "$description": "Button on it"
     },
     "cta-on": {
@@ -157,7 +167,7 @@
     },
     "bar1": {
       "$type": "color",
-      "$value": "#b08a62",
+      "$value": "#a08c76",
       "$description": "Chart, first part"
     },
     "bar2": {
@@ -167,7 +177,7 @@
     },
     "bar3": {
       "$type": "color",
-      "$value": "#6f5038",
+      "$value": "#5f4d41",
       "$description": "Chart, smallest part"
     }
   },
