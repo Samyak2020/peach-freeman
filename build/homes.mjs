@@ -38,6 +38,8 @@ const SETS = {
   clay: { out: ['house-clay', '70% 55%', '60% 64%', '64% 62%', 'A clay-walled desert home in evening light'], in: ['room-desert', '60% 50%', 'Its windows looking over the desert', 'The windows looking over the desert'],
     say: 'A two-story clay home with a walled yard.', up: [['up-clay', 'The clay walls in evening light'], ['up-hill-in', 'The windows looking over the desert']], has: [['Windows on two sides', 'Desert views', 'Reading corner'], ['Walled yard', 'Two stories']] }
 };
+/* outside photos with a bright sky: on phones the "All homes" button lies on it and takes a dark edge */
+const SKY = ['palm', 'yard', 'row', 'tree', 'tile', 'mountain'];
 
 /* [number, area, photo set, where its pin stands, beds, baths, type, what it has, the line under the card, which shows its first two] in the order Browse shows them */
 const H = (n, area, set, at, beds, baths, type, has, say = '') => ({ n, area, set, at, beds, baths, type, has, say: (say || has.toLowerCase().replace('no hoa', 'no HOA').replace('rv parking', 'RV parking').replace(', luxury', '')).split(', ').slice(0, 2).join(', ') });
@@ -123,7 +125,7 @@ for (const h of HOMES) {
   const near = [...HOMES.filter((y) => y.area === h.area && y.n !== h.n), ...HOMES.filter((y) => y.area !== h.area)].filter((y, i, a) => y.set !== h.set && a.findIndex((z) => z.set === y.set) === i).slice(0, 3);
   const extras = ['Pool', 'Garage', 'Casita', 'RV parking', 'Solar', 'New build', 'No HOA'].filter((t) => tags.includes(t));
   edit(file,
-    [`<main id="main" data-n="${id}">`, `<main id="main" data-n="${h.n}">`], [`if (k === '${id}')`, `if (k === '${h.n}')`], [lead, s.say],
+    [`<main id="main" data-n="${id}">`, `<main id="main" data-n="${h.n}">`], [/<a class="op-b[^"]*"/, `<a class="op-b${SKY.includes(h.set) ? ' sky' : ''}"`], [`if (k === '${id}')`, `if (k === '${h.n}')`], [lead, s.say],
     [/<div class="op-p" data-side="[^"]*"><img[^>]*>/, `<div class="op-p" data-side="${s.out[3]}">${img(s.out[0], s.out[2], s.out[4], '100vw', 'fetchpriority="high"')}`],
     [/data-img="assets\/photos\/[^"]*(?="[^>]*data-text)/g, `data-img="assets/photos/${s.out[0]}-1000.webp`],
     [/<button type="button" class="sh" data-view="1"[\s\S]*?<\/button>/, `<button type="button" class="sh" data-view="1" aria-label="See this photo larger: ${s.in[3]}">${img(s.in[0], s.in[1], s.in[3], '(max-width:820px) 100vw, 54vw', 'loading="lazy"')}</button>`],

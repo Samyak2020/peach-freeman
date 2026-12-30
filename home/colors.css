@@ -21,6 +21,8 @@ html:root .k-rent{background:#fbb931;color:#0d0a08}html:root :is(.k-std,.k-pay){
 html:root .n-bar i[data-b=net]{background:#0d0a08}html:root :is(.n-bar i[data-b=owe],.k-owe){background:#a08c76}html:root :is(.n-bar i[data-b=fee],.k-fee){background:#ea6113}html:root :is(.n-bar i[data-b=rest],.k-rest){background:#5f4d41}
 html:root .d-fig[data-hairline]{--hl-hi:#f88f22}
 html:root:not(#_) :is(.btn.line,.hs-a .btn){background:#fff;color:#0d0a08;border-color:#fff}
+html:root{--edge:rgba(255,255,255,.1)}html:root :is(.hello,.notable,.ease,.c-out,.co-b,.card){--edge:rgba(0,0,0,.1)}html:root.live.night main>:is(.hello,.notable,.ease){--edge:rgba(255,255,255,.1)}
+html:root :is(.btn,.op-b,.s-go button:not(:disabled),.reach a:first-child):not(:focus-visible){box-shadow:0 0 0 1.5px var(--edge)}
 html:root:not(#_) .ok input:checked+i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0a08' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
 html:root .s-go button{background:#d8c5b0;color:#0d0a08}html:root .s-go button:disabled{background:none;box-shadow:inset 0 0 0 1.5px #d8c5b0;color:#d8c5b0}html:root .op-b{background:#d8c5b0;color:#0d0a08;backdrop-filter:none}html:root :is(.s-go button,.op-b):focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #0d0a08,0 0 0 7px #0d0a08}
 html:root :is(.wants input:not(:checked)+span,.p-pills button:not([aria-pressed=true]),.times button:not([aria-pressed=true]),.find){box-shadow:inset 0 0 0 1.5px rgb(216 197 176/.42)}

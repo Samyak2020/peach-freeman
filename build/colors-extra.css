@@ -87,6 +87,10 @@ html[data-colors=sunset] .d-fig[data-hairline]{--hl-hi:#f88f22}
 html[data-colors=openhouse] .nm-e .btn.solid{background:#fff;color:#071d49}
 /* Sunset: buttons come in two versions. Gold is the main step: the menu, the opening, a form, the end of a page. White is the second one beside it, or a way to look further */
 html[data-colors=sunset]:not(#_) :is(.btn.line,.hs-a .btn){background:#fff;color:#0d0a08;border-color:#fff}
+/* every button carries a thin see-through edge: white on dark, black on light, 10% */
+html[data-colors=sunset]{--edge:rgba(255,255,255,.1)}html[data-colors=sunset] :is(.hello,.notable,.ease,.c-out,.co-b,.card){--edge:rgba(0,0,0,.1)}html[data-colors=sunset].live.night main>:is(.hello,.notable,.ease){--edge:rgba(255,255,255,.1)}
+@media (max-width:820px){html[data-colors=sunset] .op-b.sky{--edge:rgba(0,0,0,.1)}}
+html[data-colors=sunset] :is(.btn,.op-b,.s-go button:not(:disabled),.reach a:first-child):not(:focus-visible){box-shadow:0 0 0 1.5px var(--edge)}
 /* a dark tick, since white is too faint on gold */
 html[data-colors=sunset]:not(#_) .ok input:checked+i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0a08' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
 /* Sunset: sand picks out what would sink into the dark: the round arrows, the way back, the outline around a choice, a slider's track, the strip that sums up a card, a sheet of paper */

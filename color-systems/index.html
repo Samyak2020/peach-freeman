@@ -29,7 +29,8 @@ h4{font-weight:560;font-size:24px;letter-spacing:-.015em;line-height:1.2}
 .solid{background:var(--fill);color:var(--on-fill)}
 .lit{background:var(--say-btn);color:var(--say-on)}
 .line{box-shadow:inset 0 0 0 1.5px currentColor}
-[data-s=sunset] .btn.line{background:var(--second);color:var(--on-second);box-shadow:none}
+[data-s=sunset] .btn.line{background:var(--second);color:var(--on-second)}
+[data-s=sunset]{--edge:rgba(255,255,255,.1)}[data-s=sunset] :is(.say,.cta){--edge:rgba(0,0,0,.1)}[data-s=sunset] .btn.btn:not(:focus-visible){box-shadow:0 0 0 1.5px var(--edge)}
 @media (hover:hover){.solid:hover{background:var(--over);color:var(--on-over)}
 .lit:hover{filter:brightness(1.08)}
 .ctl .line:hover{background:var(--ink);color:var(--card);box-shadow:none}
