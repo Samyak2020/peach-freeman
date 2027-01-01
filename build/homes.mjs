@@ -136,6 +136,6 @@ for (const h of HOMES) {
     [/(<dt>Parking<\/dt><dd>)[^<]*/, (m, a) => a + (tags.includes('RV parking') ? 'RV parking' : tags.includes('Garage') ? 'Garage' : '0 spaces')], [/(<dt>HOA<\/dt><dd>)[^<]*/, (m, a) => a + (tags.includes('No HOA') ? 'None' : '$000 a month')],
     [/(class="vp vh on" data-x=")[^"]*(" data-y=")[^"]*("><img src="assets\/photos\/)[^"]*(" style="object-position:)[^"]*/, (m, a, b, c, d) => a + h.at[0] + b + h.at[1] + c + s.out[0] + '-1000.webp' + d + s.out[1]],
     [/(<section class="mo"[\s\S]*?<ul>)[\s\S]*?(\n    <\/ul>)/, (m, a, b) => a + '\n' + near.map((y) => card(y, HOMES.indexOf(y), false)).join('\n') + b],
-    [/<div class="s-ph"><img[^>]*>/, `<div class="s-ph">${img(s.out[0], s.out[3], s.out[4], '100vw', 'loading="lazy"')}`]);
+    [/(<div class="s-ph"[^>]*>)<img[^>]*>/, (m, a) => a + img(s.out[0], s.out[3], s.out[4], '100vw', 'loading="lazy"')]);
 }
 console.log(HOMES.length, 'homes,', Object.keys(AREAS).map((a) => `${a} ${HOMES.filter((h) => h.area === a).length}`).join(', '));

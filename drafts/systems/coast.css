@@ -28,10 +28,10 @@
   --say-on: #10202e;        /* Text on that button */
   --show: #bcd5ab;          /* Large color card */
   --on-show: #10202e;       /* Text on it */
-  --cta: #ff9f1c;           /* Closing card */
-  --on-cta: #10202e;        /* Text on it */
-  --cta-btn: #10202e;       /* Button on it */
-  --cta-on: #ffffff;        /* Text on that button */
+  --cta: #14283a;           /* Shade over the closing photo */
+  --on-cta: #ffffff;        /* Text on the photo */
+  --cta-btn: #ff5f00;       /* Button on the photo */
+  --cta-on: #10202e;        /* Text on that button */
   --bar1: #ff5f00;          /* Chart, first part */
   --bar2: #14283a;          /* Chart, second part */
   --bar3: #bcd5ab;          /* Chart, smallest part */

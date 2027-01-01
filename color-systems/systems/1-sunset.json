@@ -22,12 +22,12 @@
     },
     "brand": {
       "$type": "color",
-      "$value": "#fbb931",
+      "$value": "#daa52d",
       "$description": "Links and figures"
     },
     "fill": {
       "$type": "color",
-      "$value": "#fbb931",
+      "$value": "#daa52d",
       "$description": "Buttons"
     },
     "on-fill": {
@@ -37,7 +37,7 @@
     },
     "over": {
       "$type": "color",
-      "$value": "#fff0c0",
+      "$value": "#d8c5b0",
       "$description": "Buttons under the pointer"
     },
     "on-over": {
@@ -82,7 +82,7 @@
     },
     "sel": {
       "$type": "color",
-      "$value": "#fbb931",
+      "$value": "#daa52d",
       "$description": "Selected chip or date"
     },
     "on-sel": {
@@ -92,7 +92,7 @@
     },
     "panel": {
       "$type": "color",
-      "$value": "#fff0c0",
+      "$value": "#d8c5b0",
       "$description": "Price panel"
     },
     "on-panel": {
@@ -102,7 +102,7 @@
     },
     "panel-soft": {
       "$type": "color",
-      "$value": "#3a2212",
+      "$value": "#372c25",
       "$description": "Smaller text on it"
     },
     "second": {
@@ -117,7 +117,7 @@
     },
     "say": {
       "$type": "color",
-      "$value": "#fff0c0",
+      "$value": "#ffffff",
       "$description": "Statement panel"
     },
     "on-say": {
@@ -127,7 +127,7 @@
     },
     "say-btn": {
       "$type": "color",
-      "$value": "#fbb931",
+      "$value": "#daa52d",
       "$description": "Button on it"
     },
     "say-on": {
@@ -137,7 +137,7 @@
     },
     "show": {
       "$type": "color",
-      "$value": "#fff0c0",
+      "$value": "#ffffff",
       "$description": "Large color card"
     },
     "on-show": {
@@ -147,18 +147,18 @@
     },
     "cta": {
       "$type": "color",
-      "$value": "#fff0c0",
-      "$description": "Closing card"
+      "$value": "#080605",
+      "$description": "Shade over the closing photo"
     },
     "on-cta": {
       "$type": "color",
-      "$value": "#0d0a08",
-      "$description": "Text on it"
+      "$value": "#ffffff",
+      "$description": "Text on the photo"
     },
     "cta-btn": {
       "$type": "color",
-      "$value": "#fbb931",
-      "$description": "Button on it"
+      "$value": "#daa52d",
+      "$description": "Button on the photo"
     },
     "cta-on": {
       "$type": "color",
@@ -172,7 +172,7 @@
     },
     "bar2": {
       "$type": "color",
-      "$value": "#ea6113",
+      "$value": "#daa52d",
       "$description": "Chart, second part"
     },
     "bar3": {

@@ -107,6 +107,7 @@
 .f-in{visibility:hidden}.f-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .f-hinge{position:absolute;left:0;top:0;overflow:hidden;perspective:1500px;transform-origin:0 0;visibility:hidden}
 .f-hinge i{position:absolute;inset:0;transform-origin:100% 50%;backface-visibility:hidden}.f-hinge i:after{content:"";position:absolute;inset:0;background:rgb(var(--b-0c0d04));opacity:var(--dim,0)}
+.finish{--veil:.6}.f-in:after{content:"";position:absolute;inset:0;background:rgb(var(--b-0f1105));opacity:calc(var(--on,0)*var(--veil,.45))}html:not(.mv) .f-room{filter:brightness(.40)}
 .buy .card{position:absolute;left:var(--m);bottom:clamp(16px,3svh,36px);z-index:4}
 .sub footer{position:relative;z-index:3}
 
@@ -129,7 +130,7 @@ html.sub{background:rgb(var(--b-f7e8c8))}
   .look{height:96vw}
   .f-pin .path{padding-top:calc(88px + 40svh)}.f-pin .path li{padding-bottom:20px}
   html:not(.mv) .f-door{left:12px;right:12px;top:0;width:calc(100% - 24px);height:40svh}html:not(.mv) .f-pin .path{padding-top:calc(24px + 40svh);min-height:0}html:not(.mv) .f-room{height:80svh}
-  .buy .card{left:10px;right:10px;width:auto;bottom:78px}
+  .buy .card{right:var(--m);bottom:78px}
 }
 
 @media (max-width:1100px){.d-t:nth-of-type(3){padding:0 0 0 5px;transform:translateY(-46%)}.d-t:nth-of-type(3) span{width:min-content;white-space:normal;line-height:1.2}.down .wants div{gap:4px}.down .wants span{padding:0 10px;font-size:16px}}

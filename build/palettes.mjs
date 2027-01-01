@@ -2,13 +2,13 @@
 // ground: the page · card: panels on it · fill/onFill/over: buttons, and buttons under the pointer · brand: links and figures in text
 // accent: the second color in drawings · night: the dark sections · rooms: a homepage section that takes a color of its own
 export const PALETTES = {
-  // the light and the dark at the end of the day: pale gold behind the welcome, the homes and the statement after them, and a deep umber from Home and Loan, Together on and for every other page.
+  // the light and the dark at the end of the day: white behind the welcome, the homes and the statement after them, and a deep umber from Home and Loan, Together on and for every other page.
   // buttons come in two versions: gold for the main step, white for the second one beside it (build/colors-extra.css). sand is for what has to stand apart from the dark: a tag, an arrow, an outline, a highlighted strip.
-  // low sun and ember are the rare ones: only inside graphics (the area maps, the house drawing, one part of a chart), nowhere else
+  // one deep gold, no pale yellow and no orange: the maps and charts use steps of the same gold and brown
   sunset: { name: 'Sunset', dark: true, ground: '#0d0a08', lift: '#110d0b', deep1: '#110d0b', deep2: '#15110e', card: '#181310', track: '#372c25', line: '#5f4d41', edge: '#a68d76', mid: '#bfa892', soft: '#d8c5b0', ink: '#fdf9f1',
-    brand: '#fbb931', fill: '#fbb931', onFill: '#0d0a08', over: '#fff0c0', accent: '#d8c5b0', pale: '#372c25', night: '#0d0a08', foot: '#080605', panel: '#181310', onNight: '#fdf9f1', nightSoft: '#d8c5b0', nightLink: '#fbb931', nightBtn: '#fbb931', nightOn: '#0d0a08', high: '#fdf9f1', curtain: '#1f1814',
-    rooms: { hero: '#fff0c0', hello: '#fff0c0', notable: '#fff0c0', ease: '#fff0c0' },
-    lite: ['#fbb931', '#0d0a08'], inv: ['#fbb931', '#0d0a08'], map: ['#fdf9f1', '#d8c5b0', '#f88f22', '#33200f'], tones: ['#fff0c0', '#fdd07a', '#fbb931', '#f88f22', '#c8701c', '#95541a', '#4a2c17', '#2e1c10'] },
+    brand: '#daa52d', fill: '#daa52d', onFill: '#0d0a08', over: '#d8c5b0', accent: '#d8c5b0', pale: '#372c25', night: '#0d0a08', foot: '#080605', panel: '#181310', onNight: '#fdf9f1', nightSoft: '#d8c5b0', nightLink: '#daa52d', nightBtn: '#daa52d', nightOn: '#0d0a08', high: '#fdf9f1', curtain: '#1f1814',
+    rooms: { hero: '#ffffff', hello: '#ffffff', notable: '#ffffff', ease: '#ffffff' },
+    lite: ['#daa52d', '#0d0a08'], inv: ['#daa52d', '#0d0a08'], map: ['#fdf9f1', '#d8c5b0', '#daa52d', '#33200f'], tones: ['#ffffff', '#efd795', '#e5bd5b', '#daa52d', '#a97e23', '#785a1d', '#3c2f1a', '#241c10'] },
   // a clear day at the shore: white pages, one long stretch of lake blue, soft green for land, platinum panels, and orange only on what you press
   coast: { name: 'Coast', draft: true, ground: '#ffffff', lift: '#ffffff', deep1: '#ffffff', deep2: '#f3f3f3', card: '#f0f0f0', track: '#dcdcdc', line: '#b7babd', edge: '#777d83', mid: '#5b6167', soft: '#474d54', ink: '#10202e',
     brand: '#2a5580', fill: '#ff5f00', onFill: '#10202e', over: '#ff9f1c', accent: '#6a91b6', pale: '#bcd5ab', night: '#6a91b6', foot: '#14283a', panel: '#6a91b6', onNight: '#0c1a26', nightSoft: '#122332', nightLink: '#0c1a26', nightBtn: '#ff5f00', nightOn: '#10202e', high: '#0c1a26', curtain: '#6a91b6',

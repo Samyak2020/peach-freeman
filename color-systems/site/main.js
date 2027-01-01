@@ -154,7 +154,6 @@
       const mid = s.full ? 0 : s.leaf && doorsAt !== null ? doorsAt : s.glue ? s.top - (s.el.parentElement.getBoundingClientRect().top + sy) : s.hold ? s.hold : (vh - s.h) / 2 + Math.min(34, vh * .045);      // centred in the space below the menu
       s.in = s.top - mid; s.out = s.in + s.travel;
     });
-    measureN();
     { const b = xPh.parentElement.getBoundingClientRect(); X.in = b.top + sy; X.travel = b.height - xPh.offsetHeight; }
     runs.forEach((run) => run.panes.forEach((p) => { p.hop = p.track.slice(1).map((b, i) => {
       const a = p.track[i], gap = b.in - a.out;
@@ -164,7 +163,7 @@
     says.forEach((q) => { const b = q.el.getBoundingClientRect(); q.top = b.top + sy; q.h = b.height; });
     fitMap();
     shotH = shot.offsetHeight; shotTop = shot.getBoundingClientRect().top + sy;
-    grounds = $$('[data-ground]').map((el) => { const h = groundOf(el.dataset.ground, el), c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); return { y: el.getBoundingClientRect().top + sy, cover: el === N, c, dark: isDark(c) }; });
+    grounds = $$('[data-ground]').map((el) => { const h = groundOf(el.dataset.ground, el), c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); return { y: el.getBoundingClientRect().top + sy, c, dark: isDark(c) }; });
     // her name: three places it can be
     const heroTop = $('.hero').getBoundingClientRect().top;
     const at = (id) => { const b = $(id).getBoundingClientRect(); return b; };
@@ -198,16 +197,13 @@
   ['wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, () => { if (q < 1) finish(); }, { passive: true }));
 
   /* ---------- drawing ---------- */
-  let area = 0, hoverArea = -1, zTop = 1, tDoors = 0;
+  let area = 0, zTop = 1;
   const setArea = (i) => {
     if (i === area) return; area = i;
-    showArea(i); flip(areas[i]);
+    showArea(i);
     if (X.imgs[i].op < 1) X.imgs[i].style.zIndex = X.imgs[i].z = ++zTop;      // a new place fades in on top; one that is still there underneath is uncovered
   };
-  // each letter turns over like a tile
-  areas.forEach((a) => { const t = a.textContent; a.setAttribute('aria-label', t); a.textContent = ''; [...t].forEach((c) => { const s = document.createElement('span'); s.className = 'fl'; s.dataset.c = s.textContent = c; s.setAttribute('aria-hidden', 'true'); a.append(s); }); });
-  const flip = (a) => { if (a._f && performance.now() - a._f < 600) return; a._f = performance.now(); [...a.children].forEach((s, i) => s.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(90deg)' }], { duration: 520, delay: i * 16, easing: 'cubic-bezier(.6,0,.14,1)' })); };
-  let hoverAt = 0; const pick = (i) => { hoverArea = i; hoverAt = scrollY; flip(areas[i]); };      // a chosen place stays until the page moves on, so its pins can be reached
+  const pick = (i) => setArea(i);      // a chosen place stays until another is chosen, so its pins can be reached
   areas.forEach((a, i) => { a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(i); }); a.addEventListener('focus', () => pick(i)); });
   const doorSlots = slots.filter((s) => s.leaf);
   doorSlots.forEach((s, i) => [s.el, $(`[data-door="${i}"]`)].forEach((el) => {
@@ -215,13 +211,13 @@
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); }); el.addEventListener('pointerleave', off); el.addEventListener('focus', on); el.addEventListener('blur', off);
   }));
   const touch = matchMedia('(hover: none)').matches;
-  const doorsText = $('.d-text'), xText = $('.x-text'), hello = $('.hello'), helloS = slots.find((s) => s.glue), helloAll = $$('.hl-a,.hl-b,.lead,.h-vid', hello), hearMe = $('.h-pl', hello), hiThere = $('.hl-a', hello), dIn = $('.d-in'), xPh = $('.x-ph'), X = { in: 0, travel: 1, imgs: $$('.x-im img').map((im, i) => Object.assign(im, { op: i ? 0 : 1, z: 0 })) }, shot = $('.shot'), shotPh = $('.s-ph'), shotImg = $('.s-ph img'), card = $('.card'), heroText = $('.hero-text');
+  const doorsText = $('.d-text'), xText = $('.x-text'), hello = $('.hello'), helloS = slots.find((s) => s.glue), helloAll = $$('.hl-a,.hl-b,.lead,.hl-c,.h-vid', hello), hearMe = $('.h-pl', hello), hiThere = $('.hl-a', hello), dIn = $('.d-in'), xPh = $('.x-ph'), X = { in: 0, travel: 1, imgs: $$('.x-im img').map((im, i) => Object.assign(im, { op: i ? 0 : 1, z: 0 })) }, shot = $('.shot'), shotImg = $('.s-ph img'), heroText = $('.hero-text');
   helloS.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') helloS.want = 1; }); helloS.el.addEventListener('pointerleave', () => { helloS.want = 0; });
   const fade = (el, v) => { v = Math.round(v * 100) / 100; if (el._v !== v) { el._v = v; el.style.opacity = v; el.style.pointerEvents = v < .3 ? 'none' : ''; } };
   // keyboard: tabbing into words that are still faded brings the page to them
   const goTo = (y) => Ride(lenis, y);
   [[heroText, slots[0]], [hello, helloS], [doorsText, doorSlots[0]]].forEach(([el, s]) => el.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && (el === hello ? helloAll[0] : el)._v < .9) requestAnimationFrame(() => goTo(s.in + 4)); }));
-  xText.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && scrollY < X.in - 4) requestAnimationFrame(() => goTo(X.in + 4)); });
+    $('main').addEventListener('focusin', (e) => { if (lenis && e.target.matches(':focus-visible')) lenis.scrollTo(scrollY, { immediate: true, force: true }); }, true);      // a new stop on the keyboard ends the ride to the last one
   map.classList.add('go');
 
   const drawPanes = (run, ri, sy, now, dt) => {
@@ -240,7 +236,7 @@
         const o = q, s = p.k === 'a' ? -1 : 1, w = r.w * o, h = mix(vh * .3, r.h, o);
         r.x = s < 0 ? vw / 2 - w : vw / 2; r.w = w + (s < 0 ? 1 : 0); r.y = (r.h - h) / 2; r.h = o ? h : 0;      // nothing shows, not even a line, until it starts to open
       }
-      p.i = i; p.t = t; if (ri === 1 && p.k === 'a') tDoors = clamp((sy - p.hop[0][0]) / (p.hop[0][1] - p.hop[0][0]));
+      p.i = i; p.t = t;
     });
     const [a, b] = run.panes, gapX = b.r.x - (a.r.x + a.r.w), gapY = Math.abs(a.r.y - b.r.y), open = clamp(Math.max(gapX, gapY) / 24);
     const U = { x: Math.min(a.r.x, b.r.x), y: Math.min(a.r.y, b.r.y) }; U.w = Math.max(a.r.x + a.r.w, b.r.x + b.r.w) - U.x; U.h = Math.max(a.r.y + a.r.h, b.r.y + b.r.h) - U.y;
@@ -265,8 +261,7 @@
         L.el.style.opacity = op;
         if (L.copy) { const v = L.s.film?.now(); if (v && v.videoWidth && v.classList.contains('in')) { if (L.copy.width !== v.videoWidth) { L.copy.width = v.videoWidth; L.copy.height = v.videoHeight; } L.copy.getContext('2d').drawImage(v, 0, 0); } }
         const s = L.s, f = s.joined ? U : r, live = s.leaf ? 0 : 1;
-        const breath = live * (.012 + .012 * Math.sin(now / 2600));      // a slow breath, about 16 seconds
-        const k = Math.max(f.w / L.W, f.h / L.H) * (s.glue ? p.i === L.i - 1 ? mix(1.07, s.z, smooth(p.t)) : mix(s.z, 1.02, smooth(p.t)) : s.z || 1.07) * (1 + breath) * (s.near ? 1 + s.near * .035 : 1);
+                const k = Math.max(f.w / L.W, f.h / L.H) * (s.glue ? p.i === L.i - 1 ? mix(1.07, s.z, smooth(p.t)) : mix(s.z, 1.02, smooth(p.t)) : s.z || 1.07) * (1 + live * .012) * (s.near ? 1 + s.near * .035 : 1);
         const drift = live * clamp((f.y + f.h / 2 - vh / 2) / vh, -1, 1) * .05;
         let x = clamp(f.w / 2 - s.fx * L.W * k, f.w - L.W * k, 0), y = clamp(f.h / 2 - (s.fy + drift) * L.H * k, f.h - L.H * k, 0);
         L.el.style.transform = `translate3d(${f.x - r.x + x}px,${f.y - r.y + y + slide}px,0) scale(${k})`;
@@ -275,70 +270,31 @@
     });
   };
 
-  /* ---------- notable properties: the first home arrives as large as the screen; it settles into the middle, and six more gather round it ---------- */
-  const N = $('.notable'), nHead = $('.n-head'), nMid = $('.n-mid'), nZoom = $('.n-mid .zoom'), nCap = $('.n-mid .cap'), nSides = $$('.prop:not(.n-mid)');
-  const order = [0, 3, 1, 4, 2, 5], speed = [1, .7, 1.3, 1.2, .8, 1.1], nb = {};
-  const measureN = () => {
-    const ph = $('.ph', nMid), st = nMid.parentElement, ys = [nMid, nHead, ...nSides].map((el) => el.offsetTop);
-    Object.assign(nb, { top: N.getBoundingClientRect().top + scrollY, h: N.offsetHeight, ys, w: ph.offsetWidth, ph: ph.offsetHeight, mid: nMid.offsetTop + ph.offsetHeight / 2 }); nb.H = vw <= 820 ? 0 : st.offsetHeight;
-    nZoom.style.width = nb.H ? vw + 'px' : ''; nZoom.style.height = nb.H ? nb.H + 'px' : '';
-  };
-  const show = (el, o, t) => { o = o < .004 ? 0 : o; el.style.opacity = o.toFixed(3); el.style.visibility = o ? 'visible' : 'hidden'; if (t !== undefined) el.style.transform = t; };
-  const drawN = (sy) => {
-    if (sy < nb.top - 1.2 * vh || sy > nb.top + nb.h + vh * .2) return;
-    if (vw <= 820) {                                 // phones: no room to scatter, so they rise in one by one
-      [nHead, ...nSides].forEach((el, i) => { const o = smooth(sy + vh * .98 - nb.top - nb.ys[i + 1], 0, vh * .22); show(el, o, `translateY(${(1 - o) * 36}px)`); });
-      const o = smooth(sy + vh - nb.top - nb.ys[0], vh * .3, vh * .82);      // the first one comes in from edge to edge, then settles between the margins
-      show(nMid, 1, ''); nMid.style.pointerEvents = nZoom.style.clipPath = ''; nZoom.style.transform = o < 1 ? `scale(${mix(vw / nb.w, 1, o).toFixed(4)})` : ''; nZoom.style.borderRadius = (12 * o).toFixed(1) + 'px'; show(nCap, smooth(o, .6, 1));
-      if (touch) [nMid, ...nSides].forEach((el) => { const b = el.getBoundingClientRect(), y = (b.top + b.height / 2) / vh; el.classList.toggle('inside', y > .14 && y < .46); });      // no hover on a phone: the inside shows as each home passes the upper half
-      return;
-    }
-    const u = (sy - nb.top) / vh, out = clamp((u - 1.54) / .5) ** 2, rest = smooth(u, .1, .76);
-    const w = mix(vw, nb.w, rest), h = mix(nb.H, nb.ph, rest), s = Math.max(w / vw, h / nb.H), y = (1 - rest) * (nb.H / 2 - nb.mid);      // it draws in from the edges of the screen to its own shape
-    show(nMid, 1, ''); nMid.style.pointerEvents = rest > .92 ? '' : 'none';      // while it fills the screen the pointer is always on it, so it waits before answering
-    nZoom.style.transform = `translate(-50%,-50%) translateY(${y.toFixed(1)}px) scale(${s.toFixed(5)})`; nZoom.style.borderRadius = '';
-    nZoom.style.clipPath = rest > 0 ? `inset(${((nb.H - h / s) / 2).toFixed(1)}px ${((vw - w / s) / 2).toFixed(1)}px round ${(12 * Math.min(1, rest * 8) / s).toFixed(1)}px)` : '';
-    show(nCap, smooth(u, .7, .86));
-    nSides.forEach((el, i) => {
-      const at = .38 + order[i] * .07, o = smooth(u, at, at + .36), dir = i < 3 ? -1 : 1;
-      show(el, o * (1 - smooth(out, .75, 1)), `translate3d(${(dir * out * vw * .42 * speed[i]).toFixed(1)}px,${((1 - o) * vh * .09 + (1.32 - u) * vh * .018 * speed[i]).toFixed(1)}px,0) scale(${mix(.9, 1, o).toFixed(4)})`);
-    });
-    const t = smooth(u, .98, 1.22); show(nHead, t, `translateY(${((1 - t) * vh * .04).toFixed(1)}px)`);     // the title waits until all six are in
-  };
-  N.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && vw > 820) goTo(nb.top + vh * 1.38); });
-
   let cur = '', lastT = 0, seenAt = -1, ground = '';
   const draw = (now) => {
     const dt = Math.max(0, Math.min(60, now - lastT || 16)); lastT = now;
     const sy = scrollY; if (q < 1 && sy > vh * .3) finish();
     if (q < 1 && t0) { const e = clamp((now - t0 - HOLD) / OPEN); qn = ease(clamp(e / .74)); q = ease(clamp((e - .32) / .68)); if (e >= 1) finish(); else if (e > .8) root.classList.remove('intro'); }
 
-    // which neighborhood, and how far the doors stand open
-    const xp = clamp((sy - X.in) / Math.max(1, X.travel));
-    if (hoverArea >= 0 && Math.abs(sy - hoverAt) > vh * .12) hoverArea = -1;
-    setArea(hoverArea >= 0 ? hoverArea : Math.min(4, Math.floor(xp * 5)));
-    doorSlots.forEach((s) => { const near = smooth(1 - Math.max(s.in - sy, sy - s.out, 0) / (vh * .55)); const target = Math.max(near * (touch ? 62 : 24), s.want * 76 * smooth(near, .05, .4)); s.turn += (target - s.turn) * (1 - Math.exp(-dt / 210)); });
+    // the two doors stand a little open, and open wide for whoever points at one
+    doorSlots.forEach((s) => { const target = s.want ? 76 : 18; s.turn += (target - s.turn) * (1 - Math.exp(-dt / 210)); });
 
-    runs.forEach((r, i) => drawPanes(r, i, sy, now, dt)); drawN(sy);
+    runs.forEach((r, i) => drawPanes(r, i, sy, now, dt));
     fade(heroText, root.classList.contains('intro') ? 0 : 1 - smooth(sy, vh * .05, vh * .26));
     // the greeting gathers round the window as it lands, and from there it is an ordinary part of the page
     const hi = smooth(sy, helloS.in - .34 * vh, helloS.in - .03 * vh); helloAll.forEach((el) => fade(el, hi));
     helloS.near = (helloS.near || 0) + ((helloS.want || 0) - (helloS.near || 0)) * (1 - Math.exp(-dt / 180));
     films.forEach(([L, p]) => L.film.run(!L.film.held && p.el.style.visibility === 'visible' && L.vis === 1 && !document.hidden && !root.classList.contains('watching')));
-    fade(doorsText, smooth(tDoors, .74, .98));
-    // the map section holds still; only its photo changes, with the place
+    // the photo behind the map changes with the place
     if (sy > X.in - 1.3 * vh && sy < X.in + X.travel + 1.2 * vh) {
       const d = dt / 900, top = X.imgs[area], over = X.imgs.filter((m) => m !== top && m.z > top.z && m.op > 0);
       if (top.op < 1) top.op = Math.min(1, top.op + d); else if (over.length) over.forEach((m) => m.op = Math.max(0, m.op - d)); else X.imgs.forEach((m) => { if (m !== top) m.op = 0; });
       X.imgs.forEach((m) => { if (m._o !== m.op) { m._o = m.op; m.style.opacity = smooth(m.op).toFixed(3); m.style.visibility = m.op ? 'visible' : 'hidden'; } });
     }
-    // the last photo widens as it arrives, then the card settles on it
-    const wide = smooth(sy, shotTop - .95 * vh, shotTop - .4 * vh), cardIn = smooth(sy, shotTop - .62 * vh, shotTop - .36 * vh);
-    if (sy > shotTop - 1.3 * vh || shotPh._w !== wide) {
-      if (shotPh._w !== wide) { shotPh._w = wide; shotPh.style.clipPath = wide < 1 ? `inset(0 ${((1 - wide) * 6).toFixed(2)}% round 14px)` : ''; }
+    // the last photo moves a little slower than the page
+    if (sy > shotTop - 1.3 * vh) {
       shotImg.style.transform = `translate3d(0,${(-13.7 * clamp((sy + vh - shotTop) / (vh + shotH))).toFixed(2)}%,0)`;
     }
-    fade(card, cardIn); card.style.transform = cardIn < 1 ? `translateY(${((1 - cardIn) * vh * .04).toFixed(1)}px)` : '';
     slots[0].veil = .34 * q * (1 - smooth(sy, vh * .1, vh * .7));
     if (sy !== seenAt) { seenAt = sy; runs.forEach((r) => r.panes.forEach((p) => p.layers.forEach((L) => { if (L.load && sy > L.s.in - 3 * vh) L.load(); }))); }
 
@@ -346,7 +302,7 @@
       const m = s.at, p = m ? clamp((sy - m[0]) / (m[1] - m[0])) : clamp((sy + vh * .95 - s.top) / (s.h * .6 + vh * .2)), k = Math.round(p * 400);
       if (k === s.last) return; s.last = k;
       const head = p * (s.w.length + 6);
-      s.w.forEach((w, i) => { w.style.opacity = (.16 + .84 * clamp((head - i) / 6)).toFixed(3); });
+      s.w.forEach((w, i) => { w.style.opacity = (.32 + .68 * clamp((head - i) / 6)).toFixed(3); });
     });
 
     // her name travels from the middle, to the corners, to the header
@@ -364,7 +320,7 @@
 
     // the ground drifts through the day; no section has a background of its own. Light to dark is one clean change, so text never sits on a middle tone
     let g = grounds[0].c; const y = sy + vh * .5;
-    for (let i = 1; i < grounds.length; i++) { const turn = grounds[i].dark !== grounds[i - 1].dark, t = turn ? +(y > grounds[i].y + vh * (grounds[i].cover && vw > 820 ? .48 : .14)) : smooth(y, grounds[i].y - vh * .4, grounds[i].y + vh * .6); if (t > 0) g = g.map((c, k) => mix(c, grounds[i].c[k], t)); }
+    for (let i = 1; i < grounds.length; i++) { const turn = grounds[i].dark !== grounds[i - 1].dark, t = turn ? +(y > grounds[i].y + vh * .14) : smooth(y, grounds[i].y - vh * .4, grounds[i].y + vh * .6); if (t > 0) g = g.map((c, k) => mix(c, grounds[i].c[k], t)); }
     const night = isDark(g); g = g.map(Math.round).join(); if (g !== ground) { ground = g; root.style.backgroundColor = `rgb(${g})`; root.classList.toggle('night', night); }
   };
 
@@ -378,5 +334,5 @@
   addEventListener('load', () => setTimeout(() => runs.forEach((r) => r.panes.forEach((p) => p.layers.forEach((L) => L.load && L.load()))), 2500));
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 80); }); addEventListener('load', measure);
   new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(measure, 80); }).observe($('main'));
-  window.__peach = { slots, runs, X, nb, measure, start: () => t0, step: (n = 90, t = performance.now()) => { for (let i = 0; i < n; i++) draw(t + i * 16); } };   // for testing
+  window.__peach = { slots, runs, X, measure, start: () => t0, step: (n = 90, t = performance.now()) => { for (let i = 0; i < n; i++) draw(t + i * 16); } };   // for testing
 })();

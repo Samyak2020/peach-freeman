@@ -138,21 +138,21 @@
     "cta": {
       "$type": "color",
       "$value": "#071d49",
-      "$description": "Closing card"
+      "$description": "Shade over the closing photo"
     },
     "on-cta": {
       "$type": "color",
       "$value": "#ffffff",
-      "$description": "Text on it"
+      "$description": "Text on the photo"
     },
     "cta-btn": {
       "$type": "color",
-      "$value": "#1250e6",
-      "$description": "Button on it"
+      "$value": "#ffffff",
+      "$description": "Button on the photo"
     },
     "cta-on": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "#071d49",
       "$description": "Text on that button"
     },
     "bar1": {

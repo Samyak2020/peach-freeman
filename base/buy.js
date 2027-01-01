@@ -134,7 +134,7 @@
       hinge.style.transform = `translate3d(${X}px,${Y}px,0) scale(${W / HW})`; hinge.style.opacity = 1 - smooth(e, .12, .34); leaf.style.transform = `rotateY(${(-sw * 87).toFixed(2)}deg)`; leaf.style.setProperty('--dim', (sw * .5).toFixed(3));
     }
     show(text, (1 - smooth(s, ...TEXT)).toFixed(2));
-    const c = smooth(s, ...CARD).toFixed(3); show(card, c); card.style.transform = +c < 1 ? `translateY(${(1 - c) * 34}px)` : '';
+    const c = smooth(s, ...CARD).toFixed(3); show(card, c); room.style.setProperty('--on', c); card.style.transform = +c < 1 ? `translateY(${(1 - c) * 34}px)` : '';
   };
   $('.pair', card).addEventListener('focus', () => { if (+card._o < .9) scrollTo(0, top + F.offsetHeight - vh); });
 

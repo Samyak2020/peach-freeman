@@ -32,11 +32,11 @@
 .hu .soft{-webkit-mask:linear-gradient(90deg,transparent 4vw,#000 40vw),linear-gradient(#000 calc(100% - 26svh),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4vw,#000 40vw),linear-gradient(#000 calc(100% - 26svh),transparent);mask-composite:intersect;transition:opacity .5s}
 /* the five areas stand a little above the ground */
 :is(.hub,.browse) .vl-a{fill-opacity:0;stroke:#ffffff;stroke-opacity:.9;stroke-width:calc(1.3px*var(--w,1))}:is(.hub,.browse) .vl-a.on{fill-opacity:.62;stroke-opacity:1}
-.vl .vl-w{fill:#f88f22;transform:translateY(calc(var(--k)*2.6px*var(--w,1)));transition:transform .7s cubic-bezier(.6,0,.14,1)}.vl .vl-s{fill:#fdf9f1;fill-opacity:.2;transform:translate(calc(7px*var(--w,1)),calc(21px*var(--w,1)));filter:blur(calc(7px*var(--w,1)))}.rise{pointer-events:none;transition:opacity .45s}
-.vl .vl-g{fill:#f88f22;fill-opacity:0;stroke:#fdf9f1;stroke-opacity:.34;stroke-width:calc(1.4px*var(--w,1));transition:fill-opacity .5s,stroke-opacity .5s}.vl .vl-g.on{fill-opacity:.42;stroke-opacity:.9}.vl .vl-v{fill:#000;fill-opacity:0;cursor:pointer;pointer-events:all}.ground{pointer-events:none}
+.vl .vl-w{fill:#daa52d;transform:translateY(calc(var(--k)*2.6px*var(--w,1)));transition:transform .7s cubic-bezier(.6,0,.14,1)}.vl .vl-s{fill:#fdf9f1;fill-opacity:.2;transform:translate(calc(7px*var(--w,1)),calc(21px*var(--w,1)));filter:blur(calc(7px*var(--w,1)))}.rise{pointer-events:none;transition:opacity .45s}
+.vl .vl-g{fill:#daa52d;fill-opacity:0;stroke:#fdf9f1;stroke-opacity:.34;stroke-width:calc(1.4px*var(--w,1));transition:fill-opacity .5s,stroke-opacity .5s}.vl .vl-g.on{fill-opacity:.42;stroke-opacity:.9}.vl .vl-v{fill:#000;fill-opacity:0;cursor:pointer;pointer-events:all}.ground{pointer-events:none}
 .vt{width:0;height:0;transition:opacity .3s}.vt b{position:absolute;left:0;bottom:12px;padding:9px 14px 10px;border-radius:5px 5px 5px 0;background:#080605;color:#ffffff;font-size:clamp(14px,1.12vw,18px);font-weight:560;line-height:1.14;white-space:nowrap;cursor:pointer;transition:background-color .25s}
 .vt b:before{content:"";position:absolute;left:0;top:calc(100% - .5px);width:11px;height:12px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
-.vt b:after{content:"";position:absolute;z-index:-1;left:0;bottom:-12px;width:100%;height:46%;transform-origin:0 100%;transform:skewX(-58deg);background:linear-gradient(90deg,rgb(251 185 49/.34),rgb(251 185 49/.05));filter:blur(4px)}
+.vt b:after{content:"";position:absolute;z-index:-1;left:0;bottom:-12px;width:100%;height:46%;transform-origin:0 100%;transform:skewX(-58deg);background:linear-gradient(90deg,rgb(218 165 45/.34),rgb(218 165 45/.05));filter:blur(4px)}
 .vt.on{z-index:3}.vt.on b{background:var(--fill);color:var(--on-fill)}
 :is(.hub,.browse) .vl-a{cursor:pointer;pointer-events:all}
 .hu-n{padding:clamp(70px,15svh,170px) var(--m) 0}.hu-n .say{max-width:24em}
@@ -85,7 +85,7 @@
 .vc.on:before{background:linear-gradient(#181310,#181310) center/10px 2.5px no-repeat,linear-gradient(#181310,#181310) center/2.5px 10px no-repeat,var(--deep)}
 .mv .vs{opacity:0;transition:opacity .6s calc(var(--k,0)*.07s)}.mv .there .vs{opacity:1}
 /* the same dot that travels the buying steps crosses the map from place to place */
-.vw{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--fill);box-shadow:0 0 0 13px rgb(251 185 49/.16);opacity:0;transition:opacity .6s .4s;will-change:transform}.mv .there .vw{opacity:1}
+.vw{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--fill);box-shadow:0 0 0 13px rgb(218 165 45/.16);opacity:0;transition:opacity .6s .4s;will-change:transform}.mv .there .vw{opacity:1}
 
 .nx{position:absolute;z-index:3;right:calc(var(--m)*.75);bottom:clamp(20px,4.4svh,40px);display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:#181310;font-size:16px;line-height:1.2;opacity:0;transition:opacity .6s .3s}.there .nx{opacity:1}.away .nx{opacity:0;transition:opacity .2s}
 .nx>*{display:flex;align-items:center;min-height:48px}.nx b{padding:0 18px;font-weight:580;white-space:nowrap}.nx span{padding:0 16px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 1.5px 0 #15110e}

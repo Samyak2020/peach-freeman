@@ -25,7 +25,7 @@ h4{font-weight:560;font-size:24px;letter-spacing:-.015em;line-height:1.2}
 .lit{background:var(--say-btn);color:var(--say-on)}
 .line{box-shadow:inset 0 0 0 1.5px currentColor}
 [data-s=sunset] .btn.line{background:var(--second);color:var(--on-second)}
-[data-s=sunset]{--edge:rgba(255,255,255,.1)}[data-s=sunset] :is(.say,.cta){--edge:rgba(0,0,0,.1)}[data-s=sunset] .btn.btn:not(:focus-visible){box-shadow:0 0 0 1.5px var(--edge)}
+[data-s=sunset]{--edge:rgba(255,255,255,.1)}[data-s=sunset] :is(.say,.acc,.pr){--edge:rgba(0,0,0,.1)}[data-s=sunset] .btn.btn:not(:focus-visible){box-shadow:0 0 0 1.5px var(--edge)}
 @media (hover:hover){.solid:hover{background:var(--over);color:var(--on-over)}
 .lit:hover{filter:brightness(1.08)}
 .ctl .line:hover{background:var(--ink);color:var(--card);box-shadow:none}
@@ -114,8 +114,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .pr .two{padding:5px 0;font-size:17px;font-variant-numeric:tabular-nums}
 .pic{grid-column:span 4;padding:0}
 .pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 50%}
-.cta{position:absolute;left:14px;right:14px;bottom:14px;padding:20px 22px 22px;border-radius:14px}
-.cta{background:var(--cta);color:var(--on-cta)}
+.pic:after{content:"";position:absolute;inset:0;background:var(--cta);opacity:.42}
+.cta{position:absolute;z-index:1;left:clamp(20px,1.9vw,30px);right:clamp(20px,1.9vw,30px);bottom:clamp(20px,1.9vw,30px);color:var(--on-cta)}
 .cta .btn{background:var(--cta-btn);color:var(--cta-on)}
 .cta p{padding:3px 0 16px}
 /* the site */
@@ -171,7 +171,7 @@ to{transform:scale(1) translateY(5%)}
 .list,.acc{grid-column:span 5}
 .mp,.pr{grid-column:span 6}
 .pic{grid-column:span 12;min-height:440px}
-.cta{right:auto;width:min(340px,calc(100% - 28px))}
+
 .paper{grid-template-columns:repeat(2,minmax(0,1fr))}
 figure.wide{aspect-ratio:1212/700}
 }
@@ -198,7 +198,7 @@ figure.wide{aspect-ratio:1212/700}
 .list img{flex:none;height:auto;aspect-ratio:4/3}
 .acc{min-height:300px}
 .pr{min-height:330px}
-.cta{border-radius:14px}
+
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
 .r1{flex-wrap:wrap}
 .w8{flex:0 0 100%}

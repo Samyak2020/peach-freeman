@@ -47,10 +47,10 @@
 .path li:before{content:"";position:absolute;left:var(--m);top:var(--dot);width:19px;height:19px;border-radius:50%;background:var(--fill)}
 .path li:after{content:"";position:absolute;left:calc(var(--m) + 8.5px);top:calc(var(--dot) + 27px);bottom:calc(8px - var(--dot));width:2px;border-radius:2px;background:linear-gradient(var(--deep),var(--deep)) 0 0/100% var(--f,0px) no-repeat #4f4036}
 /* one dot travels down the line and lights each circle it reaches */
-.walker{position:absolute;left:var(--m);top:0;z-index:4;width:19px;height:19px;border-radius:50%;background:var(--fill);box-shadow:0 0 0 7px rgb(251 185 49/.13);pointer-events:none;will-change:transform}
+.walker{position:absolute;left:var(--m);top:0;z-index:4;width:19px;height:19px;border-radius:50%;background:var(--fill);box-shadow:0 0 0 7px rgb(218 165 45/.13);pointer-events:none;will-change:transform}
 .mv .path li:before{background:none;box-shadow:inset 0 0 0 2px #5f4d41;transition:background-color .35s,box-shadow .35s}
-.mv .path li.on:before{background:var(--fill);box-shadow:none;animation:lit .8s var(--ease)}.mv .path li.here:before{box-shadow:0 0 0 7px rgb(251 185 49/.13)}
-@keyframes lit{from{box-shadow:0 0 0 0 rgb(251 185 49/.42)}to{box-shadow:0 0 0 24px rgb(251 185 49/0)}}
+.mv .path li.on:before{background:var(--fill);box-shadow:none;animation:lit .8s var(--ease)}.mv .path li.here:before{box-shadow:0 0 0 7px rgb(218 165 45/.13)}
+@keyframes lit{from{box-shadow:0 0 0 0 rgb(218 165 45/.42)}to{box-shadow:0 0 0 24px rgb(218 165 45/0)}}
 .st{padding:0 4.5vw 0 clamp(38px,3.6vw,64px)}
 .path h3{font-size:clamp(27px,min(2.9vw,5.4svh),54px);font-weight:500;letter-spacing:-.035em;line-height:1.08}
 .st p{max-width:29em;padding-top:clamp(10px,1.8svh,18px);font-size:clamp(17px,min(1.36vw,2.7svh),23px);line-height:1.42;text-wrap:pretty}
@@ -75,7 +75,7 @@
 .c-out{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(24px,min(2.5vw,4.4svh),44px);background:#181310;color:#ffffff}
 .c-l{font-size:16px;color:#d8c5b0}.c-big{padding-top:4px;font-size:clamp(20px,min(1.6vw,3svh),28px);line-height:1.06;letter-spacing:-.02em;color:#d8c5b0}.c-big b{font-size:clamp(38px,min(3.7vw,6.9svh),66px);font-weight:480;letter-spacing:-.05em;color:#ffffff;font-variant-numeric:tabular-nums}.calc.long .c-big b{font-size:clamp(30px,min(2.9vw,5.4svh),52px)}.calc.none .c-big{font-size:0}.calc.none .c-big b:first-child{display:none}
 .c-out dl{width:100%;padding:clamp(12px,2.6svh,26px) 0 clamp(14px,2.8svh,28px)}.c-out dl div{display:flex;justify-content:space-between;gap:12px;padding:clamp(3px,.7svh,6px) 0;font-size:16px;line-height:1.3}.c-out dt{color:#d8c5b0}.c-out dd{font-weight:540;font-variant-numeric:tabular-nums}
-.c-out .btn{margin-top:auto;background:var(--nb);color:var(--on-nb)}@media (hover:hover){.c-out .btn:hover{background:#fbb931;color:var(--on-night)}}.c-n{padding-top:14px;font-size:14px;line-height:1.38;color:#d8c5b0;text-wrap:pretty}
+.c-out .btn{margin-top:auto;background:var(--nb);color:var(--on-nb)}@media (hover:hover){.c-out .btn:hover{background:#daa52d;color:var(--on-night)}}.c-n{padding-top:14px;font-size:14px;line-height:1.38;color:#d8c5b0;text-wrap:pretty}
 @container (max-width:560px){.calc{grid-template-columns:1fr}.c-out .btn{margin-top:0}}
 
 .c-big b:first-child{margin-right:.1em}
@@ -107,6 +107,7 @@
 .f-in{visibility:hidden}.f-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .f-hinge{position:absolute;left:0;top:0;overflow:hidden;perspective:1500px;transform-origin:0 0;visibility:hidden}
 .f-hinge i{position:absolute;inset:0;transform-origin:100% 50%;backface-visibility:hidden}.f-hinge i:after{content:"";position:absolute;inset:0;background:#080605;opacity:var(--dim,0)}
+.finish{--veil:.6}.f-in:after{content:"";position:absolute;inset:0;background:#080605;opacity:calc(var(--on,0)*var(--veil,.45))}html:not(.mv) .f-room{filter:brightness(.40)}
 .buy .card{position:absolute;left:var(--m);bottom:clamp(16px,3svh,36px);z-index:4}
 .sub footer{position:relative;z-index:3}
 
@@ -129,7 +130,7 @@ html.sub{background:#0d0a08}
   .look{height:96vw}
   .f-pin .path{padding-top:calc(88px + 40svh)}.f-pin .path li{padding-bottom:20px}
   html:not(.mv) .f-door{left:12px;right:12px;top:0;width:calc(100% - 24px);height:40svh}html:not(.mv) .f-pin .path{padding-top:calc(24px + 40svh);min-height:0}html:not(.mv) .f-room{height:80svh}
-  .buy .card{left:10px;right:10px;width:auto;bottom:78px}
+  .buy .card{right:var(--m);bottom:78px}
 }
 
 @media (max-width:1100px){.d-t:nth-of-type(3){padding:0 0 0 5px;transform:translateY(-46%)}.d-t:nth-of-type(3) span{width:min-content;white-space:normal;line-height:1.2}.down .wants div{gap:4px}.down .wants span{padding:0 10px;font-size:16px}}
