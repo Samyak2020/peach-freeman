@@ -18,18 +18,18 @@ export const MENU = [
   { name: 'Buy', id: 'm-buy', links: [
     ['buy', 'Buying a home', P('1559006863'), '50% 72%', 'Five steps to your keys'],
     ['search', 'Search homes', P('house-tree'), '60% 60%', 'Homes for sale across the valley'],
-    ['first-time-buyers', 'First-time buyers', P('1601276174812'), '50% 38%', 'Every new term, explained'],
-    ['luxury', 'Luxury homes', P('house-timber'), '62% 60%', 'Privacy, craftsmanship and space'],
-    ['healthy-homes', 'Healthy Homes', P('1651077837628'), '50% 78%', 'What to notice in a home']] },
+    ['first-time-buyers', 'First-time buyers', P('first-key'), '20% 50%', 'Every new term, explained'],
+    ['luxury', 'Luxury homes', P('pool-villa'), '60% 60%', 'Privacy, craftsmanship and space'],
+    ['healthy-homes', 'Healthy Homes', P('warm-room'), '50% 60%', 'What to notice in a home']] },
   { name: 'Sell', id: 'm-sell', links: [
     ['sell', 'Selling a home', P('house-row'), '50% 76%', 'Find out what your home may be worth'],
-    ['sell-and-buy', 'Sell and buy together', P('1624213647811'), '50% 56%', 'Both closings on one calendar']] },
+    ['sell-and-buy', 'Sell and buy together', P('wood-door'), '50% 45%', 'Both closings on one calendar']] },
   { name: 'Home Loans', id: 'm-loans', links: [
-    ['home-loans', 'Your loan options', P('1540321975033'), '62% 78%', 'Understanding your loan options'],
+    ['home-loans', 'Your loan options', P('palm-street'), '70% 70%', 'Understanding your loan options'],
     ['pre-approval', 'How pre-approval works', P('house-yard'), '30% 60%', 'Get pre-approved before you shop'],
-    ['va-loans', 'VA loans', P('house-new'), '56% 50%', 'If you’ve served'],
+    ['va-loans', 'VA loans', P('porch-flag'), '84% 40%', 'If you’ve served'],
     ['fha-loans', 'FHA loans', P('house-palm'), '50% 80%', 'If your credit history is still growing'],
-    ['down-payment-help', 'Down payment help', P('1763713512979'), '54% 60%', 'Savings aren’t the only road to a home'],
+    ['down-payment-help', 'Down payment help', P('couple-home'), '92% 80%', 'Savings aren’t the only road to a home'],
     ['jumbo-dscr-loans', 'Jumbo and DSCR loans', P('house-boulders'), '60% 62%', 'For a larger home, or a rental']] },
   { name: 'Areas', id: 'm-areas', links: [              // this list shows the Areas page's own map instead of photos (build/menu-maps.mjs makes the pictures)
     ['areas', 'All areas', M('all'), '50% 50%', 'Find the right neighborhood'],
@@ -40,7 +40,7 @@ export const MENU = [
     ['areas/centennial-hills', 'Centennial Hills', M('centennial-hills'), '50% 50%', 'With the mountains close by']] },
   { name: 'About', id: 'm-about', links: [
     ['about', 'About Peach', 'assets/peach-coat.webp', '50% 24%', 'Her story and licenses'],
-    ['community', 'Community', P('1764174861962'), '60% 60%', 'Making your house a home'],
+    ['community', 'Community', P('family-walk'), '66% 80%', 'Making your house a home'],
     ['yoga', 'Yoga with Peach', 'assets/yoga.webp', '50% 34%', 'Online, or at your home']] }
 ];
 

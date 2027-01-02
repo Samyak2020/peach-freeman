@@ -2,7 +2,7 @@
 .flow main{background:linear-gradient(#f7e8c8,#fbf0d8 30%,#fcf3df 65%,#f7e9ca)}
 .first-p h2{font-size:clamp(31px,min(3.3vw,6svh),62px);line-height:1.07;letter-spacing:-.038em;text-wrap:pretty}
 /* the first screen */
-.first-p .fu h1{white-space:nowrap}.first-p .fu .lead{max-width:27em}.first-p .fu-p img{object-position:50% 13%}@media (max-aspect-ratio:3/2){.first-p .fu-p img{object-position:50% 4%}}
+.first-p .fu h1{white-space:nowrap}.first-p .fu .lead{max-width:27em}.first-p .fu-p img{object-position:50% 50%}@media (max-width:820px){.first-p .fu-p img{object-position:6% 50%}}
 .lo-id{display:flex;align-items:center;gap:14px;max-width:40em;padding-top:clamp(20px,3.8svh,40px);font-size:15px;line-height:1.36;color:var(--soft)}.lo-id .eho{flex:none;width:29px}
 
 /* each chapter opens with one of Peach's own sentences; its words are explained under it, and the plain facts sit beside them */

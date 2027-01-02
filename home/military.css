@@ -5,7 +5,7 @@
 .mh-a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
 
 /* the first screen: the people boarding stay below the words */
-.mil-p .fu{--zoom:1.06}.mil-p .fu-p img{object-position:50% 100%}
+.mil-p .fu{--zoom:1.06}.mil-p .fu-p img{object-position:50% 40%}.mil-p.va-p .fu-p img{object-position:50% 30%}
 .mil-p .fu-p:after{background:radial-gradient(64vw 70svh at 50% 50%,rgba(14,24,26,.66),rgba(14,24,26,.63) 50%,rgba(14,24,26,.1) 100%)}
 
 /* a VA loan */
@@ -26,7 +26,7 @@
 .flow .close{margin-top:clamp(90px,18svh,200px)}.flow .s-ph img{height:100%}
 
 @media (max-width:820px){
-  .mil-p h2{font-size:min(9.4vw,48px)}.mil-p .fu{--zoom:1.1}.mil-p .fu-p img{object-position:66% 100%}.mil-p .fu-p:after{background:linear-gradient(rgba(14,24,26,.46),rgba(14,24,26,.65) 38%,rgba(14,24,26,.63) 66%,rgba(14,24,26,.14))}
+  .mil-p h2{font-size:min(9.4vw,48px)}.mil-p .fu{--zoom:1.1}.mil-p .fu-p img{object-position:0 40%}.mil-p.va-p .fu-p img{object-position:90% 40%}.mil-p .fu-p:after{background:linear-gradient(rgba(14,24,26,.46),rgba(14,24,26,.65) 38%,rgba(14,24,26,.63) 66%,rgba(14,24,26,.14))}
   .va{display:block;padding-top:96px}.va-l{padding-right:0}.va-r{margin-top:36px}.fee{grid-template-columns:1fr;margin:0 -8px;padding:26px 22px}
   .sv{padding-top:96px}.sv-t{display:block}.sv-t .lead{padding:10px 0 0}.sv ul{gap:30px;padding-top:34px}.sv li{display:block}.sv h3{padding-bottom:8px;font-size:25px}.rl{height:26px;background:repeating-linear-gradient(90deg,var(--deep) 0 1.5px,transparent 1.5px calc(100%/var(--n,72)))}.sv li:last-child p{padding-top:0}.sv-e{margin-left:0;padding-top:40px}
 }

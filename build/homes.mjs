@@ -44,14 +44,14 @@ const SKY = ['palm', 'yard', 'row', 'tree', 'tile', 'mountain'];
 /* [number, area, photo set, where its pin stands, beds, baths, type, what it has, the line under the card, which shows its first two] in the order Browse shows them */
 const H = (n, area, set, at, beds, baths, type, has, say = '') => ({ n, area, set, at, beds, baths, type, has, say: (say || has.toLowerCase().replace('no hoa', 'no HOA').replace('rv parking', 'RV parking').replace(', luxury', '')).split(', ').slice(0, 2).join(', ') });
 export const HOMES = [
-  H(1, 'henderson', 'folded', [560, 1130], 4, 3, 'House', 'Pool, Single story, Luxury'),
   H(2, 'summerlin', 'tree', [70, 640], 3, 2, 'House', 'Single story, Garage'),
   H(3, 'north-las-vegas', 'new', [455, 470], 4, 3, 'House', 'Garage, New build', 'two story, garage, new build'),
-  H(4, 'enterprise-southwest', 'boulders', [268, 978], 5, 4, 'House', 'Pool, Garage, Luxury'),
   H(5, 'henderson', 'palm', [745, 985], 3, 2, 'House', 'Single story, No HOA, RV parking'),
+  H(1, 'henderson', 'folded', [560, 1130], 4, 3, 'House', 'Pool, Single story, Luxury'),
   H(6, 'centennial-hills', 'row', [250, 390], 3, 2, 'House', 'Garage, Solar', 'two story, garage, solar'),
   H(7, 'summerlin', 'yard', [120, 750], 2, 2, 'House', 'Single story, No HOA'),
   H(8, 'enterprise-southwest', 'single', [372, 1118], 4, 3, 'House', 'Single story, Garage, New build'),
+  H(4, 'enterprise-southwest', 'boulders', [268, 978], 5, 4, 'House', 'Pool, Garage, Luxury'),
   H(9, 'henderson', 'cactus', [845, 950], 3, 2, 'House', 'Single story, Garage'),
   H(10, 'enterprise-southwest', 'tile', [445, 1025], 5, 4, 'House', 'Garage, Casita', 'two story, garage, casita'),
   H(13, 'north-las-vegas', 'white', [585, 470], 3, 2, 'Townhouse', 'Garage, New build', 'townhouse, garage, new build'),
